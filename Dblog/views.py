@@ -7,4 +7,12 @@ def post_list_view(request):
 
 def post_detail_view(request, slug):
     post = get_object_or_404(Post, slug=slug, is_published=True)
-    return render(request, 'Dblog/post_detail.html', {'post': post})
+    sections = []
+    for line in post.content.splitlines():
+        if line.startswith('## '):
+            sections.append({'title': line[3:], 'lines': []})
+        else:
+            if not sections:
+                sections.append({'title': None, 'lines': []})
+            sections[-1]['lines'].append(line)
+    return render(request, 'Dblog/post_detail.html', {'post': post, 'sections': sections})

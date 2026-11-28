@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ post.title }} | DRAXO</title>
     <style>
         body { background-color: #0b0c10; color: #fff; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
@@ -12,6 +13,9 @@
         .post-meta { color: #888; font-size: 14px; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
         .post-image { width: 100%; border-radius: 10px; margin-bottom: 20px; }
         .post-body { line-height: 1.8; color: #ddd; font-size: 16px; }
+        .post-body h2 { color: #d8bbff; font-size: clamp(1.2rem, 3vw, 1.6rem); border-inline-start: 3px solid #a467ff; padding-inline-start: .75rem; margin-block: 2rem .65rem; }
+        .post-body a { color: #9aeaff; overflow-wrap: anywhere; }
+        .container { padding: clamp(1rem, 4vw, 2.5rem); }
         .back-btn { display: inline-block; margin-top: 30px; color: #00f3ff; text-decoration: none; }
     </style>
 </head>
@@ -32,7 +36,10 @@
         {% endif %}
 
         <div class="post-body">
-            {{ post.content|linebreaks }}
+            {% for section in sections %}
+                {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
+                {{ section.lines|join:"\n"|urlize|linebreaks }}
+            {% endfor %}
         </div>
 
         <a href="{% url 'Dblog:post_list' %}" class="back-btn">← بازگشت به لیست اخبار</a>
