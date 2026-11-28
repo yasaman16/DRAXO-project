@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ post.title }} | DRAXO</title>
+    {% if post.summary %}<meta name="description" content="{{ post.summary }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% if editorial %}
+        <meta property="og:type" content="article">
+        <meta property="og:title" content="{{ post.title }}">
+        <meta property="og:description" content="{{ post.summary }}">
+        <meta property="og:url" content="{{ canonical_url }}">
+        <meta property="og:image" content="{{ cover_url }}">
+    {% endif %}
     <style>
         body { background-color: #0b0c10; color: #fff; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
         .header { background: #151720; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
@@ -11,38 +20,62 @@
         .container { max-width: 800px; margin: 40px auto; background: #151720; padding: 40px; border-radius: 10px; border: 1px solid #333; }
         .post-title { color: #ff007f; font-size: 32px; margin-top: 0; text-shadow: 0 0 10px rgba(255,0,127,0.5); }
         .post-meta { color: #888; font-size: 14px; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
-        .post-image { width: 100%; border-radius: 10px; margin-bottom: 20px; }
+        .dispatch-cover { display: block; width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px; }
         .post-body { line-height: 1.8; color: #ddd; font-size: 16px; }
         .post-body h2 { color: #d8bbff; font-size: clamp(1.2rem, 3vw, 1.6rem); border-inline-start: 3px solid #a467ff; padding-inline-start: .75rem; margin-block: 2rem .65rem; }
         .post-body a { color: #9aeaff; overflow-wrap: anywhere; }
         .container { padding: clamp(1rem, 4vw, 2.5rem); }
         .back-btn { display: inline-block; margin-top: 30px; color: #00f3ff; text-decoration: none; }
+        .cod-article { margin-inline: auto; width: min(100% - 2rem, 800px); box-sizing: border-box; }
+        .cod-article .post-title { font-size: clamp(1.45rem, 5vw, 2rem); }
+        .cod-article .post-body { line-height: 2; overflow-wrap: anywhere; }
+        .post-intro { color: #ddd; line-height: 1.9; margin-block: 0 1.25rem; }
+        .post-source { font-size: .875rem; margin-block: .5rem 1.25rem; }
+        .article-toc { padding: 1rem; border: 1px solid #3a3650; border-radius: .7rem; background: #10101b; }
+        .article-toc ol { margin-block-end: 0; padding-inline-start: 1.5rem; line-height: 1.9; }
+        .article-toc a { color: #d8bbff; }
+        @media (max-width: 34rem) { .header { padding-inline: 1rem; gap: 1rem; } }
     </style>
 </head>
 <body>
     <header class="header">
         <a href="/" class="logo">DRAXO</a>
-        <a href="/blog/" style="color: #fff; text-decoration: none;">بازگشت به وبلاگ</a>
+        <a href="{{ blog_url }}" style="color: #fff; text-decoration: none;">بازگشت به وبلاگ</a>
     </header>
 
-    <div class="container">
+    <main class="container{% if cod_blog or editorial %} cod-article{% endif %}">
         <h1 class="post-title">{{ post.title }}</h1>
         <div class="post-meta">
             نویسنده: {{ post.author.username }} | تاریخ انتشار: {{ post.created_at|date:"Y/m/d" }}
         </div>
 
-        {% if post.image %}
-            <img src="{{ post.image.url }}" class="post-image" alt="{{ post.title }}">
+        {% if cod_blog or editorial %}
+            {% if post.summary %}<p class="post-intro">{{ post.summary }}</p>{% endif %}
+        {% endif %}
+        {% include 'Dblog/_post_cover.html' with detail_cover=True %}
+        {% if editorial %}
+            <nav class="article-toc" aria-label="فهرست مطالب">
+                <strong>فهرست مطالب</strong>
+                <ol>
+                    {% for section in sections %}
+                        {% if section.title %}<li><a href="#section-{{ forloop.counter }}">{{ section.title }}</a></li>{% endif %}
+                    {% endfor %}
+                </ol>
+            </nav>
         {% endif %}
 
         <div class="post-body">
             {% for section in sections %}
-                {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
-                {{ section.lines|join:"\n"|urlize|linebreaks }}
+                {% if section.title %}<h2 id="section-{{ forloop.counter }}">{{ section.title }}</h2>{% endif %}
+                {{ section.body|urlize|linebreaks }}
+                {% if section.source_url %}
+                    <p class="post-source"><a href="{{ section.source_url }}">منبع این بخش · <bdi>{{ section.source_domain }}</bdi></a></p>
+                {% endif %}
             {% endfor %}
         </div>
+        {% if game_url %}<p><a href="{{ game_url }}" class="back-btn">صفحهٔ {{ editorial.1 }} در DRAXO ←</a></p>{% endif %}
 
-        <a href="{% url 'Dblog:post_list' %}" class="back-btn">← بازگشت به لیست اخبار</a>
-    </div>
+        <a href="{{ blog_url }}" class="back-btn">← بازگشت به لیست اخبار</a>
+    </main>
 </body>
 </html>

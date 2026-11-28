@@ -1,0 +1,13 @@
+{% load static blog_covers %}
+{% editorial_cover post.slug as cover %}
+{% if post.image %}
+    <img class="dispatch-cover" src="{{ post.image.url }}" alt="{% if detail_cover %}{{ post.title }}{% endif %}"{% if not detail_cover %} loading="lazy"{% endif %}>
+{% elif cover %}
+    <img class="dispatch-cover" src="{% static cover.path %}" alt="{% if detail_cover %}{{ cover.alt }}{% endif %}" width="1200" height="675"{% if detail_cover %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+{% elif post.slug == 'call-of-duty-mobile-history' %}
+    <img class="dispatch-cover" src="{% static 'Dpages/art/cod-banner.webp' %}" alt="" width="1550" height="517"{% if not detail_cover %} loading="lazy"{% endif %}>
+{% elif post.slug == 'what-is-call-of-duty-mobile' %}
+    <img class="dispatch-cover" src="{% static 'Dpages/art/cod.webp' %}" alt="" width="680" height="383"{% if not detail_cover %} loading="lazy"{% endif %}>
+{% elif cod_blog or game.style == 'cod' or cod_category_slugs and post.category.slug in cod_category_slugs %}
+    <img class="dispatch-cover" src="{% static 'Dpages/art/cod-events.webp' %}" alt="" width="850" height="283"{% if not detail_cover %} loading="lazy"{% endif %}>
+{% endif %}

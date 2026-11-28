@@ -1,0 +1,13 @@
+<li>
+    <details class="dispatch-row">
+        <summary>
+            {% include 'Dblog/_post_cover.html' %}
+            <strong>{{ post.title }}</strong>
+            <span class="dispatch-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="dispatch-body">
+            {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+            <a class="text-link" href="{% url 'Dblog:post_detail' post.slug %}" aria-label="خواندن مقاله: {{ post.title }}">خواندن مقاله ←</a>
+        </div>
+    </details>
+</li>
