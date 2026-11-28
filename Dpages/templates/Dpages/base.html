@@ -9,6 +9,7 @@
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
     <link rel="stylesheet" href="{% static 'Dpages/home.css' %}">
     <script defer src="{% static 'Dpages/site.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Dpages/season-hub.css' %}?v=5">
     {% block styles %}{% endblock %}
 </head>
 <body>
@@ -21,7 +22,16 @@
                 <a href="{% url 'Dstore:store_home' %}">محصولات</a>
                 <a href="{% url 'Dpages:home' %}#games">بازی‌ها</a>
                 <a href="{% url 'Dpages:home' %}#events">رویدادها</a>
-                <a href="{% url 'Dpages:game_calendar' %}">تقویم بازی‌ها</a>
+                <details class="game-dropdown">
+                    <summary>تقویم بازی‌ها</summary>
+                    <div>
+                        <a href="{% url 'Dpages:game_calendar' %}">همه بازی‌ها</a>
+                        <a href="{% url 'Dpages:game_detail' 'call-of-duty-mobile' %}">کالاف دیوتی موبایل</a>
+                        <a href="{% url 'Dpages:game_detail' 'pubg-mobile' %}">پابجی موبایل</a>
+                        <a href="{% url 'Dpages:game_detail' 'free-fire' %}">فری فایر</a>
+                        <a href="{% url 'Dpages:game_detail' 'clash-royale' %}">کلش رویال</a>
+                    </div>
+                </details>
                 <a href="{% url 'Dblog:post_list' %}">مقالات</a>
             </nav>
             <form class="header-search" role="search" action="{% url 'Dpages:home' %}#popular">
@@ -36,6 +46,10 @@
                     </button>
                     {% if soundtrack == 'home' %}
                         <audio id="home-soundtrack" src="{% static 'Dpages/bg-music.mp3' %}" preload="none" loop></audio>
+                    {% elif soundtrack == 'pubg' %}
+                        <audio id="pubg-soundtrack" src="{% static 'Dpages/pubgy2.mp3' %}" autoplay loop></audio>
+                    {% elif soundtrack == 'cod' %}
+                        <audio id="cod-soundtrack" src="{% static 'Dpages/call-of-duty.mp3' %}" autoplay loop></audio>
                     {% endif %}
                 {% endif %}
             </div>

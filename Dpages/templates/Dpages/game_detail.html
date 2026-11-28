@@ -1,30 +1,56 @@
 {% extends 'Dpages/base.html' %}
 {% load static %}
 {% block title %}{{ game.name }} | DRAXO SHOP{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'Dpages/game-detail.css' %}">{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'Dpages/game-detail.css' %}">
+{% if game.style == 'pubg' %}
+    <link rel="stylesheet" href="{% static 'Dpages/pubg-hub.css' %}">
+    <script defer src="{% static 'Dpages/pubg-hero.js' %}"></script>
+{% endif %}
+<script defer src="{% static 'Dpages/season-calendar.js' %}"></script>
+{% endblock %}
 {% block content %}
-<div class="shell game-hub game-{{ game.style }}">
+<div class="shell game-hub season-hub game-{{ game.style }}">
     <aside class="hub-menu">
         <a class="text-link" href="{% url 'Dpages:game_calendar' %}">‹ همه بازی‌ها</a>
         <strong lang="en" dir="ltr">{{ game.name }}</strong>
         <nav aria-label="بخش‌های بازی">
             <a href="#game-products">محصولات</a>
             <a href="#game-events">تقویم و رویدادها</a>
+            <a href="#game-month">تقویم ماه</a>
             <a href="#game-articles">اخبار و مقالات</a>
+            <a href="#game-faq">سوالات متداول</a>
         </nav>
     </aside>
     <div class="hub-main">
-        <section class="hub-hero">
-            <img src="{% static 'Dpages/art/' %}{% if game.style == 'cod' %}cod-banner{% else %}{{ game.style }}{% endif %}.webp" alt="" fetchpriority="high">
+        <section class="hub-hero" aria-labelledby="game-hero-title">
+            {% if game.style == 'pubg' %}
+                <img src="{% static 'Dpages/art/pubg-aurora.webp' %}" alt="" width="1774" height="887" fetchpriority="high">
+                {% include 'Dpages/_pubg_hero_scene.html' %}
+            {% else %}
+            <img src="{% static 'Dpages/art/' %}season-{{ game.style }}.webp" alt="" fetchpriority="high">
+            <div class="season-particles" aria-hidden="true"><i style="--x:55%;--y:72%;--delay:-4s"></i><i style="--x:67%;--y:45%;--delay:-7s"></i><i style="--x:83%;--y:75%;--delay:-2s"></i><i style="--x:91%;--y:40%;--delay:-6s"></i></div>
+            {% endif %}
             <div class="hub-hero-copy">
+                <span class="season-badge">{{ season.label }}</span>
                 {% if game.style == 'cod' %}
                     <p class="hub-kicker" lang="en">Call of Duty: Mobile</p>
-                    <h1>دنیای تاکتیک،<br><span>نبرد و هیجان</span></h1>
+                    <h1 id="game-hero-title">فصل دهم کالاف<br><span>ورود به وردانسک</span></h1>
+                {% elif game.style == 'pubg' %}
+                    <p class="hub-kicker" lang="en" dir="ltr">PUBG MOBILE</p>
+                    <h1 id="game-hero-title">نبرد برای بقا<br><span>تا آخرین دایره</span></h1>
+                    <p class="pubg-intro">رویدادهای فصل، تقویم شمسی و بسته‌های یوسی پابجی موبایل</p>
+                    <div class="pubg-actions">
+                        <a class="button button-primary" href="#game-events">دیدن رویدادها</a>
+                        <a class="button pubg-secondary" href="#game-products">بسته‌های یوسی</a>
+                    </div>
                 {% else %}
-                    <h1 lang="en">{{ game.name }}</h1>
+                    <p class="hub-kicker" lang="en">{{ game.name }}</p><h1 id="game-hero-title">{{ game_headline.0 }}<br><span>{{ game_headline.1 }}</span></h1>
                 {% endif %}
-                <p>{{ game.services }}</p>
-                <a class="button button-primary" href="#game-products">دیدن محصولات</a>
+                {% if game.style != 'pubg' %}
+                    <p>{{ game.services }}</p>
+                    <a class="button button-primary" href="#game-products">دیدن محصولات</a>
+                {% endif %}
             </div>
         </section>
         <section class="hub-panel" id="game-products">
@@ -36,8 +62,8 @@
                 <ul class="hub-products">
                     {% for product in products %}
                         <li><a href="{% url 'Dstore:category_detail' product.category.slug %}">
-                            {% if product.image %}<img src="{{ product.image.url }}" alt="" loading="lazy">
-                            {% elif product.product_type == 'currency' %}<img src="{% static 'Dpages/art/' %}currency-{{ game.style }}.webp" alt="" loading="lazy">{% endif %}
+                            <div class="product-art">{% if product.image %}<img src="{{ product.image.url }}" alt="" loading="lazy">
+                            {% elif product.product_type == 'currency' %}<img src="{% static 'Dpages/art/' %}currency-{{ game.style }}.webp" alt="" loading="lazy">{% else %}<span>{{ product.get_product_type_display }}</span>{% endif %}</div>
                             <strong>{{ product.title }}</strong>
                             <small>{{ product.price }} تومان</small>
                         </a></li>
@@ -51,32 +77,61 @@
             {% endif %}
         </section>
         <div class="hub-bottom">
-            <section class="hub-panel" id="game-events">
-                <h2>تقویم و رویدادها</h2>
-                <div class="hub-calendar">
-                    <table>
-                        <caption>{{ current_month }} میلادی</caption>
-                        <thead><tr><th scope="col">ش</th><th scope="col">ی</th><th scope="col">د</th><th scope="col">س</th><th scope="col">چ</th><th scope="col">پ</th><th scope="col">ج</th></tr></thead>
-                        <tbody>{% for week in month_weeks %}<tr>{% for day in week %}<td{% if day == today_number %} aria-current="date"{% endif %}>{{ day }}</td>{% endfor %}</tr>{% endfor %}</tbody>
-                    </table>
-                    <div class="hub-events">
-                        {% if game.style == 'cod' %}<img src="{% static 'Dpages/art/cod-events.webp' %}" alt="" loading="lazy">{% endif %}
-                        <p>فعلاً رویدادی ثبت نشده است.</p>
-                    </div>
+        <section class="hub-panel season-section" id="game-events">
+            <h2>رویدادها و اطلاعیه‌های فصل</h2>
+            <div class="season-event" id="season-entry" data-calendar-start="{{ season.event_date }}" data-calendar-kind="event" data-calendar-title="{{ season.event_title }}">
+                <strong>{{ season.event_title }}</strong>
+                <time datetime="{{ season.event_date }}">{{ season.event_date }}</time>
+                <a href="{{ season.source }}">منبع رسمی ←</a>
+            </div>
+        </section>
+        <section class="hub-panel season-section" id="game-month">
+            <h2>تقویم شمسی</h2>
+            <div id="iran-month" class="iran-month">
+                <div class="month-controls">
+                    <button type="button" data-month-step="-1">ماه قبل</button>
+                    <button type="button" data-month-step="1">ماه بعد</button>
                 </div>
-            </section>
+                <table>
+                    <caption>تقویم ایران</caption>
+                    <thead><tr><th scope="col">ش</th><th scope="col">ی</th><th scope="col">د</th><th scope="col">س</th><th scope="col">چ</th><th scope="col">پ</th><th scope="col">ج</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <p class="month-legend"><span>رویداد و اطلاعیه</span><span>تخفیف</span></p>
+                <noscript>برای نمایش تقویم شمسی جاوااسکریپت را فعال کن.</noscript>
+            </div>
+        </section>
             <section class="hub-panel" id="game-articles">
-                <div class="section-head"><h2>اخبار و مقالات مرتبط</h2><a class="text-link" href="{% url 'Dblog:post_list' %}">وبلاگ ←</a></div>
-                <ul class="hub-posts">
-                    {% for post in posts %}
-                        <li><a href="{% url 'Dblog:post_detail' post.slug %}">
-                            {% if post.image %}<img src="{{ post.image.url }}" alt="" loading="lazy">{% endif %}
-                            <span><strong>{{ post.title }}</strong><small>{{ post.summary|truncatechars:85 }}</small></span>
-                        </a></li>
-                    {% empty %}<li>هنوز مقاله‌ای برای این بازی منتشر نشده است.</li>{% endfor %}
-                </ul>
+                <div class="section-head">
+                    <h2>اخبار و مقالات مرتبط</h2>
+                    {% if game.style != 'cod' %}
+                        <a class="text-link" href="{% url 'Dblog:post_list' %}">وبلاگ ←</a>
+                    {% endif %}
+                </div>
+                {% if game.style != 'cod' %}
+                    <article class="season-news" id="game-news">
+                        <img src="{% static 'Dpages/art/' %}season-{{ game.style }}.webp" alt="" loading="lazy">
+                        <div><h3>{{ season.title }}</h3><p>{{ season.summary }}</p>
+                        {% if season.news_date %}<time datetime="{{ season.news_date }}">{{ season.news_date }}</time>{% endif %}
+                        <a class="text-link" href="{{ season.source }}">خبر رسمی ←</a></div>
+                    </article>
+                    <ul class="hub-posts">
+                        {% for post in posts %}
+                            {% include 'Dblog/_post_row.html' %}
+                        {% empty %}<li>هنوز مقاله‌ای برای این بازی منتشر نشده است.</li>{% endfor %}
+                    </ul>
+                {% endif %}
             </section>
         </div>
+        <section class="hub-panel hub-faq" id="game-faq">
+            <h2>سوالات متداول {{ game.name }}</h2>
+            {% for question, answer in faqs %}
+                <details>
+                    <summary>{{ question }}{% if game.style == 'pubg' %}<span class="pubg-faq-icon" aria-hidden="true"></span>{% endif %}</summary>
+                    <p>{{ answer }}</p>
+                </details>
+            {% endfor %}
+        </section>
     </div>
 </div>
 {% endblock %}

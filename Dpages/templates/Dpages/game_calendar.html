@@ -1,7 +1,8 @@
 {% extends 'Dpages/base.html' %}
+{% load static %}
 {% block title %}تقویم بازی‌ها | DRAXO SHOP{% endblock %}
 {% block content %}
-<div class="shell">
+<div class="shell season-picker">
     <section class="portal-intro">
         <h1>تقویم بازی‌ها</h1>
         <p>بازی‌ات را انتخاب کن تا محصولات و وضعیت رویدادهای آن را ببینی.</p>
@@ -10,6 +11,7 @@
         {% for game in games %}
             <li class="game game-{{ game.style }}">
                 <a class="game-link" href="{% url 'Dpages:game_detail' game.slug %}">
+                    <img class="picker-image" src="{% static 'Dpages/art/' %}season-{{ game.style }}.webp" alt="" loading="lazy">
                     <h2 lang="en" dir="ltr">{{ game.name }}</h2>
                     <p>{{ game.services }}</p>
                     <span class="game-arrow" aria-hidden="true">↙</span>
