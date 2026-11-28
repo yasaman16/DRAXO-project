@@ -1,0 +1,169 @@
+.season-hub.game-pubg {
+    --hub-accent: #93e7ff;
+    --accent: var(--hub-accent);
+    --surface: #0b1b2b;
+    --canvas: #081523;
+    --border: #2d5269;
+    --muted: #adc5d8;
+    color: #eff8ff;
+    position: relative;
+    isolation: isolate;
+}
+
+.game-pubg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at 15% 18%, #1a77944d, transparent 58%);
+    pointer-events: none;
+}
+
+.game-pubg .hub-menu,
+.game-pubg .hub-panel {
+    background: linear-gradient(155deg, #102940, var(--surface) 60%);
+    box-shadow: inset 0 1px #a0eaff26;
+}
+
+.game-pubg .hub-menu .text-link,
+.game-pubg .hub-panel .text-link { color: var(--hub-accent); }
+.game-pubg .hub-panel h2 { border-inline-start: 3px solid #66c8ea; padding-inline-start: .65rem; }
+.game-pubg #game-articles { grid-column: 1 / -1; }
+.game-pubg .hub-panel { scroll-margin-block-start: 7rem; }
+
+.game-pubg .hub-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    list-style: none;
+}
+.game-pubg .hub-faq summary::-webkit-details-marker { display: none; }
+.pubg-faq-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: .35rem;
+    color: var(--hub-accent);
+    line-height: 1;
+}
+.pubg-faq-icon::before { content: "+"; }
+.game-pubg .hub-faq details[open] .pubg-faq-icon::before { content: "−"; }
+
+.season-hub.game-pubg .hub-hero {
+    --pubg-x: 0;
+    --pubg-y: 0;
+    min-height: clamp(30rem, 48vw, 42rem);
+    border-color: #65bcde;
+    background: #081625;
+}
+
+.season-hub.game-pubg .hub-hero > img {
+    animation: none;
+    object-position: 26% center;
+    transform: translate(calc(var(--pubg-x) * -10px), calc(var(--pubg-y) * -8px)) scale(1.035);
+    transition: transform .35s ease-out;
+}
+
+.season-hub.game-pubg .hub-hero::after {
+    background: linear-gradient(270deg, #06111be0, #061522a8 29%, #07182813 59%, transparent 78%),
+                linear-gradient(0deg, #081523a8, transparent 45%);
+}
+
+.game-pubg .hub-hero-copy { z-index: 2; }
+.game-pubg .hub-kicker {
+    width: max-content;
+    color: #b6eaff;
+    font-size: .875rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    margin-block: .55rem;
+}
+.game-pubg .season-badge { background: #081928df; }
+.game-pubg .hub-hero h1 { color: #f4fbff; text-shadow: 0 .2rem 1rem #04121d; }
+.game-pubg .hub-hero h1 span { color: var(--hub-accent); }
+.game-pubg .pubg-intro { color: #d7eaf5; max-width: 33ch; margin-block-start: .75rem; }
+.pubg-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.game-pubg .pubg-actions .button-primary {
+    background: linear-gradient(115deg, #ffe08a, #ffbb42);
+    color: #211704;
+    border-color: #ffe293;
+}
+.game-pubg .pubg-secondary { background: #0a1a2de8; color: #e7f7ff; border: 1px solid #73afd1; }
+.pubg-actions .button:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px #93e7ff; }
+
+.pubg-scene, .pubg-snow { position: absolute; inset: 0; pointer-events: none; }
+.pubg-scene { z-index: 1; }
+.pubg-radar {
+    position: absolute;
+    left: 32%;
+    top: 49%;
+    width: clamp(13rem, 35vw, 31rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #a4e8ff85;
+    box-shadow: 0 0 2rem #77dcff29, inset 0 0 2rem #77dcff29;
+    transform: translate(calc(-50% + var(--pubg-x) * 16px), calc(-50% + var(--pubg-y) * 12px));
+    overflow: hidden;
+}
+.pubg-radar i { position: absolute; inset: 16%; border: 1px solid #caf2ff70; border-radius: 50%; }
+.pubg-radar i:nth-child(2) { inset: 32%; }
+.pubg-radar i:nth-child(3) { inset: 47%; background: #b0ecff9c; }
+.pubg-radar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg, transparent 77%, #a5eaff53 99%, #b5eeffbe);
+    animation: pubg-scan 12s linear infinite;
+}
+
+.pubg-aurora {
+    position: absolute;
+    inset: -20% -9% auto auto;
+    width: 78%;
+    height: 68%;
+    background: radial-gradient(ellipse at 50% 30%, #59d6fa8c, transparent 63%),
+                radial-gradient(ellipse at 78% 56%, #47fbd580, transparent 65%);
+    mask-image: linear-gradient(165deg, transparent 10%, #000 38%, transparent 80%);
+    mix-blend-mode: screen;
+    opacity: .36;
+    animation: pubg-aurora-drift 14s ease-in-out infinite alternate;
+}
+
+.pubg-snow {
+    background-image: radial-gradient(circle at 12% 37%, #fff 1px, transparent 2px),
+                      radial-gradient(circle at 79% 70%, #9ee7ff 1px, transparent 2.5px),
+                      radial-gradient(circle at 44% 18%, #fff 1px, transparent 2px);
+    background-size: 137px 173px, 233px 199px, 289px 251px;
+    mask-image: linear-gradient(90deg, #000, #0009 50%, transparent 88%);
+    opacity: .65;
+    animation: pubg-snowfall 24s linear infinite;
+}
+
+@keyframes pubg-scan { to { transform: rotate(1turn); } }
+@keyframes pubg-aurora-drift {
+    from { transform: translateX(-8%) skewX(-12deg); opacity: .28; }
+    to { transform: translateX(9%) skewX(9deg); opacity: .66; }
+}
+@keyframes pubg-snowfall { to { background-position: 137px 173px, 233px 199px, 289px 251px; } }
+
+@media (max-width: 48rem) {
+    .season-hub.game-pubg .hub-hero { min-height: 38rem; align-items: end; }
+    .season-hub.game-pubg .hub-hero > img { object-position: 35% center; }
+    .season-hub.game-pubg .hub-hero::after {
+        background: linear-gradient(0deg, #06121ffc 10%, #06121fd9 37%, #06121f1a 72%);
+    }
+    .game-pubg .hub-hero-copy { padding: 1.25rem; }
+    .pubg-radar { top: 29%; left: 52%; }
+    .pubg-aurora { inset-inline: -35%; width: 145%; }
+    .game-pubg .hub-panel { scroll-margin-block-start: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .season-hub.game-pubg .hub-hero > img { transform: none; transition: none; }
+    .pubg-radar { transform: translate(-50%, -50%); }
+    .pubg-radar::after, .pubg-aurora, .pubg-snow { animation: none; }
+}

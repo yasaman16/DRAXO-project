@@ -27,8 +27,6 @@
 .hub-products a,.hub-posts a{height:100%}
 .hub-products a:hover,.hub-posts a:hover{border-color:var(--accent)}
 .hub-products img{width:100%;aspect-ratio:2/1;object-fit:contain;background:#090910;border-radius:.4rem}
-.hub-posts a:has(img){grid-template-columns:3rem minmax(0,1fr)}
-.hub-posts img{width:100%;border-radius:.35rem}
 .hub-posts small,.hub-products small{display:block;color:var(--muted)}
 .hub-empty-stock{grid-template-columns:5rem minmax(0,1fr);align-items:center}
 .hub-empty-stock img{width:100%;border-radius:.4rem}
@@ -36,3 +34,12 @@
 @media(max-width:63rem){.hub-bottom{grid-template-columns:1fr}}
 @media(max-width:46rem){.game-hub{grid-template-columns:minmax(0,1fr)}.hub-main,.hub-menu{grid-column:auto;grid-row:auto}.hub-menu nav{display:flex;flex-wrap:wrap}.hub-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:28rem){.hub-calendar{grid-template-columns:1fr}}
+
+.hub-faq h2{margin-block-end:.7rem}
+.hub-faq details{border:1px solid var(--border);border-radius:.65rem;background:var(--canvas);margin-block:.5rem;overflow:hidden}
+.hub-faq summary{cursor:pointer;padding:.75rem 1rem;font-weight:bold}
+.hub-faq details[open] summary{color:var(--accent)}
+.hub-faq details p{padding:0 1rem .85rem;color:var(--muted)}
+.game-hub.game-pubg{--hub-accent:#8ad8ff}
+.game-hub.game-fire{--hub-accent:#ffa8dd}
+.game-hub.game-clash{--hub-accent:#bdaaff}

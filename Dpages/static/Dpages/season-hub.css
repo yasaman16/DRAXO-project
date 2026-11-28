@@ -1,0 +1,120 @@
+.game-dropdown{position:relative}.game-dropdown summary{cursor:pointer;white-space:nowrap}.game-dropdown div{position:absolute;z-index:12;inset-block-start:calc(100% + .4rem);inset-inline-start:0;min-width:12rem;padding:.45rem;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:.85rem;box-shadow:0 .7rem 2rem #10062250}.game-dropdown a{display:block;padding:.45rem;border-radius:.4rem}.game-dropdown a:hover{background:var(--canvas)}
+.game-hub.season-hub{display:block;width:min(100% - 2rem,86rem);margin-block:1rem 4rem}.season-hub .hub-main{display:block}.season-hub .hub-panel{margin-block:1rem;padding:clamp(1rem,3vw,2rem)}.season-hub .hub-menu{display:flex;position:sticky;top:0;z-index:4;flex-wrap:wrap;gap:.45rem;align-items:center;margin-block-end:.8rem;padding:.55rem .75rem;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--surface) 94%,transparent)}.season-hub .hub-menu nav{display:flex;flex-wrap:wrap;gap:.2rem}.season-hub .hub-hero{min-height:clamp(25rem,55vw,42rem);background:#121123}.season-hub .hub-hero h1{font-size:clamp(2rem,5vw,4.5rem)}.season-hub .hub-hero::after{background:linear-gradient(270deg,#0d0a19f0,#0d0a1977 60%,transparent)}.season-hub .hub-hero-copy{position:relative;z-index:1}.season-badge{display:inline-block;padding:.3rem .7rem;border:1px solid var(--hub-accent);border-radius:99px;color:var(--hub-accent);margin-block-end:.55rem}.season-hub .hub-hero>img{animation:season-drift 24s ease-in-out infinite alternate}.season-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}.season-particles i{position:absolute;inset-inline-start:var(--x);top:var(--y);width:.34rem;aspect-ratio:1;background:var(--hub-accent);box-shadow:0 0 1rem var(--hub-accent);border-radius:50%;animation:season-glide 8s linear infinite;animation-delay:var(--delay)}@keyframes season-glide{from{transform:translate(0,3rem);opacity:0}25%{opacity:.8}to{transform:translate(-2rem,-6rem);opacity:0}}@keyframes season-drift{to{transform:scale(1.075) translateX(.5%)}}
+.season-section h2,.season-hub .hub-panel h2{border-inline-start:3px solid var(--hub-accent);padding-inline-start:.6rem}.season-event{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;border:1px solid var(--border);border-inline-start:3px solid #3c94e6;border-radius:.65rem;background:var(--canvas);padding:.9rem;margin-block-start:.8rem}.season-event time,.season-news time{color:var(--muted)}.season-event a{margin-inline-start:auto;color:var(--accent)}.season-hub .hub-bottom{display:block}.season-hub .hub-products a{grid-template-rows:auto 1fr auto}.product-art{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:.55rem;background:radial-gradient(ellipse,#31426a,#0e1225);color:white}.season-hub .product-art img{height:80%;width:85%;aspect-ratio:auto;object-fit:contain;background:transparent}.product-art span{font:bold 1.3rem system-ui}.season-news{display:grid;grid-template-columns:minmax(6rem,12rem) 1fr;gap:.85rem;padding:.65rem;margin-block:1rem;border:1px solid var(--border);border-radius:.75rem;background:var(--canvas)}.season-news img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.45rem}.season-news p{color:var(--muted);margin-block:.35rem}.season-news a{display:inline-block;margin-inline-start:.55rem}
+.iran-month{margin-block-start:.75rem}.month-controls{display:flex;gap:.5rem}.month-controls button{font:inherit;color:var(--ink);background:var(--canvas);border:1px solid var(--border);padding:.3rem .7rem;border-radius:.45rem;cursor:pointer}.iran-month table{table-layout:fixed;width:100%;border-spacing:clamp(.15rem,.55vw,.45rem);text-align:center}.iran-month caption{font-weight:bold;padding:.6rem}.iran-month td{height:clamp(2.5rem,7vw,5rem);vertical-align:top;padding:.2rem;border:1px solid var(--border);border-radius:.45rem;background:var(--canvas)}.iran-month td:empty{visibility:hidden}.iran-month td[aria-current]{outline:2px solid var(--accent);outline-offset:-2px;font-weight:bold}.month-mark{display:block;min-height:.5rem;border-radius:99px;margin-block:.1rem}.event-mark,.month-legend span:first-child::before{background:#378dde}.discount-mark,.month-legend span:last-child::before{background:#d97c24}.month-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.month-legend span::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-inline-end:.35rem}.season-picker .portal-grid .game-link{background:linear-gradient(0deg,#100b22dc,transparent 130%);color:white}.season-picker .picker-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.season-picker .game p{color:#ebe1ff}
+@media(max-width:48rem){.season-hub .hub-menu{position:static}.season-hub .hub-hero{min-height:24rem}.season-hub .hub-hero>img{object-position:30% center}}
+@media(prefers-reduced-motion:reduce){.season-hub .hub-hero>img,.season-particles i{animation:none}}
+
+.season-hub.game-cod{position:relative;isolation:isolate}
+.season-hub.game-cod::before{content:"";position:absolute;inset:0 0 -1rem;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 92% 18%,#d8912828,transparent 57%),radial-gradient(ellipse at 12% 70%,#803cff24,transparent 55%),repeating-linear-gradient(90deg,transparent 0 47px,#dfac5620 47px 48px);mask-image:linear-gradient(#000 0%,#000 90%,transparent)}
+.game-cod .hub-hero h1{font-size:clamp(1.9rem,4.6vw,4.3rem);color:#fff2d8;text-shadow:0 .15rem .9rem #291800;letter-spacing:-.035em}
+.game-cod .hub-hero h1 span{color:#eac787}
+.game-cod .hub-hero-copy>p{color:#e3d4bb}
+.game-cod .season-particles{z-index:1}
+.game-cod .season-particles i{width:.23rem;background:#ffcf79;box-shadow:0 0 .8rem .15rem #f5a64388;animation-duration:11s}
+.game-cod .season-particles i:nth-child(even){width:.42rem;border-radius:25%;transform:rotate(45deg);animation-duration:15s}
+.game-cod .season-particles::after {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background: radial-gradient(ellipse at 20% 65%, #ffad5140, transparent 44%),
+                radial-gradient(ellipse at 55% 15%, #8d69fa38, transparent 42%);
+    animation: cod-light-drift 12s ease-in-out infinite alternate;
+}
+.season-hub.game-cod .hub-panel {
+    background: radial-gradient(ellipse at top right, #bb7e2b18, transparent 55%),
+                var(--surface);
+}
+.game-cod #game-articles {
+    border-inline-start-color: #bb8849;
+}
+@keyframes cod-light-drift {
+    from { transform: translateX(-5%); opacity: .45; }
+    to { transform: translateX(5%); opacity: .85; }
+}
+.dispatch-page{max-width:68rem;margin-block:2.5rem 4rem}.dispatch-page h1{margin-block-end:1rem}
+.dispatch-page .hub-posts{display:grid;list-style:none;margin:0;padding:0;gap:.6rem}
+.dispatch-row{border:1px solid var(--border);border-radius:.65rem;background:var(--canvas);overflow:hidden}
+.dispatch-row summary{cursor:pointer;list-style:none;display:flex;gap:.75rem;align-items:center;padding:.65rem}
+.dispatch-row summary::-webkit-details-marker,.game-cod .hub-faq summary::-webkit-details-marker{display:none}
+.dispatch-row summary > .dispatch-cover {
+    display: block;
+    width: clamp(4rem, 18vw, 8rem);
+    max-width: 8rem;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex: none;
+    object-fit: cover;
+    border-radius: .4rem;
+}
+.dispatch-row strong{min-width:0;overflow-wrap:anywhere}
+.dispatch-toggle{margin-inline-start:auto;color:var(--accent);flex:none}.dispatch-toggle::before{content:"+"}.dispatch-row[open] .dispatch-toggle::before{content:"\2212"}
+.dispatch-row[open],.game-cod .hub-faq details[open]{border-color:color-mix(in srgb,#e6a532,var(--border) 25%);box-shadow:0 0 1.2rem #d0891f1e}
+.dispatch-body{padding:.4rem 1rem 1rem;color:var(--muted)}.dispatch-body .text-link{display:inline-block;margin-block-start:.5rem}
+.game-cod .hub-faq summary{display:flex;align-items:center;gap:1rem;list-style:none}
+.game-cod .hub-faq summary::after{content:"+";margin-inline-start:auto;display:grid;place-items:center;width:1.45rem;height:1.45rem;flex:none;background:#e7ac48;color:#201604;border-radius:.25rem}
+.game-cod .hub-faq details[open] summary::after{content:"\2212"}
+@media(prefers-reduced-motion:reduce){.game-cod .season-particles i,.game-cod .season-particles::after{animation:none}}
+
+.season-hub.game-cod {
+    --hub-accent: #e2a951;
+    --cod-line: color-mix(in srgb, var(--hub-accent) 40%, var(--border));
+    --cod-tint: color-mix(in srgb, var(--hub-accent) 12%, var(--canvas));
+}
+.season-hub.game-cod .hub-menu {
+    border-color: var(--cod-line);
+    box-shadow: inset 0 1px #e2a95138, 0 .5rem 1.4rem #08061030;
+}
+.season-hub.game-cod .hub-menu strong {
+    color: var(--ink);
+    border-color: var(--cod-line);
+}
+.season-hub.game-cod .hub-hero {
+    border-color: #bc873f;
+    box-shadow: 0 0 1.5rem #d8943528;
+}
+.season-hub.game-cod .hub-hero .button-primary {
+    background: linear-gradient(120deg, #f8cf85, #dc983e);
+    border-color: #f3c470;
+    color: #231607;
+    box-shadow: 0 .25rem 1rem #d68b3438;
+}
+.season-hub.game-cod .hub-panel {
+    border-block-start-color: var(--cod-line);
+    scroll-margin-block-start: 6rem;
+}
+.season-hub.game-cod #game-products {
+    background: linear-gradient(130deg, #a46b2930, transparent 60%), var(--surface);
+}
+.season-hub.game-cod #game-month {
+    background: linear-gradient(140deg, #6d53b22e, transparent 65%), var(--surface);
+}
+.season-hub.game-cod .hub-empty-stock,
+.season-hub.game-cod .season-event {
+    background: linear-gradient(110deg, var(--cod-tint), var(--canvas) 70%);
+    border-color: var(--cod-line);
+}
+.season-hub.game-cod .season-event time {
+    direction: ltr;
+    padding: .15rem .45rem;
+    border: 1px solid var(--cod-line);
+    border-radius: .4rem;
+}
+.season-hub.game-cod .hub-menu nav a:is(:hover, :focus-visible),
+.season-hub.game-cod .month-controls button:is(:hover, :focus-visible),
+.season-hub.game-cod .hub-faq summary:is(:hover, :focus-visible) {
+    background: var(--cod-tint);
+    color: var(--ink);
+    outline: 1px solid var(--cod-line);
+    outline-offset: -1px;
+}
+.season-hub.game-cod .hub-hero .button-primary:is(:hover, :focus-visible) {
+    box-shadow: 0 0 1.25rem #ecae60a0;
+}
+.season-hub.game-cod .iran-month td[aria-current] {
+    background: var(--cod-tint);
+    outline-color: var(--hub-accent);
+}
+@media (max-width: 48rem) {
+    .season-hub.game-cod .hub-panel { scroll-margin-block-start: 1rem; }
+}
