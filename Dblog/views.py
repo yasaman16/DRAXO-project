@@ -15,4 +15,6 @@ def post_detail_view(request, slug):
             if not sections:
                 sections.append({'title': None, 'lines': []})
             sections[-1]['lines'].append(line)
+    for section in sections:
+        section['body'] = '\n'.join(section.pop('lines'))
     return render(request, 'Dblog/post_detail.html', {'post': post, 'sections': sections})
