@@ -23,28 +23,43 @@ themeButton.addEventListener('click', () => {
 
 const musicButton = document.querySelector('#music-toggle');
 const tracks = {
-    pubg: [0.30, 'triangle', [43, 50, 55, 58, 41, 48, 53, 55]],
-    cod: [0.22, 'triangle', [38, 45, 50, 53, 36, 43, 48, 51]],
     fire: [0.17, 'sine', [50, 57, 62, 65, 48, 55, 60, 67]],
     clash: [0.32, 'sine', [48, 55, 60, 64, 53, 57, 65, 69]],
 };
 
-const homeAudio = document.querySelector('#home-soundtrack');
-if (musicButton && homeAudio) {
-    homeAudio.volume = 0.35;
+const soundtrackAudio = document.querySelector('#home-soundtrack, #pubg-soundtrack, #cod-soundtrack');
+if (musicButton && soundtrackAudio) {
+    soundtrackAudio.volume = 0.35;
     const updateMusicState = () => {
-        musicButton.setAttribute('aria-pressed', String(!homeAudio.paused));
+        musicButton.setAttribute('aria-pressed', String(!soundtrackAudio.paused));
     };
-    homeAudio.addEventListener('play', updateMusicState);
-    homeAudio.addEventListener('pause', updateMusicState);
+    soundtrackAudio.addEventListener('play', updateMusicState);
+    soundtrackAudio.addEventListener('pause', updateMusicState);
+    updateMusicState();
+
+    if (soundtrackAudio.autoplay) {
+        const retryAutoplay = event => {
+            if (!event.isTrusted || musicButton.contains(event.target)) return;
+            soundtrackAudio.play().catch(() => {});
+        };
+        const clearAutoplayRetry = () => {
+            document.removeEventListener('click', retryAutoplay, true);
+        };
+        if (soundtrackAudio.paused) {
+            document.addEventListener('click', retryAutoplay, true);
+            soundtrackAudio.addEventListener('play', clearAutoplayRetry, { once: true });
+        }
+        musicButton.addEventListener('click', clearAutoplayRetry, { once: true });
+    }
+
     musicButton.addEventListener('click', async () => {
-        if (!homeAudio.paused) {
-            homeAudio.pause();
+        if (!soundtrackAudio.paused) {
+            soundtrackAudio.pause();
             return;
         }
         musicButton.disabled = true;
         try {
-            await homeAudio.play();
+            await soundtrackAudio.play();
             musicButton.removeAttribute('title');
         } catch {
             musicButton.title = "پخش موسیقی در دسترس نیست";
@@ -53,7 +68,7 @@ if (musicButton && homeAudio) {
             musicButton.disabled = false;
         }
     });
-    window.addEventListener('pagehide', () => homeAudio.pause());
+    window.addEventListener('pagehide', () => soundtrackAudio.pause());
 } else if (musicButton && tracks[musicButton.dataset.track]) {
     const [beat, waveform, notes] = tracks[musicButton.dataset.track];
     let context;
