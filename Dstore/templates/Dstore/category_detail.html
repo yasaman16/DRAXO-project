@@ -13,6 +13,8 @@
         .product-card:hover { border-color: #00f3ff; box-shadow: 0 0 15px #00f3ff; }
         .price { color: #ff007f; font-weight: bold; margin: 10px 0; }
         .btn { background: #ff007f; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; display: inline-block; }
+        button.btn { border: 0; font: inherit; cursor: pointer; }
+        .product-card form { margin-block-start: auto; }
     </style>
     {% include 'Dpages/_responsive_styles.html' %}
 </head>
@@ -23,7 +25,7 @@
         <h2 class="section-title">{{ title }}</h2>
         <div class="grid">
             {% for product in products %}
-                {% include "Dstore/_product_card.html" with product=product only %}
+                {% include "Dstore/_product_card.html" with product=product user=user csrf_token=csrf_token only %}
             {% endfor %}
         </div>
     {% empty %}

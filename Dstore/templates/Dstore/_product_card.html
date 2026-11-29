@@ -2,5 +2,13 @@
     {% if product.image %}<img src="{{ product.image.url }}" alt="" width="100%" style="border-radius: 5px;">{% endif %}
     <h3>{{ product.title }}</h3>
     <div class="price">{{ product.price }} تومان</div>
-    <a href="{% url 'Dorder:add_to_cart' product.id %}" class="btn">افزودن به سبد</a>
+    {% if user.is_authenticated %}
+        <form action="{% url 'Dorder:add_to_cart' product.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn">افزودن به سبد</button>
+        </form>
+    {% else %}
+        {% url 'Dstore:category_detail' product.category.slug as category_url %}
+        <a href="{% url 'Daccount:login' %}?next={{ category_url|urlencode }}" class="btn">افزودن به سبد</a>
+    {% endif %}
 </div>

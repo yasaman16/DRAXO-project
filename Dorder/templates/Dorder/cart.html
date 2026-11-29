@@ -12,6 +12,7 @@
         .total { text-align: left; font-size: 20px; color: #ff007f; margin-top: 20px; }
         .btn { padding: 10px 20px; border-radius: 5px; text-decoration: none; color: white; }
         .btn-remove { background: #ff4d4d; }
+        button.btn-remove { border: 0; font: inherit; cursor: pointer; }
         .btn-checkout { background: #8b5cf6; display: inline-block; margin-top: 20px;}
     </style>
     {% include 'Dpages/_responsive_styles.html' %}
@@ -29,7 +30,10 @@
                     </div>
                     <div>
                         <p>جمع: {{ item.get_cost }} تومان</p>
-                        <a href="{% url 'Dorder:remove_from_cart' item.id %}" class="btn btn-remove">حذف</a>
+                        <form action="{% url 'Dorder:remove_from_cart' item.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-remove">حذف</button>
+                        </form>
                     </div>
                 </div>
             {% endfor %}
