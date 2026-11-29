@@ -36,12 +36,12 @@
         .article-toc a { color: #d8bbff; }
         @media (max-width: 34rem) { .header { padding-inline: 1rem; gap: 1rem; } }
     </style>
-    {% include 'Dpages/_responsive_styles.html' %}
+    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
 </head>
 <body class="article-page">
     <header class="header">
         <a href="/" class="logo">DRAXO</a>
-        <a href="{{ blog_url }}" style="color: #fff; text-decoration: none;">بازگشت به وبلاگ</a>
+        <a href="{{ blog_url }}" style="color: var(--day-accent, #fff); text-decoration: none;">بازگشت به وبلاگ</a>
     </header>
 
     <main class="container{% if cod_blog or editorial %} cod-article{% endif %}">

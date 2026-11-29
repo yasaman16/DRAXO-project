@@ -1,0 +1,94 @@
+:root[data-theme="light"] {
+    --canvas: #fff;
+    --surface: #fff;
+    --day-ink: #18152b;
+    --day-muted: #50546c;
+    --day-border: #dad9ea;
+    --day-accent: #5630ac;
+    color-scheme: light;
+}
+
+[data-theme="light"] .season-hub {
+    --canvas: #fff;
+    --surface: #fff;
+    --ink: var(--day-ink);
+    --muted: var(--day-muted);
+    --border: var(--day-border);
+    --accent: var(--day-accent);
+}
+
+:root[data-theme="light"] .season-hub.game-fire {
+    background-color: var(--game-backdrop);
+    box-shadow: 0 0 0 .5rem var(--game-backdrop);
+}
+
+[data-theme="light"] .season-hub.game-cod::before {
+    background-color: #16131f;
+}
+
+:root[data-theme="light"] .season-hub:is(.game-cod, .game-pubg, .game-fire, .game-clash) :is(.hub-menu, .hub-panel, .season-event, .hub-empty-stock, #game-products, #game-month),
+[data-theme="light"] .dashboard :is(.dashboard-calendar, .articles-panel, .calendar-sheet),
+[data-theme="light"] .season-picker .portal-intro {
+    background: #fff;
+    color: var(--day-ink);
+}
+
+[data-theme="light"] .season-hub .hub-menu > strong {
+    color: var(--day-ink);
+}
+
+:root[data-theme="light"] .season-hub .hub-menu .text-link,
+:root[data-theme="light"] .season-hub .hub-panel .text-link,
+[data-theme="light"] .season-hub .hub-faq details[open] summary {
+    color: var(--day-accent);
+}
+
+[data-theme="light"] :is(.auth-page, .shop-page, .cart-page, .profile-page, .article-page) {
+    background: #fff;
+    color: var(--day-ink);
+}
+
+[data-theme="light"] :is(.auth-page .box, .shop-page .card, .shop-page .product-card,
+    .cart-page .container, .profile-page .navbar, .profile-page .card,
+    .article-page .header, .article-page .container, .article-page .article-toc) {
+    background: #fff;
+    border-color: var(--day-border);
+    color: var(--day-ink);
+}
+
+[data-theme="light"] .auth-page input {
+    background: #fff;
+    color: var(--day-ink);
+    border-color: var(--day-border);
+}
+
+[data-theme="light"] :is(.auth-page h2, .shop-page h1, .cart-page h1,
+    .profile-page .brand, .profile-page .card-title, .article-page .logo,
+    .article-page .post-title, .article-page .post-body h2) {
+    color: var(--day-accent);
+    text-shadow: none;
+}
+
+[data-theme="light"] :is(.auth-page .helptext, .profile-page .info-item,
+    .profile-page .orders-table th, .profile-page .empty-state, .article-page .post-meta) {
+    color: var(--day-muted);
+}
+
+[data-theme="light"] :is(.profile-page .info-value, .profile-page .orders-table td,
+    .article-page .post-body, .article-page .post-intro) {
+    color: var(--day-ink);
+}
+
+[data-theme="light"] :is(.cart-page .cart-item, .profile-page .card-title,
+    .profile-page .orders-table th, .profile-page .orders-table td, .article-page .post-meta) {
+    border-color: var(--day-border);
+}
+
+[data-theme="light"] :is(.article-page .post-body a, .article-page .article-toc a, .article-page .back-btn) {
+    color: var(--day-accent);
+}
+
+[data-theme="light"] :is(.shop-page .price, .cart-page .total, .profile-page .status.canceled,
+    .auth-page .error, .auth-page .errorlist) { color: #a71949; }
+[data-theme="light"] :is(.profile-page .status.completed, .auth-page .success) { color: #18633c; }
+[data-theme="light"] .profile-page .status.pending { color: #795006; }

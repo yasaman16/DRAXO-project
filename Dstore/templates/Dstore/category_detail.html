@@ -16,7 +16,7 @@
         button.btn { border: 0; font: inherit; cursor: pointer; }
         .product-card form { margin-block-start: auto; }
     </style>
-    {% include 'Dpages/_responsive_styles.html' %}
+    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
 </head>
 <body class="shop-page">
     <h1>بخش {{ category.name }}</h1>

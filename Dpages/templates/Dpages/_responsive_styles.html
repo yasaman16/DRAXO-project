@@ -1,2 +1,6 @@
 {% load static %}
 <link rel="stylesheet" href="{% static 'Dpages/responsive.css' %}?v=4" media="(max-width: 1024px)">
+<link rel="stylesheet" href="{% static 'Dpages/day-theme.css' %}">
+{% if standalone_theme %}
+    <script defer src="{% static 'Dpages/site.js' %}?v=4"></script>
+{% endif %}

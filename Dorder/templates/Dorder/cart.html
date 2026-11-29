@@ -15,7 +15,7 @@
         button.btn-remove { border: 0; font: inherit; cursor: pointer; }
         .btn-checkout { background: #8b5cf6; display: inline-block; margin-top: 20px;}
     </style>
-    {% include 'Dpages/_responsive_styles.html' %}
+    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
 </head>
 <body class="cart-page">
     <div class="container">
@@ -46,11 +46,11 @@
                 <a href="{% url 'Dorder:checkout' order.id %}" class="btn btn-checkout">بازبینی و ثبت سفارش</a>
             </div>
         {% else %}
-            <p style="text-align: center; color: #aaa;">سبد خرید شما خالی است.</p>
+            <p style="text-align: center; color: var(--day-muted, #aaa);">سبد خرید شما خالی است.</p>
         {% endif %}
         
         <div style="text-align: center; margin-top: 30px;">
-            <a href="{% url 'Dstore:store_home' %}" style="color: #00f3ff;">بازگشت به فروشگاه</a>
+            <a href="{% url 'Dstore:store_home' %}" style="color: var(--day-accent, #00f3ff);">بازگشت به فروشگاه</a>
         </div>
     </div>
 </body>

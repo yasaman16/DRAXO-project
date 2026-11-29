@@ -32,13 +32,13 @@
         
         .empty-state { text-align: center; color: #718096; padding: 40px 0; }
     </style>
-    {% include 'Dpages/_responsive_styles.html' %}
+    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
 </head>
 <body class="profile-page">
     <nav class="navbar">
         <a href="/" class="brand">DRAXO</a>
         <div class="nav-actions">
-            <span style="color: #a0aec0;">{{ user.username }}</span>
+            <span style="color: var(--day-muted, #a0aec0);">{{ user.username }}</span>
             <form action="{% url 'Daccount:logout' %}" method="post">
                 {% csrf_token %}
                 <button type="submit" class="btn-logout">خروج از حساب</button>

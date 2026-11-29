@@ -6,11 +6,12 @@ function readTheme() {
 }
 function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
+    if (!themeButton) return;
     themeButton.setAttribute('aria-pressed', String(theme === 'light'));
     themeButton.textContent = theme === 'light' ? 'حالت شب' : 'حالت روز';
 }
 applyTheme(readTheme() === 'light' ? 'light' : 'dark');
-themeButton.addEventListener('click', () => {
+themeButton?.addEventListener('click', () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('draxo-theme', theme); } catch {}
     applyTheme(theme);

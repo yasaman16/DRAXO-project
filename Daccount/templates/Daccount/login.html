@@ -12,7 +12,7 @@
         button { width: 100%; padding: 12px; background: linear-gradient(90deg, #8b5cf6, #ec4899); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 15px; }
         .error { color: #ff4d4d; font-size: 14px; margin-bottom: 10px; }
     </style>
-    {% include 'Dpages/_responsive_styles.html' %}
+    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
 </head>
 <body class="auth-page">
     <div class="box">
@@ -29,7 +29,7 @@
             <button type="submit">ورود</button>
         </form>
         
-        <p style="margin-top: 15px; font-size: 14px;">حساب ندارید؟ <a href="{% url 'Daccount:signup' %}" style="color: #ec4899;">ثبت‌نام کنید</a></p>
+        <p style="margin-top: 15px; font-size: 14px;">حساب ندارید؟ <a href="{% url 'Daccount:signup' %}" style="color: var(--day-accent, #ec4899);">ثبت‌نام کنید</a></p>
     </div>
 </body>
 </html>

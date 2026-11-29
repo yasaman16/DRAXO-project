@@ -17,7 +17,7 @@
         .error { background: rgba(255, 0, 0, 0.2); border: 1px solid #ff4d4d; color: #ff4d4d; }
         .success { background: rgba(0, 255, 0, 0.2); border: 1px solid #00ff00; color: #00ff00; }
     </style>
-    {% include 'Dpages/_responsive_styles.html' %}
+    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
 </head>
 <body class="auth-page">
     <div class="box">
@@ -39,7 +39,7 @@
             <button type="submit">ثبت‌نام</button>
         </form>
         
-        <p style="margin-top: 15px; font-size: 14px;">حساب دارید؟ <a href="{% url 'Daccount:login' %}" style="color: #00f3ff;">وارد شوید</a></p>
+        <p style="margin-top: 15px; font-size: 14px;">حساب دارید؟ <a href="{% url 'Daccount:login' %}" style="color: var(--day-accent, #00f3ff);">وارد شوید</a></p>
     </div>
 </body>
 </html>
