@@ -49,6 +49,20 @@ h1, h2, h3, p, figure { margin: 0; }
 .wordmark span { color: var(--accent); font-size: .66em; }
 .site-nav, .account-nav, .footer-inner { color: var(--muted); font-size: .88rem; }
 .site-nav a:hover, .account-nav a:hover, .footer-inner a:hover { color: var(--accent); }
+.account-nav .logout-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.account-nav .logout-button:hover { color: var(--accent); }
+.account-nav .logout-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (max-width: 1024px) {
+    .account-nav .logout-button { min-block-size: 2.5rem; }
+}
 .account-link { border: 1px solid var(--border); padding: .48rem .8rem; border-radius: .55rem; color: var(--ink); }
 .messages { padding-block: 1rem; }
 .hero {

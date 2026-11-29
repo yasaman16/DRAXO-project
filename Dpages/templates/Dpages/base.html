@@ -7,7 +7,7 @@
     <meta name="description" content="فروشگاه محصولات دیجیتال بازی‌های موبایلی DRAXO SHOP">
     <title>{% block title %}DRAXO SHOP{% endblock %}</title>
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
-    <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=3">
     <script defer src="{% static 'Dpages/site.js' %}?v=3"></script>
     <link rel="stylesheet" href="{% static 'Dpages/season-hub.css' %}?v=5">
     {% block styles %}{% endblock %}
@@ -62,7 +62,10 @@
                 <a href="{% url 'Dorder:cart_detail' %}">سبد خرید</a>
                 {% if user.is_authenticated %}
                     <a class="account-link" href="{% url 'Daccount:profile' %}">حساب من</a>
-                    <a href="{% url 'Daccount:logout' %}">خروج</a>
+                    <form action="{% url 'Daccount:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-button">خروج</button>
+                    </form>
                 {% else %}
                     <a href="{% url 'Daccount:login' %}">ورود</a>
                     <a class="account-link" href="{% url 'Daccount:signup' %}">ثبت‌نام</a>

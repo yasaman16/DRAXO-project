@@ -9,7 +9,7 @@
         .navbar { background-color: #151720; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d3748; }
         .brand { color: #00f3ff; font-size: 24px; font-weight: 800; text-decoration: none; }
         .nav-actions { display: flex; align-items: center; gap: 20px; }
-        .btn-logout { background-color: #ff007f; color: #ffffff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .btn-logout { background-color: #ff007f; color: #ffffff; padding: 8px 16px; border: 0; border-radius: 6px; font-family: inherit; font-size: 14px; cursor: pointer; transition: 0.3s; }
         .btn-logout:hover { background-color: #d9006c; }
         
         .main-container { max-width: 900px; margin: 50px auto; padding: 0 20px; }
@@ -39,7 +39,10 @@
         <a href="/" class="brand">DRAXO</a>
         <div class="nav-actions">
             <span style="color: #a0aec0;">{{ user.username }}</span>
-            <a href="{% url 'Daccount:logout' %}" class="btn-logout">خروج از حساب</a>
+            <form action="{% url 'Daccount:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">خروج از حساب</button>
+            </form>
         </div>
     </nav>
 
