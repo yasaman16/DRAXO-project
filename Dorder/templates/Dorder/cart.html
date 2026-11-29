@@ -43,7 +43,7 @@
             </div>
             
             <div style="text-align: left;">
-                <a href="#" class="btn btn-checkout">ادامه فرآیند خرید و پرداخت</a>
+                <a href="{% url 'Dorder:checkout' order.id %}" class="btn btn-checkout">بازبینی و ثبت سفارش</a>
             </div>
         {% else %}
             <p style="text-align: center; color: #aaa;">سبد خرید شما خالی است.</p>

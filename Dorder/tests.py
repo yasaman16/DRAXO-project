@@ -103,6 +103,74 @@ class CartTests(TestCase):
             OrderItem.objects.create(order=item.order, product=self.product, price=self.product.price)
         self.make_item(self.other_user)
 
+    def test_checkout_reviews_current_price_and_registers_same_order_once(self):
+        item = self.make_item(self.user)
+        url = reverse('Dorder:checkout', args=[item.order_id])
+        self.assertContains(self.client.get(self.cart_url), f'href="{url}"')
+        Product.objects.filter(pk=self.product.pk).update(price=150)
+        review = self.client.get(url)
+        self.assertEqual(review.context['total'], 150)
+        self.assertContains(review, 'قیمت ثبت‌شده در سبد')
+        data = {'review_token': review.context['review_token']}
+        for _ in range(2):
+            self.assertRedirects(self.client.post(url, data), url)
+        item.refresh_from_db()
+        self.assertEqual(item.order.status, 'pending')
+        self.assertEqual(item.price, 150)
+        self.assertEqual(item.quantity, 1)
+        self.assertEqual(Order.objects.filter(user=self.user).count(), 1)
+        self.assertContains(self.client.get(url), 'در انتظار پرداخت')
+
+    def test_checkout_requires_fresh_review_after_price_or_quantity_change(self):
+        item = self.make_item(self.user)
+        url = reverse('Dorder:checkout', args=[item.order_id])
+        review = self.client.get(url)
+        Product.objects.filter(pk=self.product.pk).update(price=160)
+        changed = self.client.post(url, {'review_token': review.context['review_token']})
+        self.assertEqual(changed.status_code, 409)
+        self.assertEqual(changed.context['total'], 160)
+
+        OrderItem.objects.filter(pk=item.pk).update(quantity=2)
+        changed = self.client.post(url, {'review_token': changed.context['review_token']})
+        self.assertEqual(changed.status_code, 409)
+        self.assertEqual(changed.context['total'], 320)
+        item.refresh_from_db()
+        self.assertEqual(item.order.status, 'cart')
+        self.assertEqual(item.price, 120)
+
+        self.assertRedirects(self.client.post(url, {'review_token': changed.context['review_token']}), url)
+        item.refresh_from_db()
+        self.assertEqual(item.order.status, 'pending')
+        self.assertEqual(item.get_cost(), 320)
+
+    def test_checkout_rejects_deactivated_product_or_empty_cart(self):
+        item = self.make_item(self.user)
+        url = reverse('Dorder:checkout', args=[item.order_id])
+        data = {'review_token': self.client.get(url).context['review_token']}
+        Product.objects.filter(pk=self.product.pk).update(is_active=False)
+        for empty in (False, True):
+            if empty:
+                item.delete()
+            response = self.client.post(url, data)
+            self.assertEqual(response.status_code, 409)
+            self.assertFalse(response.context['can_submit'])
+        self.assertEqual(Order.objects.get(pk=item.order_id).status, 'cart')
+
+    def test_checkout_requires_valid_review_and_csrf_from_owner(self):
+        own = self.make_item(self.user)
+        other = self.make_item(self.other_user)
+        url = reverse('Dorder:checkout', args=[own.order_id])
+        foreign_url = reverse('Dorder:checkout', args=[other.order_id])
+        self.assertEqual(self.client.get(foreign_url).status_code, 404)
+        self.assertEqual(self.client.post(foreign_url).status_code, 404)
+        self.assertEqual(self.client.post(url, {'review_token': 'invalid'}).status_code, 409)
+
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        review = client.get(url)
+        self.assertEqual(client.post(url, {'review_token': review.context['review_token']}).status_code, 403)
+        self.assertEqual(Order.objects.get(pk=own.order_id).status, 'cart')
+
 
 class ConcurrentCartTests(TransactionTestCase):
     def test_two_adds_create_one_cart_and_one_line_with_quantity_two(self):

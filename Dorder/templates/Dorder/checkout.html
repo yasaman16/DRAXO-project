@@ -1,0 +1,54 @@
+{% extends 'Dpages/base.html' %}
+
+{% block title %}بازبینی سفارش | DRAXO SHOP{% endblock %}
+
+{% block styles %}
+<style>
+    .checkout-panel { margin-block: 2rem; overflow-wrap: anywhere; }
+    .checkout-items { list-style: none; padding: 0; }
+    .checkout-items li { padding-block: .65rem; border-block-end: 1px solid var(--border); }
+    .checkout-panel .button { margin-block-start: .65rem; cursor: pointer; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="shell home-panel checkout-panel" aria-labelledby="checkout-title">
+    {% if order.status == 'pending' %}
+        <h1 id="checkout-title">سفارش شماره {{ order.id }} ثبت شد</h1>
+        <p class="panel-note">وضعیت سفارش: در انتظار پرداخت</p>
+        <p>مبلغ سفارش: {{ total }} تومان</p>
+        <a class="button button-secondary" href="{% url 'Daccount:profile' %}">مشاهدهٔ سفارش‌ها</a>
+    {% else %}
+        <h1 id="checkout-title">بازبینی سفارش</h1>
+        {% if error %}<p class="panel-note" role="alert">{{ error }}</p>{% endif %}
+        <ul class="checkout-items">
+            {% for item in items %}
+                <li>
+                    <strong>{{ item.product.title }}</strong>
+                    {% if item.product.is_active %}
+                        <p>تعداد: {{ item.quantity }} · قیمت واحد: {{ item.product.price }} تومان</p>
+                        {% if item.price != item.product.price %}
+                            <p>قیمت ثبت‌شده در سبد: {{ item.price }} تومان</p>
+                        {% endif %}
+                    {% else %}
+                        <p>این محصول دیگر قابل خرید نیست.</p>
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li>سبد خرید خالی است.</li>
+            {% endfor %}
+        </ul>
+        {% if can_submit %}
+            <p class="panel-note"><strong>مبلغ نهایی: {{ total }} تومان</strong></p>
+            <form method="post" action="{% url 'Dorder:checkout' order.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="review_token" value="{{ review_token }}">
+                <button type="submit" class="button button-primary">تأیید مبلغ و ثبت سفارش</button>
+            </form>
+        {% elif items %}
+            <p class="panel-note">برای ادامه، کالای غیرفعال را از سبد حذف کنید.</p>
+        {% endif %}
+        <a class="button button-secondary" href="{% url 'Dorder:cart_detail' %}">بازگشت به سبد خرید</a>
+    {% endif %}
+</section>
+{% endblock %}
