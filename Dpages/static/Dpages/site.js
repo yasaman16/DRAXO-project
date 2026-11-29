@@ -10,7 +10,19 @@ function applyTheme(theme) {
     themeButton.setAttribute('aria-pressed', String(theme === 'light'));
     themeButton.textContent = theme === 'light' ? 'حالت شب' : 'حالت روز';
 }
-applyTheme(readTheme() === 'light' ? 'light' : 'dark');
+function syncTheme() {
+    applyTheme(readTheme() === 'light' ? 'light' : 'dark');
+}
+
+syncTheme();
+window.addEventListener('pageshow', event => {
+    if (event.persisted) syncTheme();
+});
+window.addEventListener('storage', event => {
+    if (event.storageArea === localStorage && (event.key === 'draxo-theme' || event.key === null)) {
+        syncTheme();
+    }
+});
 themeButton?.addEventListener('click', () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('draxo-theme', theme); } catch {}
