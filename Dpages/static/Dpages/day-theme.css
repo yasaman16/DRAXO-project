@@ -17,6 +17,34 @@
     --accent: var(--day-accent);
 }
 
+[data-theme="light"] .season-hub.game-cod {
+    --game-day-ink: #70450f;
+    --game-day-line: #bc812c;
+    --game-day-highlight: #ebbc68;
+    --game-day-tint: #fff6e5;
+}
+
+[data-theme="light"] .season-hub.game-pubg {
+    --game-day-ink: #08566a;
+    --game-day-line: #1590ad;
+    --game-day-highlight: #6ad3d3;
+    --game-day-tint: #e9f8fa;
+}
+
+[data-theme="light"] .season-hub.game-fire {
+    --game-day-ink: #643790;
+    --game-day-line: #9455cc;
+    --game-day-highlight: #f1aa67;
+    --game-day-tint: #f5edfd;
+}
+
+[data-theme="light"] .season-hub.game-clash {
+    --game-day-ink: #254a96;
+    --game-day-line: #5279d1;
+    --game-day-highlight: #dba43e;
+    --game-day-tint: #edf3ff;
+}
+
 :root[data-theme="light"] .season-hub.game-fire {
     background-color: var(--game-backdrop);
     box-shadow: 0 0 0 .5rem var(--game-backdrop);
@@ -33,14 +61,52 @@
     color: var(--day-ink);
 }
 
+[data-theme="light"] .season-hub :is(.hub-menu, .hub-panel) {
+    box-shadow: inset 0 3px var(--game-day-line);
+}
+
+[data-theme="light"] .season-hub .hub-panel h2 {
+    border-inline-start-color: var(--game-day-line);
+}
+
 [data-theme="light"] .season-hub .hub-menu > strong {
-    color: var(--day-ink);
+    background: var(--game-day-tint);
+    color: var(--game-day-ink);
+    border-color: color-mix(in srgb, var(--game-day-line) 40%, white);
 }
 
 :root[data-theme="light"] .season-hub .hub-menu .text-link,
 :root[data-theme="light"] .season-hub .hub-panel .text-link,
 [data-theme="light"] .season-hub .hub-faq details[open] summary {
-    color: var(--day-accent);
+    color: var(--game-day-ink);
+}
+
+[data-theme="light"] .season-hub .iran-month caption {
+    background: var(--game-day-tint);
+    border-block-end: 2px solid var(--game-day-highlight);
+    border-radius: .55rem;
+    color: var(--game-day-ink);
+}
+
+[data-theme="light"] .season-hub .iran-month th {
+    color: var(--game-day-ink);
+}
+
+[data-theme="light"] .season-hub .iran-month td[aria-current] {
+    background: var(--game-day-tint);
+    outline-color: var(--game-day-line);
+    color: var(--game-day-ink);
+}
+
+[data-theme="light"] .season-hub .month-controls button {
+    border-color: color-mix(in srgb, var(--game-day-line) 45%, white);
+    color: var(--game-day-ink);
+}
+
+[data-theme="light"] .season-hub .month-controls button:is(:hover, :focus-visible) {
+    background: var(--game-day-tint);
+    color: var(--game-day-ink);
+    outline-color: var(--game-day-line);
 }
 
 [data-theme="light"] :is(.auth-page, .shop-page, .cart-page, .profile-page, .article-page) {
