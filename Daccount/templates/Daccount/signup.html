@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ثبت‌نام در DRAXO</title>
     <style>
         body { background-color: #0b0c10; color: #fff; font-family: Tahoma, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
@@ -16,8 +17,9 @@
         .error { background: rgba(255, 0, 0, 0.2); border: 1px solid #ff4d4d; color: #ff4d4d; }
         .success { background: rgba(0, 255, 0, 0.2); border: 1px solid #00ff00; color: #00ff00; }
     </style>
+    {% include 'Dpages/_responsive_styles.html' %}
 </head>
-<body>
+<body class="auth-page">
     <div class="box">
         <h2>ساخت حساب جدید</h2>
 
