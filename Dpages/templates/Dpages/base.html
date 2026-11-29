@@ -1,16 +1,17 @@
 {% load static %}
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="فروشگاه محصولات دیجیتال بازی‌های موبایلی DRAXO SHOP">
     <title>{% block title %}DRAXO SHOP{% endblock %}</title>
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
-    <link rel="stylesheet" href="{% static 'Dpages/home.css' %}">
-    <script defer src="{% static 'Dpages/site.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=2">
+    <script defer src="{% static 'Dpages/site.js' %}?v=3"></script>
     <link rel="stylesheet" href="{% static 'Dpages/season-hub.css' %}?v=5">
     {% block styles %}{% endblock %}
+    {% include 'Dpages/_responsive_styles.html' %}
 </head>
 <body>
     <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
@@ -45,11 +46,15 @@
                         <span class="music-symbol" aria-hidden="true">♫</span>
                     </button>
                     {% if soundtrack == 'home' %}
-                        <audio id="home-soundtrack" src="{% static 'Dpages/bg-music.mp3' %}" preload="none" loop></audio>
+                        <audio id="home-soundtrack" src="{% static 'Dpages/bg-music.mp3' %}" autoplay loop></audio>
                     {% elif soundtrack == 'pubg' %}
                         <audio id="pubg-soundtrack" src="{% static 'Dpages/pubgy2.mp3' %}" autoplay loop></audio>
                     {% elif soundtrack == 'cod' %}
                         <audio id="cod-soundtrack" src="{% static 'Dpages/call-of-duty.mp3' %}" autoplay loop></audio>
+                    {% elif soundtrack == 'fire' %}
+                        <audio id="fire-soundtrack" src="{% static 'Dpages/free-fire-soundtrack.mp3' %}" autoplay loop></audio>
+                    {% elif soundtrack == 'clash' %}
+                        <audio id="clash-soundtrack" src="{% static 'Dpages/clash-royale-soundtrack.mp3' %}" autoplay loop></audio>
                     {% endif %}
                 {% endif %}
             </div>
@@ -76,6 +81,17 @@
             <a class="wordmark" href="{% url 'Dpages:home' %}" dir="ltr">DRAXO <span>SHOP</span></a>
             <a href="{% url 'Dstore:store_home' %}">فروشگاه</a>
             <a href="{% url 'Dblog:post_list' %}">وبلاگ</a>
+            {% if soundtrack == 'fire' or soundtrack == 'clash' %}
+                <small dir="ltr" lang="en">
+                    {% if soundtrack == 'fire' %}
+                        <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500029">Exit the Premises</a>
+                    {% else %}
+                        <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100848">Heroic Age</a>
+                    {% endif %}
+                    by Kevin MacLeod ·
+                    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+                </small>
+            {% endif %}
         </div>
     </footer>
 </body>

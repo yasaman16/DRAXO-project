@@ -3,9 +3,15 @@
 {% block title %}{{ game.name }} | DRAXO SHOP{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'Dpages/game-detail.css' %}">
+{% if game.style == 'fire' or game.style == 'pubg' or game.style == 'clash' %}
+    <link rel="stylesheet" href="{% static 'Dpages/game-backgrounds.css' %}">
+{% endif %}
 {% if game.style == 'pubg' %}
     <link rel="stylesheet" href="{% static 'Dpages/pubg-hub.css' %}">
     <script defer src="{% static 'Dpages/pubg-hero.js' %}"></script>
+{% elif game.style == 'fire' %}
+    <link rel="stylesheet" href="{% static 'Dpages/fire-hub.css' %}">
+    <script defer src="{% static 'Dpages/fire-hero.js' %}"></script>
 {% endif %}
 <script defer src="{% static 'Dpages/season-calendar.js' %}"></script>
 {% endblock %}
@@ -27,6 +33,9 @@
             {% if game.style == 'pubg' %}
                 <img src="{% static 'Dpages/art/pubg-aurora.webp' %}" alt="" width="1774" height="887" fetchpriority="high">
                 {% include 'Dpages/_pubg_hero_scene.html' %}
+            {% elif game.style == 'fire' %}
+                <img src="{% static 'Dpages/art/fire-anniversary.webp' %}" alt="" width="1774" height="887" fetchpriority="high">
+                {% include 'Dpages/_fire_hero_scene.html' %}
             {% else %}
             <img src="{% static 'Dpages/art/' %}season-{{ game.style }}.webp" alt="" fetchpriority="high">
             <div class="season-particles" aria-hidden="true"><i style="--x:55%;--y:72%;--delay:-4s"></i><i style="--x:67%;--y:45%;--delay:-7s"></i><i style="--x:83%;--y:75%;--delay:-2s"></i><i style="--x:91%;--y:40%;--delay:-6s"></i></div>
@@ -44,12 +53,16 @@
                         <a class="button button-primary" href="#game-events">دیدن رویدادها</a>
                         <a class="button pubg-secondary" href="#game-products">بسته‌های یوسی</a>
                     </div>
+                {% elif game.style == 'fire' %}
+                    <p class="hub-kicker" lang="en">FREE FIRE</p>
+                    <h1 id="game-hero-title">فری فایر<br><span>از فرود تا بویاه!</span></h1>
                 {% else %}
                     <p class="hub-kicker" lang="en">{{ game.name }}</p><h1 id="game-hero-title">{{ game_headline.0 }}<br><span>{{ game_headline.1 }}</span></h1>
                 {% endif %}
                 {% if game.style != 'pubg' %}
                     <p>{{ game.services }}</p>
-                    <a class="button button-primary" href="#game-products">دیدن محصولات</a>
+                    <a class="button button-primary" href="#game-products">{% if game.style == 'fire' %}بسته‌های دایموند{% else %}دیدن محصولات{% endif %}</a>
+                    {% if game.style == 'fire' %}<a class="button fire-secondary" href="#game-events">دیدن رویدادها</a>{% endif %}
                 {% endif %}
             </div>
         </section>
