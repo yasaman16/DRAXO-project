@@ -51,6 +51,15 @@ class CartTests(TestCase):
         self.assertEqual(self.client.post(self.add_url).status_code, 404)
         self.assertFalse(Order.objects.filter(user=self.user).exists())
 
+    def test_home_calculator_submits_selected_quantity(self):
+        response = self.client.get('/', {'game': 'free-fire', 'pack': self.product.pk})
+        self.assertContains(response, 'data-unit-price="120"')
+        self.assertContains(response, f'action="{self.add_url}"')
+        self.assertRedirects(self.client.post(self.add_url, {'quantity': 3}), self.cart_url)
+        self.assertRedirects(self.client.post(self.add_url, {'quantity': 2}), self.cart_url)
+        self.assertEqual(self.client.post(self.add_url, {'quantity': 100}).status_code, 400)
+        self.assertEqual(OrderItem.objects.get().quantity, 5)
+
     def test_remove_only_from_current_users_open_cart(self):
         own_item = self.make_item(self.user)
         other_item = self.make_item(self.other_user)

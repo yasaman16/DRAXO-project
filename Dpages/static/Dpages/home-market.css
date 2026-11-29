@@ -1,0 +1,217 @@
+.home-market {
+    margin-block: clamp(1.5rem, 4vw, 3rem);
+    container-type: inline-size;
+}
+.home-market h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "clans pass fire" "clash pass cod" "pubg pubg pubg";
+    gap: 1rem;
+}
+.market-clans { --tone: #9eef89; --shade: #163a2a; }
+.market-fire { --tone: #ff9676; --shade: #49223a; }
+.market-clash { --tone: #81cffd; --shade: #1b3259; }
+.market-cod { --tone: #f2c783; --shade: #453020; }
+.market-pubg { --tone: #84e6db; --shade: #16434d; }
+.market-pass { --tone: #ffd882; --shade: #382154; }
+.market-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    align-items: center;
+    min-height: 11.5rem;
+    padding: clamp(.85rem, 2.25vw, 1.6rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.3rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 58%, var(--shade));
+    color: #fff;
+    background:
+        repeating-linear-gradient(127deg, transparent 0 37px, #ffffff0b 38px 39px),
+        radial-gradient(ellipse at 16% 42%, color-mix(in srgb, var(--tone) 42%, var(--shade)), transparent 63%),
+        linear-gradient(155deg, var(--shade), #120d24 85%);
+    box-shadow: inset 0 1px #ffffff45, 0 .35rem 0 var(--shade), 0 .7rem 1.15rem #10092144;
+}
+.market-card.market-clans { grid-area: clans; }
+.market-card.market-fire { grid-area: fire; }
+.market-card.market-clash { grid-area: clash; }
+.market-card.market-cod { grid-area: cod; }
+.market-card.market-pubg { grid-area: pubg; min-height: 9rem; }
+.market-card.market-pass {
+    grid-area: pass;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(9rem, 1fr) auto;
+    text-align: center;
+    background:
+        repeating-conic-gradient(from 5deg at 50% 40%, #ffdc8d16 0 6deg, transparent 6deg 19deg),
+        radial-gradient(ellipse at 50% 24%, #68418b, var(--shade) 58%, #140d25);
+}
+.market-copy { grid-column: 1; grid-row: 1; z-index: 1; }
+.market-pass .market-copy { grid-row: 2; }
+.market-copy h3 { color: #fff; margin: 0; font-size: clamp(1.15rem, 2.25vw, 1.65rem); }
+.market-copy p { margin: .25rem 0; color: #f0e8fa; overflow-wrap: anywhere; }
+.market-cta {
+    display: inline-block;
+    margin-block: .6rem .2rem;
+    padding: .45rem .8rem;
+    border-radius: .65rem;
+    background: var(--tone);
+    color: #1b1328;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: inset 0 .12rem #fff8, 0 .24rem 0 color-mix(in srgb, var(--tone) 51%, #120d24);
+}
+.market-cta:hover { background: color-mix(in srgb, var(--tone) 78%, white); }
+.market-art {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    width: min(100%, 8rem);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 .9rem .65rem #070411b8) drop-shadow(0 0 .75rem color-mix(in srgb, var(--tone) 40%, transparent));
+    transform: perspective(34rem) rotateX(15deg) rotateY(-23deg) rotateZ(-12deg);
+    transition: transform .45s ease;
+}
+.market-card:is(:hover, :focus-within) .market-art {
+    transform: perspective(34rem) translateY(-.65rem) rotateX(5deg) rotateY(16deg) rotateZ(5deg);
+}
+.market-art::before, .market-art::after, .market-art i, .market-art b {
+    content: "";
+    position: absolute;
+    display: block;
+}
+.market-clans .market-art::before {
+    inset: 7% 15%;
+    clip-path: polygon(27% 0, 83% 5%, 100% 32%, 83% 88%, 43% 100%, 0 70%, 3% 29%);
+    background: conic-gradient(from 25deg at 51% 46%, #39a05d 0 16%, #155c49 16% 32%, #70d974 32% 56%, #256f49 56% 72%, #caffad 72% 88%, #86e688 88%);
+}
+.market-clans .market-art::after { inset: 14% 40% 45% 23%; background: #e7ffcf; clip-path: polygon(28% 0, 100% 20%, 48% 88%, 0 53%); }
+.market-fire .market-art::before {
+    inset: 1% 14%;
+    clip-path: polygon(61% 0, 47% 36%, 94% 30%, 84% 66%, 40% 100%, 48% 72%, 7% 77%, 16% 44%);
+    background: conic-gradient(from 20deg at 52% 56%, #ffd3b0, #fa7246 22%, #7e2b60 43%, #ff9d71 59%, #ffe6ad 82%, #ffd3b0);
+}
+.market-fire .market-art::after { inset: 22% 33% 27%; background: #ffdb9f; clip-path: polygon(73% 0, 34% 53%, 100% 42%, 39% 100%, 52% 65%, 0 75%); }
+.market-clash .market-art::before {
+    inset: 16% 0 11%;
+    clip-path: polygon(2% 25%, 27% 43%, 49% 0, 72% 43%, 98% 25%, 88% 86%, 12% 86%);
+    background: conic-gradient(from 45deg at 50% 68%, #389deb, #1b488c 29%, #a5eaff 43%, #3aa9e9 57%, #d2f6ff 83%, #389deb);
+}
+.market-clash .market-art::after { inset: 61% 11% 20%; border-radius: 20%; background: linear-gradient(#bcf2ff, #4493ef 42%, #224284 55%, #4282cb); }
+.market-clash .market-art i { inset: 45% 39% 33%; transform: rotate(45deg); background: linear-gradient(135deg,#f5d8ff,#8b69ec,#5930a8); }
+.market-cod .market-art::before, .market-cod .market-art::after {
+    border-radius: 50%;
+    border: .35rem solid #ce9556;
+    background: repeating-conic-gradient(#d3a362 0 9deg, #a0754a 10deg 14deg);
+    box-shadow: inset 0 0 0 .18rem #683e29, .23rem .3rem 0 #583529;
+}
+.market-cod .market-art::before { inset: 22% 2% 2% 22%; }
+.market-cod .market-art::after {
+    inset: 5% 24% 23% 0;
+    background: radial-gradient(circle, #e5b980 0 45%, transparent 46%), repeating-conic-gradient(#fff0bd 0 9deg, #ae7950 10deg 14deg);
+}
+.market-cod .market-art i { z-index: 1; inset: 29% 49% 49% 24%; border: .17rem solid #8a5331; transform: rotate(45deg); }
+.market-pubg .market-art { width: 6.5rem; }
+.market-pubg .market-art::before {
+    inset: 13% 0;
+    border-radius: 15%;
+    border: 2px solid #a8f6e5;
+    background: repeating-linear-gradient(90deg,#ffffff27 0 4%,transparent 4% 22%), linear-gradient(#7ac4bb 0 34%,#2d645f 35% 44%,#318780 45% 87%,#25615c 88%);
+    box-shadow: .4rem .55rem 0 #174047;
+}
+.market-pubg .market-art::after { inset: 41% 40% 33%; border-radius: 18%; background: linear-gradient(#e2fff0,#65b8a2); box-shadow: 0 .2rem 0 #174047; }
+.market-pass .market-art { grid-column: 1; width: min(72%, 12rem); }
+.market-pass .market-art::before {
+    inset: 8% 10%;
+    clip-path: polygon(50% 0, 98% 20%, 90% 71%, 50% 99%, 10% 71%, 2% 20%);
+    background: conic-gradient(from 8deg at 48% 48%, #fff6c2, #c17929 24%, #ad5526 45%, #ffe286 64%, #9a5529 81%, #fff6c2);
+}
+.market-pass .market-art::after {
+    inset: 19% 20%;
+    clip-path: polygon(50% 0, 98% 20%, 88% 70%, 50% 99%, 12% 70%, 2% 20%);
+    background: linear-gradient(140deg,#fff5b5,#ffcb65 44%,#a65a2a 47%,#eeb35a 65%,#ffda86);
+}
+.market-pass .market-art i {
+    inset: 33% 30%;
+    z-index: 1;
+    clip-path: polygon(50% 0, 62% 34%, 100% 36%, 70% 59%, 80% 100%, 50% 76%, 20% 100%, 30% 59%, 0 36%, 38% 34%);
+    background: linear-gradient(145deg,#fffbe0,#fef1af 48%,#bb762f 50%,#f8c76f);
+}
+.market-pass .market-art b {
+    inset: 13% 4% auto auto;
+    width: .65rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff3c4;
+    box-shadow: 0 0 1.1rem #ffe190;
+    animation: market-glint 2.5s ease-in-out 2;
+}
+@keyframes market-glint { 50% { transform: translateY(-.75rem) scale(.6); opacity: .4; } }
+
+#packs { --arena-tone: #c69aff; --arena-dark: #2d1b4c; scroll-margin-block-start: 7rem; }
+#packs .pack-game-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.market-game-mark {
+    flex: 0 0 .85rem;
+    aspect-ratio: 1;
+    transform: rotate(45deg);
+    border-radius: .22rem;
+    background: linear-gradient(135deg, #fff, var(--tone) 55%, var(--shade));
+    box-shadow: .11rem .13rem 0 var(--shade);
+}
+#packs .pack-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+#packs .pack-picker { display: block; }
+#packs .discovery-panel { box-shadow: inset 0 .08rem #fff2, 0 .3rem 0 var(--border); }
+.pack-quote {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding: .85rem;
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    background: var(--canvas);
+}
+.pack-quote small { display: block; margin-block-end: .25rem; font-size: .875rem; }
+.market-quantity, .market-total:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-block: .8rem;
+}
+.market-stepper { display: flex; gap: .3rem; direction: ltr; }
+.market-stepper :is(input, button) {
+    min-height: 2.6rem;
+    border: 1px solid var(--border);
+    border-radius: .55rem;
+    background: var(--canvas);
+    color: var(--ink);
+    text-align: center;
+    font: inherit;
+}
+.market-stepper input { width: 3.9rem; }
+.market-stepper button { width: 2.6rem; cursor: pointer; }
+.market-stepper button:disabled { opacity: .5; cursor: default; }
+.market-total span { color: var(--accent); font-weight: 800; }
+.price-board td { font-variant-numeric: tabular-nums; }
+@container (max-width: 65rem) {
+    .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "pass pass" "clans fire" "clash cod" "pubg pubg"; }
+    .market-card.market-pass { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: auto; text-align: start; }
+    .market-pass .market-art { grid-column: 2; width: min(80%, 8rem); }
+    .market-pass .market-copy { grid-row: 1; }
+}
+@container (max-width: 34rem) {
+    .market-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pass" "clans" "fire" "clash" "cod" "pubg"; }
+    .market-card { min-height: 9rem; }
+}
+@media (max-width: 52rem) {
+    #packs .pack-game-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+    #packs .pack-game-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #packs .pack-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .market-art { transition: none; }
+    .market-pass .market-art b { animation: none; }
+}

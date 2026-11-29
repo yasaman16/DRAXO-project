@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.db import OperationalError, connection, transaction
 from django.db.models import F
-from django.http import Http404
+from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -32,14 +32,20 @@ def run_cart_write(operation):
 @require_POST
 def add_to_cart_view(request, product_id):
     product = get_object_or_404(Product, id=product_id, is_active=True)
+    try:
+        quantity = int(request.POST.get('quantity', '1'))
+    except ValueError:
+        quantity = 0
+    if not 1 <= quantity <= 99:
+        return HttpResponseBadRequest('تعداد بسته باید بین ۱ و ۹۹ باشد.')
 
     def add_item():
         order, _ = Order.objects.select_for_update().get_or_create(user=request.user, status='cart')
         order_item, created = OrderItem.objects.get_or_create(
-            order=order, product=product, defaults={'price': product.price},
+            order=order, product=product, defaults={'price': product.price, 'quantity': quantity},
         )
         if not created:
-            OrderItem.objects.filter(pk=order_item.pk).update(quantity=F('quantity') + 1)
+            OrderItem.objects.filter(pk=order_item.pk).update(quantity=F('quantity') + quantity)
 
     run_cart_write(add_item)
     messages.success(request, f"محصول '{product.title}' به سبد خرید اضافه شد.")

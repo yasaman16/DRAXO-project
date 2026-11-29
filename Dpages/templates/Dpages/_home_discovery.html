@@ -1,8 +1,8 @@
-{% load static %}
+{% load static humanize l10n %}
 <section class="discovery-section season-discovery" aria-labelledby="season-showcase-title">
     <div class="section-head"><h2 id="season-showcase-title">از دنیای بازی‌ها</h2><a class="text-link" href="{% url 'Dpages:game_calendar' %}">تقویم بازی‌ها</a></div>
     <div class="season-showcase">
-        {% for entry in home_catalog %}
+        {% for entry in season_catalog %}
             <article class="season-tile discovery-{{ entry.style }}">
                 <a href="{% url 'Dpages:game_detail' entry.slug %}">
                     <span class="season-tile-scene" aria-hidden="true" style="--season-scene: url('{% static 'Dpages/art/season-'|add:entry.style|add:'.webp' %}')"></span>
@@ -27,18 +27,17 @@
 </section>
 
 <section class="discovery-section discovery-{{ selected_game.style }}" id="packs" aria-labelledby="pack-title">
-    <div class="section-head"><h2 id="pack-title">انتخاب و مقایسه بسته‌ها</h2><a class="text-link" href="{% url 'Dstore:store_home' %}">فروشگاه</a></div>
+    <div class="section-head"><h2 id="pack-title">ماشین‌حساب خرید</h2><a class="text-link" href="{% url 'Dstore:store_home' %}">فروشگاه</a></div>
     <nav class="discovery-links pack-game-links" aria-label="انتخاب بازی برای مقایسه">
         {% for entry in home_catalog %}
             <a class="discovery-{{ entry.style }}" href="?game={{ entry.slug }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs"{% if entry.slug == selected_game.slug %} aria-current="true"{% endif %}>
-                <img src="{% static 'Dpages/art/currency-'|add:entry.style|add:'.webp' %}" width="48" height="48" alt="" loading="lazy">
-                <span>{{ entry.label }}</span>
+                <span class="market-game-mark market-{{ entry.style }}" aria-hidden="true"></span>
+                <span>{{ entry.shop_name }}</span>
             </a>
         {% endfor %}
     </nav>
     <div class="pack-layout">
         <div class="discovery-panel pack-picker">
-            <img src="{% static 'Dpages/art/currency-'|add:selected_game.style|add:'.webp' %}" alt="" loading="lazy">
             <div class="pack-picker-copy">
                 <h3>{{ selected_game.label }}</h3>
                 {% if selected_pack %}
@@ -53,23 +52,37 @@
                         </select>
                         <button class="button" type="submit">نمایش قیمت</button>
                     </form>
-                    <p class="pack-quote"><strong>{{ selected_pack.title }}</strong><span>{{ selected_pack.price }} تومان</span></p>
+                    <div class="pack-quote">
+                        <div><small>بستهٔ انتخابی</small><strong>{{ selected_pack.title }}</strong></div>
+                        <div><small>قیمت هر بسته</small><span>{{ selected_pack.price|intcomma }} تومان</span></div>
+                    </div>
                     {% if user.is_authenticated %}
-                        <form action="{% url 'Dorder:add_to_cart' selected_pack.pk %}" method="post">
+                        <form id="market-cart" action="{% url 'Dorder:add_to_cart' selected_pack.pk %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="button button-primary">افزودن به سبد خرید</button>
                         </form>
+                    {% endif %}
+                    <div class="market-quantity">
+                        <label for="market-quantity">تعداد بسته</label>
+                        <div class="market-stepper">
+                            <button type="button" data-market-step="-1" aria-label="کاهش تعداد" hidden>−</button>
+                            <input id="market-quantity" name="quantity" type="number" min="1" max="99" value="1" required data-unit-price="{{ selected_pack.price|unlocalize }}"{% if user.is_authenticated %} form="market-cart"{% endif %}>
+                            <button type="button" data-market-step="1" aria-label="افزایش تعداد" hidden>+</button>
+                        </div>
+                    </div>
+                    <p class="market-total" hidden><strong>جمع خرید</strong><span><output for="market-quantity" id="market-total" aria-live="polite">{{ selected_pack.price|intcomma }}</output> تومان</span></p>
+                    {% if user.is_authenticated %}
+                        <button type="submit" form="market-cart" class="button button-primary">افزودن به سبد خرید</button>
                     {% else %}
                         <a class="button button-primary" href="{% url 'Daccount:login' %}?next={{ request.get_full_path|urlencode }}%23packs">ورود برای خرید</a>
                     {% endif %}
                 {% else %}
                     <p>فعلاً بستهٔ فعالی برای این بازی ثبت نشده است.</p>
-                    <a class="button button-primary" href="{% url 'Dpages:game_detail' selected_game.slug %}">مشاهده بازی</a>
+                    <a class="button button-primary" href="{% if selected_game.url %}{{ selected_game.url }}{% else %}{% url 'Dstore:store_home' %}{% endif %}">مشاهده فروشگاه</a>
                 {% endif %}
             </div>
         </div>
         <div class="discovery-panel price-board">
-            <header class="price-board-head"><h3 id="price-board-title">تابلوی قیمت</h3><span>{{ selected_game.label }}</span></header>
+            <header class="price-board-head"><h3 id="price-board-title">تابلوی قیمت</h3><span>{{ selected_game.shop_name }}{% if selected_pack %} · {{ selected_game.packs|length }} بسته{% endif %}</span></header>
             {% if selected_pack %}
                 <table aria-labelledby="price-board-title">
                     <thead><tr><th scope="col">بسته</th><th scope="col">قیمت (تومان)</th></tr></thead>
@@ -77,7 +90,7 @@
                         {% for pack in selected_game.packs %}
                             <tr>
                                 <th scope="row"><a href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs"{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>{{ pack.title }}</a></th>
-                                <td>{{ pack.price }}</td>
+                                <td>{{ pack.price|intcomma }}</td>
                             </tr>
                         {% endfor %}
                     </tbody>

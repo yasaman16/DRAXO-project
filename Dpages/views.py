@@ -1,5 +1,6 @@
 from calendar import Calendar
 
+from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import render
 from django.urls import reverse
@@ -104,23 +105,44 @@ def home_view(request):
         )
         currencies.append({'label': label, 'style': game['style'], 'product': product, 'url': url})
 
+    shop_names = ('پابجی موبایل', 'کالاف دیوتی', 'فری فایر', 'کلش رویال')
     catalog = {
-        game['slug']: {**game, 'label': label, 'season': SEASONS[game['style']], 'packs': []}
-        for game, label in zip(games, currency_labels, strict=True)
+        game['slug']: {**game, 'shop_name': name, 'label': label, 'season': SEASONS[game['style']], 'packs': []}
+        for game, name, label in zip(games, shop_names, currency_labels, strict=True)
     }
+    catalog['clash-of-clans'] = {
+        'slug': 'clash-of-clans', 'shop_name': 'کلش آف کلنز', 'label': 'جم کلش آف کلنز',
+        'services': 'جم و گلد پس', 'style': 'clans', 'packs': [],
+    }
+    games_by_category.update({'clash-of-clans': 'clash-of-clans', 'coc': 'clash-of-clans'})
+    categories = Category.objects.filter(slug__in=games_by_category).annotate(
+        active_count=Count('products', filter=Q(products__is_active=True)),
+    ).order_by('slug')
+    for category in categories:
+        entry = catalog[games_by_category[category.slug]]
+        if category.slug == entry['slug'] or 'url' not in entry:
+            entry['url'] = reverse('Dstore:category_detail', args=[category.slug])
+        entry['count'] = entry.get('count', 0) + category.active_count
     for product in Product.objects.filter(
         is_active=True, product_type__in=('currency', 'battle_pass'),
         category__slug__in=games_by_category,
     ).select_related('category').order_by('price', 'pk'):
         catalog[games_by_category[product.category.slug]]['packs'].append(product)
 
-    selected_game = catalog.get(request.GET.get('game'), next(iter(catalog.values())))
+    selected_game = catalog.get(request.GET.get('game'))
+    if selected_game is None:
+        selected_game = next((entry for entry in catalog.values() if entry['packs']), catalog['pubg-mobile'])
     packs = selected_game['packs']
     selected_pack = next(
         (pack for pack in packs if str(pack.pk) == request.GET.get('pack')),
         packs[0] if packs else None,
     )
 
+    pass_entry, featured_pass = next(
+        ((entry, pack) for entry in reversed(tuple(catalog.values())) for pack in entry['packs']
+         if pack.product_type == 'battle_pass'),
+        (None, None),
+    )
     return render(request, 'Dpages/home.html', {
         'games': games,
         'soundtrack': 'home',
@@ -129,6 +151,9 @@ def home_view(request):
         'offer': Product.objects.filter(is_active=True, product_type='special_offer').select_related('category').first(),
         'posts': Post.objects.filter(is_published=True)[:5],
         'home_catalog': catalog.values(),
+        'season_catalog': [catalog[game['slug']] for game in games],
+        'pass_entry': pass_entry,
+        'featured_pass': featured_pass,
         'selected_game': selected_game,
         'selected_pack': selected_pack,
         'gift_cards': Product.objects.filter(is_active=True, product_type='gift_card').select_related('category')[:6],
