@@ -3,6 +3,7 @@
 {% block title %}DRAXO SHOP | فروشگاه دیجیتال گیمینگ{% endblock %}
 {% block styles %}
     <link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=6">
+    <link rel="stylesheet" href="{% static 'Dpages/home-discovery.css' %}?v=2">
     <script defer src="{% static 'Dpages/home-events.js' %}"></script>
 {% endblock %}
 {% block content %}
@@ -60,10 +61,13 @@
             </div>
             <div class="events-copy">
                 <h2 id="events-title">رویدادها</h2>
-                <p class="panel-note">فعلاً رویدادی برای نمایش ثبت نشده است.</p>
+                <p class="panel-note">خبرهای فصل و تقویم هر چهار بازی را ببین.</p>
                 <a class="button button-primary" href="{% url 'Dpages:game_calendar' %}">رویدادهای بازی‌ها ←</a>
             </div>
         </section>
+    </div>
+    {% include 'Dpages/_home_discovery.html' %}
+    <div class="home-grid dashboard">
         <section class="home-panel articles-panel" id="articles" aria-labelledby="articles-title">
             <div class="section-head"><h2 id="articles-title">مقالات جدید</h2><a class="text-link" href="{% url 'Dblog:post_list' %}">وبلاگ ←</a></div>
             <ul class="article-grid">
@@ -81,5 +85,6 @@
             </ul>
         </section>
     </div>
+    {% include 'Dpages/_home_help.html' %}
 </div>
 {% endblock %}

@@ -104,13 +104,34 @@ def home_view(request):
         )
         currencies.append({'label': label, 'style': game['style'], 'product': product, 'url': url})
 
+    catalog = {
+        game['slug']: {**game, 'label': label, 'season': SEASONS[game['style']], 'packs': []}
+        for game, label in zip(games, currency_labels, strict=True)
+    }
+    for product in Product.objects.filter(
+        is_active=True, product_type__in=('currency', 'battle_pass'),
+        category__slug__in=games_by_category,
+    ).select_related('category').order_by('price', 'pk'):
+        catalog[games_by_category[product.category.slug]]['packs'].append(product)
+
+    selected_game = catalog.get(request.GET.get('game'), next(iter(catalog.values())))
+    packs = selected_game['packs']
+    selected_pack = next(
+        (pack for pack in packs if str(pack.pk) == request.GET.get('pack')),
+        packs[0] if packs else None,
+    )
+
     return render(request, 'Dpages/home.html', {
         'games': games,
         'soundtrack': 'home',
         'currencies': currencies,
         'currency_query': query,
         'offer': Product.objects.filter(is_active=True, product_type='special_offer').select_related('category').first(),
-        'posts': Post.objects.filter(is_published=True)[:3],
+        'posts': Post.objects.filter(is_published=True)[:5],
+        'home_catalog': catalog.values(),
+        'selected_game': selected_game,
+        'selected_pack': selected_pack,
+        'gift_cards': Product.objects.filter(is_active=True, product_type='gift_card').select_related('category')[:6],
     })
 
 

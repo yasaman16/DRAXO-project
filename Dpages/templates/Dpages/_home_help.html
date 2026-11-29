@@ -1,0 +1,19 @@
+<section class="discovery-section" aria-labelledby="quick-links-title">
+    <div class="section-head"><h2 id="quick-links-title">دسترسی سریع</h2></div>
+    <nav class="discovery-links" aria-labelledby="quick-links-title">
+        {% for entry in home_catalog %}
+            <a href="{% url 'Dpages:game_detail' entry.slug %}#game-month">تقویم <bdi lang="en">{{ entry.name }}</bdi></a>
+        {% endfor %}
+        <a href="{% url 'Dblog:post_list' %}">راهنماهای بازی</a>
+        <a href="{% url 'Daccount:profile' %}">پیگیری سفارش</a>
+        <a href="{% url 'Dorder:cart_detail' %}">سبد خرید</a>
+    </nav>
+</section>
+<section class="discovery-section home-help" aria-labelledby="home-help-title">
+    <div class="section-head"><h2 id="home-help-title">راهنمای خرید از DRAXO</h2></div>
+    <div class="help-grid">
+        <div class="discovery-panel"><h3>بسته را انتخاب کن</h3><p>بازی را انتخاب کن و قیمت بسته‌ها را به تومان مقایسه کن.</p><a class="text-link" href="#packs">مقایسه بسته‌ها</a></div>
+        <div class="discovery-panel"><h3>سبد خرید را بررسی کن</h3><p>پیش از تأیید سفارش، کالاها و مبلغ نهایی را در سبد خرید مرور کن.</p><a class="text-link" href="{% url 'Dorder:cart_detail' %}">سبد خرید</a></div>
+        <div class="discovery-panel"><h3>سفارش را پیگیری کن</h3><p>وضعیت سفارش‌های ثبت‌شده را در حساب کاربری ببین.</p><a class="text-link" href="{% url 'Daccount:profile' %}">سفارش‌های من</a></div>
+    </div>
+</section>
