@@ -4,6 +4,7 @@ from threading import Barrier
 from django.contrib.auth import get_user_model
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.db import IntegrityError, connections, transaction
+from django.db.models import ProtectedError
 from django.test import Client, RequestFactory, TestCase, TransactionTestCase
 from django.urls import reverse
 
@@ -102,6 +103,21 @@ class CartTests(TestCase):
         with self.assertRaises(IntegrityError), transaction.atomic():
             OrderItem.objects.create(order=item.order, product=self.product, price=self.product.price)
         self.make_item(self.other_user)
+
+    def test_order_product_cannot_be_deleted_directly_or_through_category(self):
+        item = self.make_item(self.user, status='completed')
+        for record in (self.product, self.category):
+            with self.assertRaises(ProtectedError):
+                record.delete()
+
+        Product.objects.filter(pk=self.product.pk).update(is_active=False)
+        item.refresh_from_db()
+        self.assertFalse(item.product.is_active)
+        self.assertEqual(item.order.get_total_price(), 120)
+
+    def test_cart_links_back_to_store(self):
+        store_url = reverse('Dstore:store_home')
+        self.assertContains(self.client.get(self.cart_url), f'href="{store_url}"')
 
     def test_checkout_reviews_current_price_and_registers_same_order_once(self):
         item = self.make_item(self.user)
