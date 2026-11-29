@@ -1,10 +1,13 @@
 
-from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout
-from .forms import SignUpForm, LoginForm
 from django.contrib import messages
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
+
 from Dorder.models import Order
+from .forms import LoginForm, SignUpForm
 
 def signup_view(request):
     if request.method == 'POST':
@@ -18,17 +21,13 @@ def signup_view(request):
         form = SignUpForm()
     return render(request, 'Daccount/signup.html', {'form': form})
 
-def login_view(request):
-    if request.method == 'POST':
-        form = LoginForm(request, data=request.POST)
-        if form.is_valid():
-            user = form.get_user()
-            login(request, user)
-            return redirect('Dpages:home') # بعد از لاگین میره صفحه اصلی
-    else:
-        form = LoginForm()
-    return render(request, 'Daccount/login.html', {'form': form})
+login_view = LoginView.as_view(
+    template_name='Daccount/login.html',
+    authentication_form=LoginForm,
+    next_page='Dpages:home',
+)
 
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect('Dpages:home')
