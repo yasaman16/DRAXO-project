@@ -72,30 +72,70 @@
 
 .fire-depth {
     position: absolute;
-    left: 48%;
-    top: 52%;
-    width: clamp(3rem, 8vw, 7rem);
-    aspect-ratio: 1;
-    perspective: 36rem;
-    filter: drop-shadow(0 0 1.25rem #ad6fff);
+    left: 49%;
+    top: 56%;
+    width: clamp(4.5rem, 9vw, 8.5rem);
+    aspect-ratio: 4 / 3;
+    filter: drop-shadow(0 0 .65rem #64b6ff) drop-shadow(0 0 1.15rem #a66bff);
 }
 
 .fire-crystal {
     position: relative;
     width: 100%;
     height: 100%;
-    transform-style: preserve-3d;
-    transform: rotateX(-16deg) rotateY(30deg);
-    animation: fire-crystal-turn 12s linear infinite;
+    isolation: isolate;
+    background: linear-gradient(145deg, #e8fcff, #74dbff 28%, #3c55dc 68%, #241055);
+    clip-path: polygon(21% 7%, 79% 7%, 100% 37%, 50% 96%, 0 37%);
+    animation: fire-crystal-hover 6s ease-in-out infinite alternate;
 }
 
 .fire-crystal i {
     position: absolute;
     inset: 0;
-    background: conic-gradient(from 45deg, #fff0c7, #bc79fc, #6447cd, #82d2ff, #fff0c7);
-    clip-path: polygon(50% 0, 100% 43%, 50% 100%, 0 43%);
-    transform: rotateY(var(--turn));
-    opacity: .86;
+}
+
+.fire-crystal i:nth-child(1) {
+    background: linear-gradient(105deg, #3b65d6, #f5faff 47%, #7bc7ff);
+    clip-path: polygon(21% 7%, 79% 7%, 73% 37%, 27% 37%);
+}
+
+.fire-crystal i:nth-child(2) {
+    background: linear-gradient(155deg, #d0f9ff, #6654f4 72%, #372485);
+    clip-path: polygon(27% 37%, 73% 37%, 50% 96%);
+}
+
+.fire-crystal i:nth-child(3) {
+    background: linear-gradient(90deg, #21135e, #e9ceff 79%, #61bcff);
+    clip-path: polygon(73% 37%, 100% 37%, 50% 96%);
+}
+
+.fire-crystal::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(110deg, transparent 42%, #fff9 50%, transparent 58%);
+    animation: fire-crystal-shine 5s ease-in-out infinite;
+}
+
+.fire-orbit {
+    position: absolute;
+    inset: 3% -30%;
+    border: 2px solid transparent;
+    border-block-end-color: #cda7ff;
+    border-radius: 50%;
+    transform: rotate(-22deg);
+    animation: fire-orbit-glow 4s ease-in-out infinite alternate;
+}
+
+.fire-orbit::after {
+    content: "";
+    position: absolute;
+    inset: auto 15% 10% auto;
+    width: .4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff2d7;
+    box-shadow: 0 0 .65rem .15rem #cd84ff;
 }
 
 .fire-trail {
@@ -176,10 +216,19 @@
     to { transform: scale(1.08) translateX(1%); }
 }
 
-@keyframes fire-crystal-turn {
-    from { transform: translateY(0) rotateX(-16deg) rotateY(0deg); }
-    50% { transform: translateY(-.85rem) rotateX(10deg) rotateY(180deg); }
-    to { transform: translateY(0) rotateX(-16deg) rotateY(360deg); }
+@keyframes fire-crystal-hover {
+    from { transform: translateY(.2rem) perspective(15rem) rotateY(-19deg) rotateZ(-9deg); }
+    to { transform: translateY(-.85rem) perspective(15rem) rotateY(24deg) rotateZ(8deg); }
+}
+
+@keyframes fire-crystal-shine {
+    0%, 32% { transform: translateX(-75%); }
+    67%, 100% { transform: translateX(75%); }
+}
+
+@keyframes fire-orbit-glow {
+    from { transform: rotate(-26deg) scale(.9); opacity: .45; }
+    to { transform: rotate(-16deg) scale(1.06); opacity: .95; }
 }
 
 @keyframes fire-burst {
@@ -205,6 +254,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .season-hub.game-fire .hub-hero > img,
-    .fire-crystal, .fire-burst, .fire-trail { animation: none; }
+    .fire-crystal, .fire-crystal::after, .fire-orbit, .fire-burst, .fire-trail { animation: none; }
+    .fire-crystal::after { content: none; }
     .fire-scene { transition: none; }
 }

@@ -72,7 +72,14 @@
 .currency-grid a{background:var(--canvas);text-align:center}
 .currency-grid img{aspect-ratio:1;object-fit:cover}
 .feature-panel{background:linear-gradient(90deg,#100a2230,#100a22f2),url("art/calendar.webp") left center/cover;color:#fff}
-.events-panel{background:linear-gradient(90deg,#080e2610 14%,#080e26c9 56%,#080e26fa),url("art/events-armor.webp") left center/cover;color:#fff}
+.dashboard .events-panel {
+    align-self: start;
+    inline-size: 100%;
+    aspect-ratio: 2.25 / 1;
+    background: linear-gradient(270deg, #10102bec 14%, #10102b45 70%, transparent),
+                url("art/cod-events.webp") 25% center / cover no-repeat #0d1022;
+    color: #fff;
+}
 .feature-panel .panel-note,.events-panel .panel-note{color:#e7dbff}
 @media(max-width:68rem){.header-inner{flex-wrap:wrap}.site-nav{order:1;width:100%;flex-wrap:wrap}}
 @media(max-width:48rem){.dashboard.home-grid{grid-template-columns:minmax(0,1fr)}.dashboard .home-panel{grid-column:auto}.currency-grid.stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

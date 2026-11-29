@@ -10,8 +10,10 @@
     <link rel="stylesheet" href="{% static 'Dpages/pubg-hub.css' %}">
     <script defer src="{% static 'Dpages/pubg-hero.js' %}"></script>
 {% elif game.style == 'fire' %}
-    <link rel="stylesheet" href="{% static 'Dpages/fire-hub.css' %}">
+    <link rel="stylesheet" href="{% static 'Dpages/fire-hub.css' %}?v=2">
     <script defer src="{% static 'Dpages/fire-hero.js' %}"></script>
+{% elif game.style == 'clash' %}
+    <link rel="stylesheet" href="{% static 'Dpages/clash-hub.css' %}">
 {% endif %}
 <script defer src="{% static 'Dpages/season-calendar.js' %}"></script>
 {% endblock %}
@@ -36,6 +38,9 @@
             {% elif game.style == 'fire' %}
                 <img src="{% static 'Dpages/art/fire-anniversary.webp' %}" alt="" width="1774" height="887" fetchpriority="high">
                 {% include 'Dpages/_fire_hero_scene.html' %}
+            {% elif game.style == 'clash' %}
+                <img src="{% static 'Dpages/art/clash-arena.webp' %}" alt="" width="1774" height="887" fetchpriority="high">
+                {% include 'Dpages/_clash_hero_scene.html' %}
             {% else %}
             <img src="{% static 'Dpages/art/' %}season-{{ game.style }}.webp" alt="" fetchpriority="high">
             <div class="season-particles" aria-hidden="true"><i style="--x:55%;--y:72%;--delay:-4s"></i><i style="--x:67%;--y:45%;--delay:-7s"></i><i style="--x:83%;--y:75%;--delay:-2s"></i><i style="--x:91%;--y:40%;--delay:-6s"></i></div>

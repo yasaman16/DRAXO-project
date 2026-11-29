@@ -1,0 +1,94 @@
+.season-hub.game-clash .hub-hero::after {
+    background: linear-gradient(270deg, #12102bec 4%, #17123780 36%, transparent 66%);
+}
+
+.season-hub.game-clash .hub-hero > img {
+    object-position: 38% center;
+    animation: clash-arena-drift 22s ease-in-out infinite alternate;
+}
+
+.clash-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.clash-mirror-glow,
+.clash-mirror-ring {
+    position: absolute;
+    left: 72%;
+    top: 72%;
+    width: clamp(5rem, 17%, 14rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+}
+
+.clash-mirror-glow {
+    background: radial-gradient(ellipse, #fbb9ff81, #925cff36 42%, transparent 67%);
+    mix-blend-mode: screen;
+    animation: clash-mirror-pulse 4s ease-in-out infinite alternate;
+}
+
+.clash-mirror-ring {
+    aspect-ratio: 2.4;
+    border: 1px solid transparent;
+    border-block-end-color: #ffcdda;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 .4rem #b97aff);
+    animation: clash-mirror-ring 5s ease-out infinite;
+    opacity: 0;
+}
+
+.clash-confetti i {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+    width: .45rem;
+    height: .75rem;
+    border-radius: .1rem;
+    background: var(--color);
+    opacity: 0;
+    animation: clash-confetti-fall 9s linear var(--delay) infinite;
+}
+
+@keyframes clash-arena-drift {
+    from { transform: scale(1.015); }
+    to { transform: scale(1.06); }
+}
+
+@keyframes clash-mirror-pulse {
+    from { transform: scale(.85); opacity: .35; }
+    to { transform: scale(1.15); opacity: .88; }
+}
+
+@keyframes clash-mirror-ring {
+    from { transform: rotate(-17deg) scale(.65); opacity: 0; }
+    25% { opacity: .8; }
+    to { transform: rotate(-10deg) scale(1.4); opacity: 0; }
+}
+
+@keyframes clash-confetti-fall {
+    from { transform: translate(-1rem, -1rem) rotate(20deg); opacity: 0; }
+    13%, 65% { opacity: .75; }
+    to { transform: translate(2rem, 20rem) rotate(405deg); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .season-hub.game-clash .hub-hero::after {
+        background: linear-gradient(0deg, #12102bf5 5%, #1712379c 39%, transparent 82%);
+    }
+
+    .clash-mirror-ring,
+    .clash-mirror-glow {
+        left: 63%;
+        top: 42%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .season-hub.game-clash .hub-hero > img,
+    .clash-mirror-glow,
+    .clash-mirror-ring,
+    .clash-confetti i { animation: none; }
+}
