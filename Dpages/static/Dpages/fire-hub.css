@@ -1,0 +1,210 @@
+.season-hub.game-fire {
+    --hub-accent: #ffcf84;
+    --faq-toggle-bg: var(--hub-accent);
+    --surface: #19142f;
+    --canvas: #110e25;
+    --ink: #faf2ff;
+    --muted: #c9bfdf;
+    --border: #564172;
+    --accent: #e5b2ff;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 90% 12%, #422267, transparent 50%),
+                radial-gradient(ellipse at 6% 55%, #183c63, transparent 52%), var(--canvas);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.5rem var(--canvas);
+}
+
+.season-hub.game-fire .hub-panel {
+    background: linear-gradient(145deg, #2d1e49, var(--surface) 55%);
+}
+
+.season-hub.game-fire .hub-hero::after {
+    background: linear-gradient(270deg, #100a22f5, #160e31b0 40%, transparent 78%);
+}
+
+.season-hub.game-fire .hub-hero > img {
+    animation: fire-banner-drift 18s ease-in-out infinite alternate;
+    object-position: 25% center;
+}
+
+.game-fire .hub-hero-copy {
+    z-index: 2;
+}
+
+.game-fire .hub-hero h1 span {
+    color: #ffd18f;
+}
+
+.game-fire .hub-hero .button-primary {
+    background: #ffd18f;
+    border-color: #ffd18f;
+    color: #23122d;
+}
+
+.game-fire .fire-secondary {
+    background: #231641dd;
+    border: 1px solid #b987f1;
+    color: #fff2ff;
+}
+
+.game-fire .season-event {
+    border-inline-start-color: #c990ff;
+}
+
+.game-fire .event-mark,
+.game-fire .month-legend span:first-child::before {
+    background: #c990ff;
+}
+
+.game-fire .discount-mark,
+.game-fire .month-legend span:last-child::before {
+    background: #ffd18f;
+}
+
+.fire-scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transform: translate(calc(var(--fire-x, 0) * 20px), calc(var(--fire-y, 0) * 14px));
+    transition: transform .18s ease-out;
+}
+
+.fire-depth {
+    position: absolute;
+    left: 48%;
+    top: 52%;
+    width: clamp(3rem, 8vw, 7rem);
+    aspect-ratio: 1;
+    perspective: 36rem;
+    filter: drop-shadow(0 0 1.25rem #ad6fff);
+}
+
+.fire-crystal {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-16deg) rotateY(30deg);
+    animation: fire-crystal-turn 12s linear infinite;
+}
+
+.fire-crystal i {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 45deg, #fff0c7, #bc79fc, #6447cd, #82d2ff, #fff0c7);
+    clip-path: polygon(50% 0, 100% 43%, 50% 100%, 0 43%);
+    transform: rotateY(var(--turn));
+    opacity: .86;
+}
+
+.fire-trail {
+    position: absolute;
+    left: 29%;
+    top: 60%;
+    width: 35%;
+    height: 27%;
+    border: 2px solid transparent;
+    border-bottom-color: #f6bcff;
+    border-radius: 50%;
+    transform: rotate(-17deg);
+    filter: drop-shadow(0 0 .55rem #9a59ff);
+    animation: fire-glimmer 6s ease-in-out infinite alternate;
+}
+
+.fire-burst {
+    position: absolute;
+    left: var(--burst-x);
+    top: var(--burst-y);
+    width: clamp(3.5rem, 13vw, 10rem);
+    aspect-ratio: 1;
+    color: var(--burst-color);
+    background: radial-gradient(circle, currentColor, transparent 44%);
+    opacity: 0;
+    animation: fire-burst 6s ease-out infinite;
+    animation-delay: var(--burst-delay, 0s);
+}
+
+.fire-burst::before,
+.fire-burst::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.fire-burst::before {
+    background: repeating-conic-gradient(from 8deg, currentColor 0 1.5deg, transparent 2.5deg 17deg);
+    mask-image: radial-gradient(circle, transparent 14%, #000 32%, transparent 70%);
+}
+
+.fire-burst::after {
+    background: repeating-conic-gradient(from 17deg, #fff4dc 0 1deg, transparent 2deg 24deg);
+    mask-image: radial-gradient(circle, transparent 41%, #000 53%, transparent 66%);
+}
+
+.fire-burst-gold {
+    --burst-x: 43%;
+    --burst-y: 2%;
+    --burst-color: #ffdca3;
+}
+
+.fire-burst-violet {
+    --burst-x: 69%;
+    --burst-y: 4%;
+    --burst-color: #d9adff;
+    --burst-delay: -3s;
+}
+
+.fire-burst-blue {
+    --burst-x: 29%;
+    --burst-y: 16%;
+    --burst-color: #9bdcff;
+    --burst-delay: -4.4s;
+    width: clamp(2.75rem, 9vw, 6.5rem);
+}
+
+.fire-burst-rose {
+    --burst-x: 55%;
+    --burst-y: 22%;
+    --burst-color: #ffacd8;
+    --burst-delay: -1.4s;
+    width: clamp(2.5rem, 8vw, 6rem);
+}
+
+@keyframes fire-banner-drift {
+    from { transform: scale(1.025); }
+    to { transform: scale(1.08) translateX(1%); }
+}
+
+@keyframes fire-crystal-turn {
+    from { transform: translateY(0) rotateX(-16deg) rotateY(0deg); }
+    50% { transform: translateY(-.85rem) rotateX(10deg) rotateY(180deg); }
+    to { transform: translateY(0) rotateX(-16deg) rotateY(360deg); }
+}
+
+@keyframes fire-burst {
+    0% { transform: scale(.25); opacity: 0; }
+    18% { opacity: .9; }
+    44% { opacity: .35; }
+    68%, 100% { transform: scale(1.3); opacity: 0; }
+}
+
+@keyframes fire-glimmer {
+    from { opacity: .3; }
+    to { opacity: .85; }
+}
+
+@media (max-width: 48rem) {
+    .season-hub.game-fire .hub-hero { align-items: end; }
+    .season-hub.game-fire .hub-hero::after {
+        background: linear-gradient(0deg, #100a22 8%, #160e31ba 42%, transparent 85%);
+    }
+    .fire-depth { left: 64%; top: 24%; }
+    .fire-trail { top: 25%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .season-hub.game-fire .hub-hero > img,
+    .fire-crystal, .fire-burst, .fire-trail { animation: none; }
+    .fire-scene { transition: none; }
+}

@@ -234,3 +234,69 @@ h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
 .site-header .utility-nav{display:flex;flex-wrap:wrap;gap:.45rem}
 @media(max-width:68rem){.site-header .site-nav{order:1;flex-basis:100%}}
 @media(max-width:34rem){.site-header .header-search{order:2;flex-basis:100%;max-width:none}}
+
+@media (max-width: 34rem) {
+    .site-header .header-inner {
+        gap: .3rem .6rem;
+        padding-block: .5rem;
+    }
+
+    .site-header .wordmark {
+        font-size: clamp(.9rem, 3.7vw, 1.1rem);
+        gap: .35rem;
+    }
+
+    .site-header .brand-emblem {
+        inline-size: 2.3rem;
+        border-radius: .5rem;
+    }
+
+    .site-header .utility-nav {
+        gap: .3rem;
+    }
+
+    .site-header .utility-nav .music-toggle {
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+    }
+
+    .site-header .account-nav,
+    .site-header .site-nav {
+        gap: .1rem .6rem;
+        font-size: .8rem;
+    }
+
+    .site-header .site-nav {
+        position: relative;
+        justify-content: flex-start;
+    }
+
+    .site-header .site-nav > a,
+    .site-header .game-dropdown summary,
+    .site-header .account-nav > a {
+        align-content: center;
+        min-block-size: 2rem;
+    }
+
+    .site-header .account-nav .account-link {
+        padding: .22rem .55rem;
+    }
+
+    .site-header .game-dropdown {
+        position: static;
+    }
+
+    .site-header .game-dropdown div {
+        inset-block-start: 100%;
+    }
+
+    .site-header .header-search {
+        max-inline-size: 100%;
+    }
+
+    .site-footer .footer-inner {
+        flex-wrap: wrap;
+        gap: .35rem .75rem;
+        padding-block: .55rem;
+    }
+}

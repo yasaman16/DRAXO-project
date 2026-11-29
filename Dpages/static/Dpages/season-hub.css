@@ -36,7 +36,7 @@
 .dispatch-page .hub-posts{display:grid;list-style:none;margin:0;padding:0;gap:.6rem}
 .dispatch-row{border:1px solid var(--border);border-radius:.65rem;background:var(--canvas);overflow:hidden}
 .dispatch-row summary{cursor:pointer;list-style:none;display:flex;gap:.75rem;align-items:center;padding:.65rem}
-.dispatch-row summary::-webkit-details-marker,.game-cod .hub-faq summary::-webkit-details-marker{display:none}
+.dispatch-row summary::-webkit-details-marker,:is(.game-cod,.game-fire) .hub-faq summary::-webkit-details-marker{display:none}
 .dispatch-row summary > .dispatch-cover {
     display: block;
     width: clamp(4rem, 18vw, 8rem);
@@ -51,9 +51,9 @@
 .dispatch-toggle{margin-inline-start:auto;color:var(--accent);flex:none}.dispatch-toggle::before{content:"+"}.dispatch-row[open] .dispatch-toggle::before{content:"\2212"}
 .dispatch-row[open],.game-cod .hub-faq details[open]{border-color:color-mix(in srgb,#e6a532,var(--border) 25%);box-shadow:0 0 1.2rem #d0891f1e}
 .dispatch-body{padding:.4rem 1rem 1rem;color:var(--muted)}.dispatch-body .text-link{display:inline-block;margin-block-start:.5rem}
-.game-cod .hub-faq summary{display:flex;align-items:center;gap:1rem;list-style:none}
-.game-cod .hub-faq summary::after{content:"+";margin-inline-start:auto;display:grid;place-items:center;width:1.45rem;height:1.45rem;flex:none;background:#e7ac48;color:#201604;border-radius:.25rem}
-.game-cod .hub-faq details[open] summary::after{content:"\2212"}
+:is(.game-cod,.game-fire) .hub-faq summary{display:flex;align-items:center;gap:1rem;list-style:none}
+:is(.game-cod,.game-fire) .hub-faq summary::after{content:"+" / "";margin-inline-start:auto;display:grid;place-items:center;width:1.45rem;height:1.45rem;flex:none;background:var(--faq-toggle-bg,#e7ac48);color:#201604;border-radius:.25rem}
+:is(.game-cod,.game-fire) .hub-faq details[open] summary::after{content:"\2212" / ""}
 @media(prefers-reduced-motion:reduce){.game-cod .season-particles i,.game-cod .season-particles::after{animation:none}}
 
 .season-hub.game-cod {

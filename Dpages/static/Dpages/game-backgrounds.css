@@ -1,0 +1,41 @@
+.season-hub.game-fire {
+    --game-grid-line: #c98cff24;
+    --game-glow-top: #a56aff66;
+    --game-glow-bottom: #ffb96145;
+    --game-backdrop: #170e2c;
+}
+
+.season-hub.game-pubg {
+    --game-grid-line: #8fe9ff26;
+    --game-glow-top: #53c6ff58;
+    --game-glow-bottom: #10baba51;
+    --game-backdrop: #081523;
+}
+
+.season-hub.game-clash {
+    --game-grid-line: #a5b7ff26;
+    --game-glow-top: #417bff64;
+    --game-glow-bottom: #eda74052;
+    --game-backdrop: #111831;
+}
+
+.season-hub:is(.game-fire, .game-pubg, .game-clash) {
+    position: relative;
+    isolation: isolate;
+}
+
+.season-hub:is(.game-fire, .game-pubg, .game-clash)::before {
+    content: "";
+    position: absolute;
+    inset: -.45rem -.6rem -1rem;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 1.35rem;
+    background:
+        linear-gradient(to right, var(--game-grid-line) 1px, transparent 1px) 0 0 / 3rem 3rem,
+        linear-gradient(to bottom, var(--game-grid-line) 1px, transparent 1px) 0 0 / 3rem 3rem,
+        radial-gradient(ellipse at 92% 14%, var(--game-glow-top), transparent 60%),
+        radial-gradient(ellipse at 6% 72%, var(--game-glow-bottom), transparent 63%),
+        var(--game-backdrop);
+    mask-image: linear-gradient(#000, #000 86%, transparent);
+}

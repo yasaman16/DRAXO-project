@@ -1,0 +1,443 @@
+@media (max-width: 1024px) {
+    .site-header .site-nav {
+        position: relative;
+        justify-content: flex-start;
+        gap: 0 .8rem;
+    }
+
+    .site-header .game-dropdown {
+        position: static;
+    }
+
+    .site-header .game-dropdown div {
+        inset-block-start: 100%;
+        max-inline-size: 100%;
+    }
+
+    .site-header .site-nav > a,
+    .site-header .game-dropdown summary,
+    .site-header .game-dropdown a,
+    .site-header .account-nav > a,
+    .site-footer a,
+    .hub-menu nav a {
+        min-block-size: 2.5rem;
+        align-content: center;
+    }
+
+    .site-header .utility-nav button,
+    .site-header .header-search button,
+    .month-controls button,
+    .hub-faq summary,
+    .dispatch-row summary {
+        min-block-size: 2.75rem;
+    }
+
+    .site-header .header-search button,
+    .site-header .utility-nav .music-toggle {
+        min-inline-size: 2.75rem;
+    }
+
+    .site-header .header-search input {
+        font-size: 1rem;
+    }
+
+    .site-footer .footer-inner {
+        flex-wrap: wrap;
+        gap: .1rem 1rem;
+    }
+
+    .site-footer small {
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard .events-panel,
+    .dashboard .dashboard-calendar,
+    .dashboard .articles-panel {
+        grid-column: 1 / -1;
+    }
+
+    .dashboard .home-panel,
+    .season-picker .game,
+    .season-hub .hub-panel {
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard .events-panel {
+        min-block-size: 11rem;
+    }
+
+    .dashboard .calendar-sheet,
+    .dashboard .month-grid {
+        flex: initial;
+    }
+
+    .season-picker .portal-intro {
+        margin-block: 1rem;
+    }
+
+    .season-hub .hub-menu {
+        position: static;
+    }
+
+    .season-hub .hub-menu nav {
+        min-inline-size: 0;
+    }
+
+    .season-hub:is(.game-cod, .game-pubg) .hub-panel {
+        scroll-margin-block-start: 1rem;
+    }
+
+    .season-event > strong {
+        flex: 1 1 12rem;
+    }
+
+    .season-event > a,
+    .season-news .text-link,
+    .dispatch-body .text-link {
+        display: inline-grid;
+        align-content: center;
+        min-block-size: 2.5rem;
+    }
+
+    .month-controls {
+        flex-wrap: wrap;
+    }
+
+    .iran-month td {
+        height: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    .dispatch-page {
+        margin-block: 1.25rem 2.5rem;
+    }
+
+    .dispatch-page .section-head {
+        flex-wrap: wrap;
+    }
+
+    .auth-page {
+        box-sizing: border-box;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 1rem;
+    }
+
+    .auth-page .box {
+        box-sizing: border-box;
+        width: min(100%, 27rem);
+        padding: clamp(1rem, 5vw, 2.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .auth-page input {
+        min-height: 2.75rem;
+        font-size: 1rem;
+    }
+
+    .auth-page button {
+        min-height: 2.75rem;
+    }
+
+    .shop-page,
+    .cart-page {
+        margin: 0;
+        padding: clamp(.75rem, 3vw, 1.5rem);
+    }
+
+    .shop-page h1,
+    .cart-page h1 {
+        font-size: clamp(1.45rem, 4vw, 2rem);
+        overflow-wrap: anywhere;
+    }
+
+    .shop-page .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+        gap: clamp(.55rem, 2vw, 1.15rem);
+    }
+
+    .shop-page .grid > :is(.card, .product-card) {
+        box-sizing: border-box;
+        width: auto;
+        min-width: 0;
+        padding: clamp(.55rem, 2vw, 1.1rem);
+        overflow-wrap: anywhere;
+    }
+
+    .shop-page .grid .product-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .shop-page .product-card img {
+        display: block;
+        height: auto;
+        max-block-size: 14rem;
+        object-fit: contain;
+    }
+
+    .shop-page .grid .btn,
+    .cart-page .btn {
+        box-sizing: border-box;
+        display: inline-grid;
+        align-content: center;
+        min-block-size: 2.75rem;
+        max-inline-size: 100%;
+        padding-inline: .6rem;
+        text-align: center;
+    }
+
+    .shop-page .grid .btn {
+        margin-block-start: auto;
+    }
+
+    .cart-page .container {
+        box-sizing: border-box;
+        padding: clamp(.85rem, 3vw, 1.65rem);
+        overflow-wrap: anywhere;
+    }
+
+    .cart-page .cart-item {
+        gap: .65rem 1rem;
+    }
+
+    .cart-page .cart-item > div {
+        min-inline-size: 0;
+    }
+
+    .cart-page .cart-item h3 {
+        margin-block-start: 0;
+    }
+
+    .profile-page .navbar,
+    .article-page .header {
+        padding: .65rem clamp(.75rem, 3vw, 1.5rem);
+        flex-wrap: wrap;
+        gap: .4rem .75rem;
+    }
+
+    .profile-page .nav-actions {
+        flex-wrap: wrap;
+        min-inline-size: 0;
+        gap: .4rem .75rem;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-page .btn-logout,
+    .article-page .header > a,
+    .article-page .back-btn {
+        box-sizing: border-box;
+        display: inline-grid;
+        align-content: center;
+        min-block-size: 2.75rem;
+    }
+
+    .profile-page .main-container,
+    .article-page .container {
+        box-sizing: border-box;
+        width: min(100% - 1.5rem, 56rem);
+        margin: 1rem auto 2rem;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-page .main-container {
+        padding: 0;
+    }
+
+    .profile-page .card {
+        padding: clamp(.7rem, 3vw, 1.6rem);
+    }
+
+    .profile-page .user-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem 1rem;
+    }
+
+    .profile-page .orders-table {
+        table-layout: fixed;
+    }
+
+    .profile-page .orders-table :is(th, td) {
+        padding: .55rem clamp(.2rem, 1vw, .65rem);
+    }
+
+    .article-page .container {
+        max-width: 800px;
+    }
+
+    .article-page .post-title {
+        font-size: clamp(1.35rem, 4vw, 2rem);
+        line-height: 1.45;
+    }
+
+    .article-page .post-body img {
+        max-inline-size: 100%;
+        height: auto;
+    }
+}
+
+@media (769px <= width <= 1024px) {
+    .dashboard .article-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard .featured-article {
+        grid-row: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .storefront .showcase .hero-copy h1 {
+        font-size: clamp(1.15rem, 4.25vw, 1.5rem);
+    }
+
+    .storefront .showcase .hero-actions {
+        margin-block-start: .65rem;
+    }
+
+    .storefront .showcase .hero-actions .button {
+        min-block-size: 2.5rem;
+        padding: .35rem .75rem;
+        font-size: .8rem;
+    }
+
+    .storefront .games .game-link {
+        grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+        min-block-size: 0;
+        aspect-ratio: 680 / 383;
+        gap: 0;
+        padding: 0;
+    }
+
+    .storefront .games .game-link::before {
+        content: none;
+    }
+
+    .storefront .games .game-cover {
+        position: static;
+        display: block;
+        grid-area: 1 / 1 / 4 / 2;
+        aspect-ratio: 680 / 383;
+        height: auto;
+        object-fit: contain;
+        align-self: end;
+    }
+
+    .storefront .games .game-link h3,
+    .storefront .games .game-link p {
+        margin-inline: .65rem;
+        overflow-wrap: anywhere;
+        grid-column: 1;
+        text-shadow: 0 1px 2px #0d081a, 0 0 .35rem #0d081a;
+    }
+
+    .storefront .games .game-link h3 {
+        grid-row: 2;
+        margin-block: .3rem 0;
+    }
+
+    .storefront .games .game-link p {
+        grid-row: 3;
+        margin-block-end: .35rem;
+        font-size: .8rem;
+        line-height: 1.4;
+    }
+
+    .storefront .games .game-arrow {
+        inset-inline-end: .55rem;
+        inset-block-start: .45rem;
+        padding-inline: .25rem;
+        border-radius: .25rem;
+        background: #100921b8;
+    }
+
+    .season-hub .hub-menu {
+        gap: .35rem;
+    }
+
+    .season-hub .hub-hero {
+        align-items: end;
+        min-block-size: clamp(19rem, 65vw, 29rem);
+    }
+
+    .season-hub.game-pubg .hub-hero {
+        min-block-size: clamp(22rem, 69vw, 32rem);
+    }
+
+    .season-hub .hub-hero::after {
+        background: linear-gradient(0deg, #0d0a19f5 5%, #0d0a19a8 43%, transparent 86%);
+    }
+
+    .season-hub .hub-hero-copy {
+        padding: clamp(1rem, 4vw, 1.55rem);
+    }
+
+    .season-hub .hub-hero h1 {
+        line-height: 1.25;
+        font-size: clamp(1.65rem, 6vw, 3rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header .site-nav {
+        column-gap: .65rem;
+    }
+
+    .season-picker .portal-grid .game-link {
+        min-block-size: 10rem;
+    }
+
+    .season-news {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .season-news img {
+        aspect-ratio: 2.25 / 1;
+    }
+
+    .dispatch-row summary {
+        gap: .5rem;
+        padding: .55rem;
+    }
+
+    .dispatch-row summary > .dispatch-cover {
+        width: clamp(3.3rem, 17vw, 5rem);
+    }
+
+    .cart-page .cart-item {
+        flex-direction: column;
+    }
+
+    .cart-page .cart-item > div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .35rem .65rem;
+    }
+
+    .cart-page .cart-item > div:last-child > p {
+        margin-block: 0;
+    }
+
+    .profile-page .user-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-page .orders-table :is(th, td) {
+        font-size: .78rem;
+    }
+
+    .profile-page .status {
+        padding: .22rem .35rem;
+        font-size: .72rem;
+    }
+}
+
+@media (max-width: 340px) {
+    .storefront .games .game-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
