@@ -15,6 +15,14 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user'], condition=models.Q(status='cart'),
+                name='dorder_one_open_cart_per_user',
+            ),
+        ]
+
     def str(self):
         return f"سفارش {self.id} - {self.user.username} ({self.get_status_display()})"
 
@@ -27,6 +35,13 @@ class OrderItem(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
     price = models.DecimalField(max_digits=12, decimal_places=0) # قیمت لحظه خرید
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['order', 'product'], name='dorder_one_line_per_product',
+            ),
+        ]
 
     def str(self):
         return f"{self.quantity} x {self.product.title}"

@@ -1,10 +1,16 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+
 from django.contrib.auth import get_user_model
-from django.test import Client, TestCase
+from django.contrib.messages.storage.fallback import FallbackStorage
+from django.db import IntegrityError, connections, transaction
+from django.test import Client, RequestFactory, TestCase, TransactionTestCase
 from django.urls import reverse
 
 from Dstore.models import Category, Product
 
 from .models import Order, OrderItem
+from .views import add_to_cart_view
 
 
 class CartTests(TestCase):
@@ -82,3 +88,49 @@ class CartTests(TestCase):
         response = self.client.get(self.category_url)
         self.assertContains(response, f'href="{login_url}?next={self.category_url}"')
         self.assertNotContains(response, f'action="{self.add_url}"')
+
+    def test_database_allows_only_one_open_cart_per_user(self):
+        self.make_item(self.user)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Order.objects.create(user=self.user, status='cart')
+        Order.objects.create(user=self.user, status='completed')
+        Order.objects.create(user=self.user, status='completed')
+        self.assertEqual(Order.objects.filter(user=self.user, status='completed').count(), 2)
+
+    def test_database_allows_only_one_line_per_product_in_an_order(self):
+        item = self.make_item(self.user)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            OrderItem.objects.create(order=item.order, product=self.product, price=self.product.price)
+        self.make_item(self.other_user)
+
+
+class ConcurrentCartTests(TransactionTestCase):
+    def test_two_adds_create_one_cart_and_one_line_with_quantity_two(self):
+        user = get_user_model().objects.create_user(username='concurrent-shopper')
+        category = Category.objects.create(name='Test category', slug='concurrent-category')
+        product = Product.objects.create(
+            category=category, title='Diamonds', slug='concurrent-diamonds',
+            product_type='currency', price=120,
+        )
+        url = reverse('Dorder:add_to_cart', args=[product.pk])
+        start = Barrier(2, timeout=5)
+
+        def add_product():
+            try:
+                request = RequestFactory().post(url)
+                request.user = user
+                request.session = {}
+                request._messages = FallbackStorage(request)
+                start.wait()
+                return add_to_cart_view(request, product.pk).status_code
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            requests = [executor.submit(add_product) for _ in range(2)]
+            self.assertEqual([request.result(timeout=15) for request in requests], [302, 302])
+
+        order = Order.objects.get(user=user, status='cart')
+        item = order.items.get(product=product)
+        self.assertEqual(item.quantity, 2)
+        self.assertEqual(order.get_total_price(), 240)
