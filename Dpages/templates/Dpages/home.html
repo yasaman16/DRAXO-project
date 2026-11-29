@@ -1,7 +1,10 @@
 {% extends 'Dpages/base.html' %}
 {% load static %}
 {% block title %}DRAXO SHOP | فروشگاه دیجیتال گیمینگ{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=5">{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=6">
+    <script defer src="{% static 'Dpages/home-events.js' %}"></script>
+{% endblock %}
 {% block content %}
 <div class="shell storefront">
     <section class="hero showcase" aria-labelledby="hero-title">
@@ -52,39 +55,13 @@
             {% endif %}
         </section>
         <section class="home-panel events-panel" id="events" aria-labelledby="events-title">
-            <h2 id="events-title">رویدادها</h2>
-            <p class="panel-note">فعلاً رویدادی برای نمایش ثبت نشده است.</p>
-            <a class="button button-primary" href="{% url 'Dpages:game_calendar' %}">رویدادهای بازی‌ها ←</a>
-        </section>
-        <section class="home-panel dashboard-calendar" id="calendar" aria-labelledby="calendar-title">
-            <div class="section-head"><h2 id="calendar-title">تقویم بازی‌ها</h2><a class="text-link" href="{% url 'Dpages:game_calendar' %}">همه بازی‌ها ←</a></div>
-            <div class="calendar-sheet">
-                <div class="calendar-month">
-                    <strong id="home-calendar-month" dir="auto">{{ current_month }}</strong>
-                    <span class="calendar-today">امروز {{ today_number }}</span>
-                </div>
-                <table class="month-grid" aria-labelledby="home-calendar-month">
-                    <thead>
-                        <tr>
-                            <th scope="col" abbr="شنبه">ش</th>
-                            <th scope="col" abbr="یکشنبه">ی</th>
-                            <th scope="col" abbr="دوشنبه">د</th>
-                            <th scope="col" abbr="سه‌شنبه">س</th>
-                            <th scope="col" abbr="چهارشنبه">چ</th>
-                            <th scope="col" abbr="پنجشنبه">پ</th>
-                            <th scope="col" abbr="جمعه">ج</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for week in month_weeks %}
-                            <tr>
-                                {% for day in week %}
-                                    <td{% if day == today_number %} class="today" aria-current="date"{% endif %}>{% if day %}<span>{{ day }}</span>{% endif %}</td>
-                                {% endfor %}
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+            <div class="events-art" aria-hidden="true">
+                <img src="{% static 'Dpages/art/events-crossover.webp' %}" alt="" width="1774" height="887" loading="lazy">
+            </div>
+            <div class="events-copy">
+                <h2 id="events-title">رویدادها</h2>
+                <p class="panel-note">فعلاً رویدادی برای نمایش ثبت نشده است.</p>
+                <a class="button button-primary" href="{% url 'Dpages:game_calendar' %}">رویدادهای بازی‌ها ←</a>
             </div>
         </section>
         <section class="home-panel articles-panel" id="articles" aria-labelledby="articles-title">

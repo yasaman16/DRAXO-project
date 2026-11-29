@@ -111,7 +111,6 @@ def home_view(request):
         'currency_query': query,
         'offer': Product.objects.filter(is_active=True, product_type='special_offer').select_related('category').first(),
         'posts': Post.objects.filter(is_published=True)[:3],
-        **current_month_context(),
     })
 
 

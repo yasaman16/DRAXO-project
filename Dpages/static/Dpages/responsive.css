@@ -51,25 +51,10 @@
         overflow-wrap: anywhere;
     }
 
-    .dashboard .events-panel,
-    .dashboard .dashboard-calendar,
-    .dashboard .articles-panel {
-        grid-column: 1 / -1;
-    }
-
     .dashboard .home-panel,
     .season-picker .game,
     .season-hub .hub-panel {
         overflow-wrap: anywhere;
-    }
-
-    .dashboard .events-panel {
-        min-block-size: 11rem;
-    }
-
-    .dashboard .calendar-sheet,
-    .dashboard .month-grid {
-        flex: initial;
     }
 
     .season-picker .portal-intro {

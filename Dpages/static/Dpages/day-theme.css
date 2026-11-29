@@ -55,7 +55,7 @@
 }
 
 :root[data-theme="light"] .season-hub:is(.game-cod, .game-pubg, .game-fire, .game-clash) :is(.hub-menu, .hub-panel, .season-event, .hub-empty-stock, #game-products, #game-month),
-[data-theme="light"] .dashboard :is(.dashboard-calendar, .articles-panel, .calendar-sheet),
+[data-theme="light"] .dashboard .articles-panel,
 [data-theme="light"] .season-picker .portal-intro {
     background: #fff;
     color: var(--day-ink);

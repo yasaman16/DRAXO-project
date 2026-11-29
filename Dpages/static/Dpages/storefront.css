@@ -67,24 +67,103 @@
 .site-nav{gap:clamp(.4rem,1vw,.9rem)}
 .dashboard.home-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 .dashboard .stock-panel{grid-column:span 4}
-.dashboard .feature-panel,.dashboard .events-panel,.dashboard .dashboard-calendar,.dashboard .articles-panel{grid-column:span 2}
+.dashboard .feature-panel { grid-column: span 2; }
+.dashboard :is(.events-panel, .articles-panel) { grid-column: 1 / -1; }
 .currency-grid.stock-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .currency-grid a{background:var(--canvas);text-align:center}
 .currency-grid img{aspect-ratio:1;object-fit:cover}
 .feature-panel{background:linear-gradient(90deg,#100a2230,#100a22f2),url("art/calendar.webp") left center/cover;color:#fff}
 .dashboard .events-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
     align-self: start;
+    align-content: end;
     inline-size: 100%;
-    aspect-ratio: 2.25 / 1;
-    background: linear-gradient(270deg, #10102bec 14%, #10102b45 70%, transparent),
-                url("art/cod-events.webp") 25% center / cover no-repeat #0d1022;
+    min-block-size: clamp(14rem, 32vw, 23rem);
+    background: #100b22;
     color: #fff;
 }
+
+.events-art,
+.events-art::after,
+.events-panel::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.events-art {
+    z-index: -2;
+    transform: perspective(55rem)
+        translate(calc(var(--events-x, 0) * -12px), calc(var(--events-y, 0) * -8px))
+        rotateX(calc(var(--events-y, 0) * 4deg))
+        rotateY(calc(var(--events-x, 0) * -5deg));
+    transition: transform .2s ease-out;
+}
+
+.events-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    animation: events-pan 18s ease-in-out infinite alternate;
+}
+
+.events-art::after {
+    content: "";
+    background: radial-gradient(ellipse at 82% 62%, #d941ff63, transparent 37%),
+                radial-gradient(ellipse at 16% 76%, #ffc7793d, transparent 30%);
+    mix-blend-mode: screen;
+    animation: events-light 8s ease-in-out infinite alternate;
+}
+
+.events-panel::after {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(0deg, #100b22fa 1%, #100b22be 26%, #100b221a 62%, transparent 80%);
+}
+
+.events-copy {
+    max-inline-size: 30rem;
+}
+
+.events-copy .panel-note {
+    margin-block: .25rem .6rem;
+}
+
+@keyframes events-pan {
+    from { transform: scale(1.025); }
+    to { transform: scale(1.08) translateX(.7%); }
+}
+
+@keyframes events-light {
+    from { opacity: .27; }
+    to { opacity: .83; }
+}
+
+@media (max-width: 480px) {
+    .events-art img {
+        object-fit: contain;
+        object-position: center top;
+    }
+
+    .events-panel::after {
+        background: linear-gradient(0deg, #100b22 12%, #100b22dc 32%, transparent 78%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .events-art { transform: none; transition: none; }
+    .events-art img, .events-art::after { animation: none; }
+}
+
 .feature-panel .panel-note,.events-panel .panel-note{color:#e7dbff}
 @media(max-width:68rem){.header-inner{flex-wrap:wrap}.site-nav{order:1;width:100%;flex-wrap:wrap}}
 @media(max-width:48rem){.dashboard.home-grid{grid-template-columns:minmax(0,1fr)}.dashboard .home-panel{grid-column:auto}.currency-grid.stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.dashboard .dashboard-calendar,
 .dashboard .articles-panel {
     min-width: 0;
     background:
@@ -92,87 +171,10 @@
         var(--surface);
 }
 
-.dashboard-calendar .section-head,
 .articles-panel .section-head {
     flex-wrap: wrap;
     gap: .35rem 1rem;
     margin-block-end: .85rem;
-}
-
-.dashboard .dashboard-calendar {
-    display: flex;
-    flex-direction: column;
-}
-
-.calendar-sheet {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: .55rem;
-    padding: clamp(.4rem, 1.15vw, .9rem);
-    border: 1px solid var(--border);
-    border-radius: .85rem;
-    background: color-mix(in srgb, var(--canvas) 86%, var(--accent));
-}
-
-.calendar-month {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .4rem;
-    padding: .15rem .35rem .6rem;
-    border-block-end: 1px solid var(--border);
-}
-
-.calendar-month strong {
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-}
-
-.calendar-today {
-    padding: .12rem .55rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-    border-radius: 99px;
-    color: var(--accent);
-    font-size: .77rem;
-    white-space: nowrap;
-}
-
-.month-grid {
-    flex: 1;
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: clamp(.16rem, .45vw, .38rem);
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-}
-
-.month-grid th {
-    padding-block: .25rem;
-    color: var(--muted);
-    font-size: .8rem;
-}
-
-.month-grid td {
-    height: clamp(2rem, 3.4vw, 3.15rem);
-    padding: .1rem 0;
-    border: 1px solid transparent;
-    border-radius: .5rem;
-    font-size: .88rem;
-}
-
-.month-grid td:not(:empty) {
-    border-color: var(--border);
-    background: var(--surface);
-}
-
-.month-grid td.today {
-    border-color: #a78aff;
-    background: linear-gradient(140deg, #4f2cba, #6a2ca8);
-    color: #fff;
-    font-weight: bold;
-    box-shadow: inset 0 0 0 1px #e5cfff38;
 }
 
 .dashboard .article-grid {
@@ -234,23 +236,9 @@
 }
 
 @media (width > 1024px) {
-    .dashboard :is(.events-panel, .dashboard-calendar, .articles-panel) {
-        grid-column: 1 / -1;
+    .dashboard :is(.events-panel, .articles-panel) {
         inline-size: min(100%, 72rem);
         justify-self: center;
-    }
-
-    .dashboard .events-panel {
-        display: grid;
-        align-content: center;
-        justify-items: start;
-        aspect-ratio: auto;
-        min-block-size: clamp(11rem, 18vw, 14rem);
-        background-position: center, left 35%;
-    }
-
-    .dashboard .month-grid td {
-        height: 2.45rem;
     }
 
     .dashboard .article-grid {
