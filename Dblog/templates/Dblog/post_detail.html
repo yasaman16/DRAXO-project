@@ -36,8 +36,9 @@
         .article-toc a { color: #d8bbff; }
         @media (max-width: 34rem) { .header { padding-inline: 1rem; gap: 1rem; } }
     </style>
+    {% include 'Dpages/_responsive_styles.html' %}
 </head>
-<body>
+<body class="article-page">
     <header class="header">
         <a href="/" class="logo">DRAXO</a>
         <a href="{{ blog_url }}" style="color: #fff; text-decoration: none;">بازگشت به وبلاگ</a>

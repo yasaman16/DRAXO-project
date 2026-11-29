@@ -10,4 +10,6 @@
     <img class="dispatch-cover" src="{% static 'Dpages/art/cod.webp' %}" alt="" width="680" height="383"{% if not detail_cover %} loading="lazy"{% endif %}>
 {% elif cod_blog or game.style == 'cod' or cod_category_slugs and post.category.slug in cod_category_slugs %}
     <img class="dispatch-cover" src="{% static 'Dpages/art/cod-events.webp' %}" alt="" width="850" height="283"{% if not detail_cover %} loading="lazy"{% endif %}>
+{% elif fallback_cover %}
+    <img class="dispatch-cover" src="{% static fallback_cover %}" alt="" loading="lazy">
 {% endif %}
