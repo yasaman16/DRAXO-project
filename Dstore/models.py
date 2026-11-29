@@ -1,3 +1,4 @@
+from django.core.validators import MinValueValidator
 from django.db import models
 
 class Category(models.Model):
@@ -24,7 +25,11 @@ class Product(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=200, unique=True, allow_unicode=True)
     product_type = models.CharField(max_length=20, choices=PRODUCT_TYPES)
-    price = models.DecimalField(max_digits=12, decimal_places=0)
+    price = models.DecimalField(
+        max_digits=12,
+        decimal_places=0,
+        validators=[MinValueValidator(1, message='قیمت باید حداقل ۱ تومان باشد.')],
+    )
     image = models.ImageField(upload_to='products/', blank=True, null=True)
     description = models.TextField(blank=True, null=True)
     is_active = models.BooleanField(default=True)
@@ -35,3 +40,6 @@ class Product(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price__gt=0), name='dstore_product_price_positive'),
+        ]

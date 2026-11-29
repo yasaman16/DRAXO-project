@@ -1,3 +1,63 @@
+from django.contrib.auth import get_user_model
+from django.db import IntegrityError, transaction
 from django.test import TestCase
+from django.urls import reverse
 
-# Create your tests here.
+from Dorder.models import OrderItem
+
+from .models import Category, Product
+
+
+class ProductTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = get_user_model().objects.create_superuser(username='catalog-admin')
+        cls.customer = get_user_model().objects.create_user(username='catalog-customer')
+        cls.category = Category.objects.create(name='Test category', slug='test-category')
+        cls.active_product = Product.objects.create(
+            category=cls.category, title='Active Test Product', slug='active-test-product',
+            product_type='currency', price=1,
+        )
+        cls.inactive_product = Product.objects.create(
+            category=cls.category, title='Hidden Test Product', slug='hidden-test-product',
+            product_type='currency', price=20, is_active=False,
+        )
+
+    def test_admin_rejects_prices_below_one_toman(self):
+        self.client.force_login(self.admin)
+        url = reverse('admin:Dstore_product_add')
+        for price in (0, -1):
+            with self.subTest(price=price):
+                response = self.client.post(url, {
+                    'category': self.category.pk,
+                    'title': 'Invalid price',
+                    'slug': 'invalid-price',
+                    'product_type': 'currency',
+                    'price': price,
+                    'is_active': 'on',
+                })
+                self.assertFormError(
+                    response.context['adminform'].form,
+                    'price', 'قیمت باید حداقل ۱ تومان باشد.',
+                )
+        self.assertFalse(Product.objects.filter(slug='invalid-price').exists())
+
+    def test_database_rejects_nonpositive_prices(self):
+        for price in (0, -1):
+            with self.subTest(price=price):
+                with self.assertRaises(IntegrityError), transaction.atomic():
+                    Product.objects.filter(pk=self.active_product.pk).update(price=price)
+        self.active_product.refresh_from_db()
+        self.assertEqual(self.active_product.price, 1)
+
+    def test_store_only_lists_active_products(self):
+        response = self.client.get(reverse('Dstore:category_detail', args=[self.category.slug]))
+        self.assertContains(response, self.active_product.title)
+        self.assertNotContains(response, self.inactive_product.title)
+
+    def test_active_product_at_minimum_price_can_be_added(self):
+        self.client.force_login(self.customer)
+        response = self.client.post(reverse('Dorder:add_to_cart', args=[self.active_product.pk]))
+        self.assertRedirects(response, reverse('Dorder:cart_detail'))
+        item = OrderItem.objects.get(order__user=self.customer, product=self.active_product)
+        self.assertEqual(item.price, 1)
