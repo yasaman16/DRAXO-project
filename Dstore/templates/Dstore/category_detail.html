@@ -14,8 +14,9 @@
         .price { color: #ff007f; font-weight: bold; margin: 10px 0; }
         .btn { background: #ff007f; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; display: inline-block; }
     </style>
+    {% include 'Dpages/_responsive_styles.html' %}
 </head>
-<body>
+<body class="shop-page">
     <h1>بخش {{ category.name }}</h1>
 
     {% for title, products in product_sections %}
