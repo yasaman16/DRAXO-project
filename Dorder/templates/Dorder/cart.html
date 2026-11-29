@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>سبد خرید شما</title>
     <style>
         body { background: #0b0c10; color: #fff; font-family: Tahoma; padding: 20px; }
@@ -13,8 +14,9 @@
         .btn-remove { background: #ff4d4d; }
         .btn-checkout { background: #8b5cf6; display: inline-block; margin-top: 20px;}
     </style>
+    {% include 'Dpages/_responsive_styles.html' %}
 </head>
-<body>
+<body class="cart-page">
     <div class="container">
         <h1>سبد خرید شما</h1>
         
