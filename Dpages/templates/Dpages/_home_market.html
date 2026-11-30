@@ -1,4 +1,4 @@
-{% load humanize %}
+{% load static humanize %}
 <section class="home-market" aria-labelledby="market-title">
     <div class="section-head">
         <h2 id="market-title">فروشگاه بازی‌ها</h2>
@@ -6,7 +6,7 @@
     </div>
     <div class="market-grid">
         <article class="market-card market-pass">
-            <span class="market-art" aria-hidden="true"><i></i><b></b></span>
+            <img class="market-art" src="{% static 'Dpages/art/market-pass.webp' %}" alt="" loading="lazy" decoding="async">
             <div class="market-copy">
                 {% if featured_pass %}
                     <p>{{ pass_entry.shop_name }}</p>
@@ -22,7 +22,7 @@
         </article>
         {% for entry in home_catalog %}
             <article class="market-card market-{{ entry.style }}">
-                <span class="market-art" aria-hidden="true"><i></i><b></b></span>
+                <img class="market-art" src="{% static 'Dpages/art/market-'|add:entry.style|add:'.webp' %}" alt="" loading="lazy" decoding="async">
                 <div class="market-copy">
                     <h3>{{ entry.shop_name }}</h3>
                     <p>{{ entry.services }}</p>

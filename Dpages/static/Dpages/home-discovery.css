@@ -1,12 +1,3 @@
-.storefront #events .events-art img {
-    object-position: center top;
-    transform-origin: center top;
-}
-
-.storefront #events .events-art {
-    transform: translateX(calc(var(--events-x, 0) * -8px));
-}
-
 .discovery-section {
     margin-block: 1.35rem;
     scroll-margin-top: 6rem;
@@ -197,14 +188,9 @@
     .season-tile-character { inset-inline-end: .1rem; width: 47%; }
     .pack-game-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pack-game-links img { width: 2rem; height: 2rem; }
-    .storefront #events { padding-block-start: calc((100vw - 1.5rem) * .43); }
-    .storefront #events .events-art { inset-block-end: auto; aspect-ratio: 2 / 1; transform: none; }
-    .storefront #events .events-art img { object-fit: cover; animation: none; }
-    .storefront #events::after { background: linear-gradient(0deg, #100b22 30%, #100b2270 53%, transparent 80%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .storefront #events .events-art,
     .season-tile > a:is(:hover, :focus-visible) .season-tile-character { transform: none; }
     .season-tile-character { transition: none; }
 }
