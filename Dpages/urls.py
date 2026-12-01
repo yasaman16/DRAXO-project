@@ -1,10 +1,15 @@
 from django.urls import path
 
 from . import views
+from . import game_tools
 
 app_name = 'Dpages'
 
 urlpatterns = [
+    path('tools/', game_tools.index, name='tools'),
+    path('tools/codm-loadouts/weapons/<slug:weapon_slug>/', game_tools.codm_directory, name='codm_weapon'),
+    path('tools/<slug:tool>/', game_tools.catalog, name='tool_catalog'),
+    path('tools/<slug:tool>/<slug:slug>/', game_tools.catalog, name='tool_build'),
     path('', views.home_view, name='home'),
     path('game-calendar/', views.game_calendar_view, name='game_calendar'),
     path('events/', views.game_events_view, name='events'),

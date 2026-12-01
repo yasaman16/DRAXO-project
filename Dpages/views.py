@@ -187,11 +187,12 @@ def game_events_view(request, game_slug=None):
         ).values_list('event_id', flat=True))
     now = timezone.now()
     for event in events:
+        event.remaining_seats = max(0, event.capacity - event.participants)
         event.game_name = GAMES[event.game_slug][0]
         event.joined = event.pk in joined
         event.can_join = (
             event.registration_opens <= now < event.registration_closes
-            and event.participants < event.capacity
+            and event.remaining_seats > 0
         )
         if event.ends_at <= now:
             event.status = 'پایان‌یافته'
@@ -211,6 +212,7 @@ def game_events_view(request, game_slug=None):
     with timezone.override(ZoneInfo('Asia/Tehran')):
         return render(request, 'Dpages/game_events.html', {
             'game': game, 'games': games, 'events': events, 'featured': featured,
+            'next_event': next((event for event in events if event.starts_at > now), None),
             'hero_slug': featured.game_slug if featured else game_slug or 'pubg-mobile',
         })
 

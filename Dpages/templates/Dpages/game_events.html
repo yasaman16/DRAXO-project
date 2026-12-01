@@ -2,28 +2,24 @@
 {% load static tz %}
 {% block title %}رویدادهای {{ game.name|default:'بازی‌ها' }} | DRAXO{% endblock %}
 {% block styles %}
-<link rel="stylesheet" href="{% static 'Dpages/events.css' %}">
-<script defer src="{% static 'Dpages/events.js' %}"></script>
+<link rel="stylesheet" href="{% static 'Dpages/events.css' %}?v=4">
+<script defer src="{% static 'Dpages/events.js' %}?v=2"></script>
 {% endblock %}
 {% block content %}
-<div class="shell event-page">
-    <nav class="event-filters" aria-label="فیلتر بازی">
-        <a href="{% url 'Dpages:events' %}" {% if not game %}aria-current="page"{% endif %}>همه بازی‌ها</a>
-        {% for item in games %}
-        <a href="{% url 'Dpages:game_events' item.slug %}" {% if item.slug == game.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
-        {% endfor %}
-    </nav>
+<div class="event-page">
     <section class="event-hero event-hero--{{ hero_slug }}" data-event-hero aria-labelledby="events-heading">
-        {% with backdrop='Dpages/art/event-arena-'|add:hero_slug|add:'.webp' %}
-        <img class="event-backdrop" src="{% static backdrop %}" alt="">
+        {% with backdrop='Dpages/art/competition-'|add:hero_slug|add:'.webp' %}
+        <img class="event-backdrop" src="{% static backdrop %}" alt="" fetchpriority="high" width="1774" height="887">
         {% endwith %}
         <div class="event-light" aria-hidden="true"></div>
+        <div class="event-burst" data-event-burst aria-hidden="true"></div>
+        <div class="shell event-hero-layout">
         <div class="event-hero-content">
-            <h1 id="events-heading">رویدادهای {{ game.name|default:'بازی‌ها' }}</h1>
+            <p class="event-welcome" data-event-welcome>به میدان مسابقات DRAXO خوش اومدی</p>
             {% if featured %}
-                <h2>{{ featured.title }}</h2>
+                <p class="event-kicker">{{ featured.game_name }} · {{ featured.status }}</p>
+                <h1 id="events-heading">{{ featured.title }}</h1>
                 {% if featured.reward %}<p>جایزهٔ برندگان · {{ featured.reward }}</p>{% endif %}
-                {% include 'Dpages/_event_facts.html' with event=featured %}
                 {% if featured.can_join and not featured.joined %}
                     <p>تا پایان ثبت‌نام · <time data-event-countdown datetime="{{ featured.registration_closes|date:'c' }}">{{ featured.registration_closes|date:'Y/m/d، H:i' }}</time></p>
                     <a class="event-action" href="#event-{{ featured.pk }}">ثبت‌نام در رویداد</a>
@@ -31,28 +27,48 @@
                     <a class="event-action" href="#event-{{ featured.pk }}">جزئیات رویداد</a>
                 {% endif %}
             {% else %}
-                <p>زمان مسابقه‌ها، شرایط شرکت و جوایز هر رویداد را اینجا ببین.</p>
+                {% if game %}<p class="event-kicker" dir="ltr">{{ game.name }}</p>{% endif %}
+                <h1 id="events-heading">میدان مسابقات</h1>
                 <a class="event-action" href="#schedule-heading">مشاهدهٔ برنامه ↓</a>
             {% endif %}
         </div>
+        {% if featured %}
+        <aside class="event-hero-facts" aria-label="اطلاعات رویداد ویژه">
+            {% include 'Dpages/_event_facts.html' with event=featured %}
+            <progress value="{{ featured.participants }}" max="{{ featured.capacity }}" aria-label="ظرفیت تکمیل‌شده"></progress>
+        </aside>
+        {% endif %}
+        </div>
     </section>
 
-    <section class="event-schedule" aria-labelledby="schedule-heading">
-        <h2 id="schedule-heading">برنامهٔ رویدادها</h2>
+    <section class="shell event-schedule" aria-labelledby="schedule-heading">
+        <div class="event-schedule-header">
+            <h2 id="schedule-heading">برنامهٔ مسابقات</h2>
+            <span>به وقت تهران</span>
+        </div>
+        <nav class="event-filters" aria-label="فیلتر بازی">
+            <a href="{% url 'Dpages:events' %}#schedule-heading" {% if not game %}aria-current="page"{% endif %}>همه بازی‌ها</a>
+            {% for item in games %}
+            <a href="{% url 'Dpages:game_events' item.slug %}" {% if item.slug == game.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
+            {% endfor %}
+        </nav>
         {% if events %}
         <ol class="event-timeline">
             {% for event in events %}
-            <li id="event-{{ event.pk }}">
+            <li id="event-{{ event.pk }}" {% if event.pk == next_event.pk %}data-next-event{% endif %}>
                 <article class="event-row">
                     <time class="event-date-tile" datetime="{{ event.starts_at|date:'c' }}">
                         <strong>{{ event.starts_at|date:'j' }}</strong>
                         <span>{{ event.starts_at|date:'F' }}</span>
                     </time>
                     <div class="event-row-content">
-                        <span class="event-status">{{ event.status }}</span>
+                        <span class="event-status"{% if event.can_join %} data-open-registration{% endif %}>{{ event.status }}</span>
+                        {% if event.can_join %}<span class="event-seats">{{ event.remaining_seats }} جای خالی</span>{% endif %}
                         <h3>{{ event.title }}</h3>
                         {% if not game %}<p>{{ event.game_name }}</p>{% endif %}
-                        {% include 'Dpages/_event_facts.html' %}
+                    </div>
+                    <div class="event-row-facts">{% include 'Dpages/_event_facts.html' %}</div>
+                    <div class="event-row-controls">
                         {% if event.rules or event.reward or event.results %}
                         <details>
                             <summary>{% if event.results %}قوانین، جوایز و نتایج{% else %}قوانین و جوایز{% endif %}</summary>

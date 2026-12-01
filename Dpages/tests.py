@@ -5,7 +5,26 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import GameEvent
+from .models import GameBuild, GameEvent
+
+
+class GameToolsTests(TestCase):
+    def test_tools_and_filtered_catalog(self):
+        cod = reverse('Dpages:tool_catalog', args=['codm-loadouts'])
+        clash = reverse('Dpages:tool_catalog', args=['clash-decks'])
+        self.assertContains(self.client.get(reverse('Dpages:tools')), cod)
+        self.assertContains(self.client.get(reverse('Dpages:tools')), clash)
+        response = self.client.get(cod, {'q': 'ام فور', 'mode': 'br'})
+        self.assertContains(response, 'm4-br')
+        self.assertNotContains(response, 'm4-mp')
+        self.assertContains(self.client.get(clash), 'hog-cycle')
+
+    def test_build_details_hide_drafts_and_cross_game_urls(self):
+        detail = reverse('Dpages:tool_build', args=['codm-loadouts', 'm4-mp'])
+        self.assertContains(self.client.get(detail), 'MIP Light')
+        self.assertEqual(self.client.get('/tools/clash-decks/m4-mp/').status_code, 404)
+        GameBuild.objects.filter(slug='m4-mp').update(published=False)
+        self.assertEqual(self.client.get(detail).status_code, 404)
 
 
 class GameEventsTests(TestCase):

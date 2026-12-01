@@ -1,0 +1,21 @@
+{% extends 'Dpages/tools_base.html' %}
+{% load static %}
+{% block title %}ابزار بازی‌ها | DRAXO{% endblock %}
+{% block tool_content %}
+<div class="shell tools-hub">
+    <h1>ابزار بازی‌ها</h1>
+    <div class="tools-grid">
+        {% for slug, config in tools.items %}
+        <a class="tool-poster tool-poster--{{ slug }}" href="{% url 'Dpages:tool_catalog' slug %}">
+            <img src="{% static config.art %}" alt="">
+            <div class="tool-poster-copy">
+                <span class="tool-game" dir="ltr">{{ config.game }}</span>
+                <h2>{{ config.name }}</h2>
+                <p>{{ config.description }}</p>
+                <span class="tool-button">باز کردن ابزار ←</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

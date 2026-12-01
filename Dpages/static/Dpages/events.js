@@ -1,6 +1,35 @@
 const eventHero = document.querySelector('[data-event-hero]');
 const eventMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
+const burst = document.querySelector('[data-event-burst]');
+if (burst && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const compact = matchMedia('(max-width: 620px)').matches;
+    const count = compact ? 12 : 24;
+    for (let index = 0; index < count; index += 1) {
+        const spark = document.createElement('span');
+        const angle = index * 2.39996;
+        const radius = (compact ? 72 : 145) * (.55 + Math.random() * .65);
+        spark.style.setProperty('--spark-x', `${Math.cos(angle) * radius}px`);
+        spark.style.setProperty('--spark-y', `${Math.sin(angle) * radius}px`);
+        spark.style.setProperty('--spark-angle', `${angle}rad`);
+        spark.style.animationDelay = `${index % 5 * 18}ms`;
+        burst.append(spark);
+    }
+    burst.classList.add('is-playing');
+    eventHero.classList.add('event-arrival');
+    setTimeout(() => burst.replaceChildren(), 1150);
+
+    const schedule = document.querySelector('.event-schedule');
+    if (schedule.querySelector('[data-next-event], [data-open-registration]')) {
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            schedule.classList.add('event-schedule-arrival');
+            observer.disconnect();
+        });
+        observer.observe(schedule.querySelector('[data-next-event], [data-open-registration]'));
+    }
+}
+
 eventHero?.addEventListener('pointermove', (event) => {
     if (!eventMotion.matches || event.pointerType === 'touch') return;
     const bounds = eventHero.getBoundingClientRect();

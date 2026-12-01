@@ -1,0 +1,31 @@
+{% extends 'Dpages/tools_base.html' %}
+{% load static %}
+{% block title %}{{ build.item }} · {{ build.title }} | DRAXO{% endblock %}
+{% block styles %}{{ block.super }}<script defer src="{% static 'Dpages/tools.js' %}"></script>{% endblock %}
+{% block tool_content %}
+{% include 'Dpages/_tool_hero.html' %}
+<section class="shell tool-library" aria-labelledby="pieces-title">
+    <div class="tool-detail-head">
+        <div><h2 id="pieces-title">{% if build.mode == 'deck' %}کارت‌های دک{% else %}قطعه‌های گان‌اسمیت{% endif %}</h2><p>به‌روزرسانی · {{ build.updated_at|date:'Y/m/d' }}</p></div>
+        <div><button hidden class="tool-button" type="button" data-copy-build>کپی ترکیب</button><span role="status" data-copy-status></span></div>
+    </div>
+    <div data-build-text>
+        <p class="tool-build-name"><bdi>{{ build.item }}</bdi> · {{ build.title }} · {{ build.get_mode_display }}</p>
+        <ol class="tool-pieces">
+            {% for piece in build.pieces.all %}
+            <li><span class="tool-piece-number" aria-hidden="true">{{ piece.position|stringformat:'02d' }}</span><div>{% if piece.slot %}<span class="tool-tag">{{ piece.slot }}</span>{% endif %}<strong><bdi>{{ piece.name }}</bdi></strong>{% if piece.note %}<p>{{ piece.note }}</p>{% endif %}</div></li>
+            {% empty %}<li>جزئیات ترکیب هنوز ثبت نشده.</li>{% endfor %}
+        </ol>
+        {% if build.perks %}<p>پرک‌ها · <bdi>{{ build.perks }}</bdi></p>{% endif %}
+    </div>
+    {% if build.summary %}<div class="tool-notes">{{ build.summary|linebreaks }}</div>{% endif %}
+    {% if related %}
+    <h2>ترکیب‌های دیگر <bdi>{{ build.item }}</bdi></h2>
+    <div class="tool-build-grid">
+        {% for entry in related %}
+        <a class="tool-build-card" href="{% url 'Dpages:tool_build' tool entry.slug %}"><span class="tool-tag">{{ entry.get_mode_display }}</span><strong>{{ entry.title }}</strong></a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

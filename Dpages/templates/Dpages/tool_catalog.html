@@ -1,0 +1,40 @@
+{% extends 'Dpages/tools_base.html' %}
+{% block title %}{{ config.name }} | DRAXO{% endblock %}
+{% block tool_content %}
+{% include 'Dpages/_tool_hero.html' %}
+<section class="shell tool-library" aria-labelledby="library-title">
+    {% if latest %}
+    <a class="tool-latest" href="{% url 'Dpages:tool_build' tool latest.slug %}">
+        <span>آخرین به‌روزرسانی</span><strong><bdi>{{ latest.item }}</bdi> · {{ latest.title }}</strong><span>مشاهدهٔ ترکیب ←</span>
+    </a>
+    {% endif %}
+    <h2 id="library-title">فهرست ترکیب‌ها</h2>
+    <form class="tool-filters" method="get" action="#library-title">
+        <label>جستجو<input name="q" type="search" value="{{ query }}" placeholder="{% if tool == 'codm-loadouts' %}مثلاً M4 یا ام فور{% else %}مثلاً هوگ رایدر{% endif %}"></label>
+        {% if config.modes|length > 1 %}
+        <label>حالت بازی<select name="mode">
+            <option value="">همهٔ حالت‌ها</option>
+            {% for option in config.modes %}<option value="{{ option.value }}" {% if mode == option.value %}selected{% endif %}>{{ option.label }}</option>{% endfor %}
+        </select></label>
+        {% endif %}
+        <label>کلاس یا سبک<select name="category">
+            <option value="">همهٔ کلاس‌ها</option>
+            {% for option in categories %}<option {% if category == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select></label>
+        <button class="tool-button" type="submit">جستجو</button>
+    </form>
+    <div class="tool-build-grid">
+        {% for build in builds %}
+        <a class="tool-build-card" href="{% url 'Dpages:tool_build' tool build.slug %}">
+            {% if build.image %}<img src="{{ build.image.url }}" alt="" loading="lazy">{% endif %}
+            <span class="tool-tag">{{ build.get_mode_display }}</span>
+            <strong><bdi>{{ build.item }}</bdi></strong>
+            <span>{{ build.title }} · {{ build.category }}</span>
+            {% if build.season %}<small>{{ build.season }}</small>{% endif %}
+        </a>
+        {% empty %}
+        <p class="tool-empty">{% if query or mode or category %}ترکیبی با این فیلترها پیدا نشد. <a href="{% url 'Dpages:tool_catalog' tool %}#library-title">پاک کردن فیلترها</a>{% else %}هنوز ترکیبی برای این بازی منتشر نشده.{% endif %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

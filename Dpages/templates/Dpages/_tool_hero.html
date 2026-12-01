@@ -1,0 +1,16 @@
+{% load static %}
+<header class="tool-hero tool-poster--{{ tool }}">
+    {% if build.image %}<img src="{{ build.image.url }}" alt="" fetchpriority="high">
+    {% else %}<img src="{% static config.art %}" alt="" fetchpriority="high">{% endif %}
+    <div class="shell tool-hero-copy">
+        {% if build %}<a href="{% url 'Dpages:tool_catalog' tool %}">← فهرست ترکیب‌ها</a>
+        {% else %}<a href="{% url 'Dpages:tools' %}">← ابزار بازی‌ها</a>{% endif %}
+        <span class="tool-game" dir="ltr">{{ config.game }}</span>
+        {% if build %}
+        <h1><bdi>{{ build.item }}</bdi> <small>{{ build.title }}</small></h1>
+        <p>{{ build.get_mode_display }} · {{ build.category }}{% if build.season %} · {{ build.season }}{% endif %}</p>
+        {% else %}
+        <h1>{{ config.name }}</h1><p>{{ config.description }}</p>
+        {% endif %}
+    </div>
+</header>
