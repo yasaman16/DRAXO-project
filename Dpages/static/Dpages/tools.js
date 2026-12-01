@@ -13,3 +13,21 @@ for (const copyBuild of document.querySelectorAll('[data-copy-build]')) {
         }
     });
 }
+const codmScene = document.querySelector('[data-codm-scene]');
+const sceneMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+if (codmScene) {
+    codmScene.addEventListener('pointermove', (event) => {
+        if (!sceneMotion.matches || event.pointerType === 'touch') return;
+        const bounds = codmScene.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        codmScene.style.setProperty('--scene-x', `${x * 18}px`);
+        codmScene.style.setProperty('--scene-y', `${y * 14}px`);
+        codmScene.style.setProperty('--scene-tilt', `${x * 5}deg`);
+    });
+    codmScene.addEventListener('pointerleave', () => {
+        for (const property of ['--scene-x', '--scene-y', '--scene-tilt']) {
+            codmScene.style.removeProperty(property);
+        }
+    });
+}

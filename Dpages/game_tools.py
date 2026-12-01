@@ -48,6 +48,8 @@ def codm_directory(request, weapon_slug=None):
     category = request.GET.get('category', '')
     groups = {}
     for weapon in weapons.values():
+        weapon['mp_count'] = sum(build.mode == 'mp' for build in weapon['builds'])
+        weapon['br_count'] = sum(build.mode == 'br' for build in weapon['builds'])
         groups.setdefault(weapon['category'], []).append(weapon)
     matches = [
         weapon for weapon in weapons.values()
@@ -65,10 +67,20 @@ def codm_directory(request, weapon_slug=None):
         ]}
         for mode in config['modes']
     ] if selected else []
+    active_mode = request.GET.get('loadout', 'mp')
+    if active_mode not in config['modes']:
+        active_mode = 'mp'
+    variants = next((mode['builds'] for mode in modes if mode['key'] == active_mode), [])
+    active_build = next(
+        (build for build in variants if build.slug == request.GET.get('build')),
+        variants[0] if variants else None,
+    )
+    perks = [perk.strip() for perk in active_build.perks.replace('،', ',').split(',') if perk.strip()] if active_build else []
     return render(request, 'Dpages/codm_directory.html', {
         'tool': 'codm-loadouts', 'config': config, 'weapon_page': bool(weapon_slug),
         'weapon': selected, 'modes': modes, 'groups': groups, 'matches': matches,
-        'query': q, 'category': category, 'weapon_count': len(weapons),
+        'query': q, 'category': category, 'weapon_count': len(weapons), 'active_mode': active_mode,
+        'variants': variants, 'active_build': active_build, 'perks': perks,
         'configured_count': sum(bool(weapon['builds']) for weapon in weapons.values()),
     })
 

@@ -1,7 +1,7 @@
 {% extends 'Dpages/tools_base.html' %}
 {% load static %}
 {% block title %}{% if weapon_page %}اتچمنت {{ weapon.name }}{% else %}فهرست اسلحه‌های کالاف موبایل{% endif %} | DRAXO{% endblock %}
-{% block styles %}{{ block.super }}<script defer src="{% static 'Dpages/tools.js' %}?v=2"></script>{% endblock %}
+{% block styles %}{{ block.super }}<script defer src="{% static 'Dpages/tools.js' %}?v=3"></script>{% endblock %}
 {% block tool_content %}
 {% if weapon_page %}
 <header class="codm-heading codm-weapon-heading shell">
@@ -10,7 +10,7 @@
     <p>{{ weapon.category }} · کالاف دیوتی موبایل</p>
 </header>
 {% else %}
-<header class="codm-cover shell">
+<header class="codm-cover shell" data-codm-scene>
     <img src="{% static config.art %}" alt="" fetchpriority="high">
     <div class="codm-heading">
         <p class="tool-game" dir="ltr">DRAXO / COD MOBILE</p>
@@ -36,7 +36,7 @@
             </form>
             <ul class="codm-picker-list">
                 {% for entry in matches %}
-                <li><a href="?weapon={{ entry.slug }}&amp;q={{ query|urlencode }}&amp;category={{ category|urlencode }}#weapon-preview" {% if entry.slug == weapon.slug %}aria-current="true"{% endif %}><strong><bdi>{{ entry.name }}</bdi></strong><small>{{ entry.category }}</small>{% if entry.builds %}<span class="codm-availability">{{ entry.builds|length }} لودات</span>{% endif %}</a></li>
+                <li><a href="?weapon={{ entry.slug }}&amp;q={{ query|urlencode }}&amp;category={{ category|urlencode }}&amp;loadout={{ active_mode }}#weapon-preview" {% if entry.slug == weapon.slug %}aria-current="true"{% endif %}><strong><bdi>{{ entry.name }}</bdi></strong><small>{{ entry.category }}</small><span class="codm-card-modes"><span>مولتی {{ entry.mp_count }}</span><span>بتل {{ entry.br_count }}</span></span></a></li>
                 {% empty %}<li>اسلحه‌ای پیدا نشد.</li>{% endfor %}
             </ul>
         </section>
@@ -46,14 +46,26 @@
             <header class="codm-preview-head">
             <h2 id="codm-preview-title"><bdi>{{ weapon.name }}</bdi></h2>
             <p>{{ weapon.category }}</p>
-            {% if not weapon_page %}<a href="{% url 'Dpages:codm_weapon' weapon.slug %}">صفحهٔ اختصاصی اسلحه ←</a>{% endif %}
+            {% if not weapon_page %}<a href="{% url 'Dpages:codm_weapon' weapon.slug %}?loadout={{ active_mode }}#weapon-preview">صفحهٔ اختصاصی اسلحه ←</a>{% endif %}
             </header>
-            {% if weapon.builds %}
-            <nav class="codm-modes" aria-label="حالت بازی">{% for mode in modes %}{% if mode.builds %}<a href="#loadouts-{{ mode.key }}">{{ mode.label }} · {{ mode.builds|length }}</a>{% endif %}{% endfor %}</nav>
+            <nav class="codm-modes" aria-label="حالت بازی">
+                {% for mode in modes %}
+                <a href="?{% if not weapon_page %}weapon={{ weapon.slug }}&amp;q={{ query|urlencode }}&amp;category={{ category|urlencode }}&amp;{% endif %}loadout={{ mode.key }}#weapon-preview" {% if mode.key == active_mode %}aria-current="true"{% endif %}>
+                    <strong>{{ mode.label }}</strong>
+                    <small>{% if mode.builds %}{{ mode.builds|length }} لودات{% else %}در انتظار انتشار{% endif %}</small>
+                </a>
+                {% endfor %}
+            </nav>
             {% for mode in modes %}
-                {% if mode.builds %}<section id="loadouts-{{ mode.key }}" class="codm-mode">
-                    <h3>{{ mode.label }}</h3>
-                    {% for build in mode.builds %}
+                {% if mode.key == active_mode %}<section id="loadouts-{{ mode.key }}" class="codm-mode" aria-label="{{ mode.label }}">
+                    {% if variants|length > 1 %}
+                    <nav class="codm-variants" aria-label="ترکیب‌های {{ mode.label }}">
+                        {% for variant in variants %}
+                        <a href="?{% if not weapon_page %}weapon={{ weapon.slug }}&amp;q={{ query|urlencode }}&amp;category={{ category|urlencode }}&amp;{% endif %}loadout={{ mode.key }}&amp;build={{ variant.slug }}#weapon-preview" {% if variant == active_build %}aria-current="true"{% endif %}>{{ variant.title }}</a>
+                        {% endfor %}
+                    </nav>
+                    {% endif %}
+                    {% if active_build %}{% with build=active_build %}
                     <article class="codm-build" data-copy-scope>
                         <div data-build-text>
                             <h4>{{ build.title }}</h4>
@@ -64,15 +76,14 @@
                             {% endfor %}
                             </ol>
                             {% if build.summary %}{{ build.summary|linebreaks }}{% endif %}
-                            {% if build.perks %}<p>پرک‌ها · <bdi>{{ build.perks }}</bdi></p>{% endif %}
+                            {% if perks %}<div class="codm-perks">پرک‌ها <ul>{% for perk in perks %}<li><bdi>{{ perk }}</bdi></li>{% endfor %}</ul></div>{% endif %}
                         </div>
                         <button class="tool-button" type="button" data-copy-build hidden>کپی لودات</button>
                         <span role="status" data-copy-status></span>
                     </article>
-                    {% endfor %}
+                    {% endwith %}{% else %}<p class="codm-mode-empty">برای حالت {{ mode.label }} این اسلحه هنوز لوداتی منتشر نشده.</p>{% endif %}
                 </section>{% endif %}
             {% endfor %}
-            {% else %}<p>برای این اسلحه هنوز لوداتی منتشر نشده.</p>{% endif %}
         </section>
         {% endif %}
     </div>
