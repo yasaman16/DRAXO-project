@@ -1,0 +1,5 @@
+<dl class="event-facts">
+    <div><dt>شرکت‌کنندگان</dt><dd>{{ event.participants }} نفر</dd></div>
+    <div><dt>حداکثر ظرفیت</dt><dd>{{ event.capacity }} نفر</dd></div>
+    <div><dt>شروع به وقت تهران</dt><dd><time datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:'Y/m/d، H:i' }}</time></dd></div>
+</dl>

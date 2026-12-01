@@ -2,11 +2,10 @@
 {% load static %}
 {% block title %}DRAXO SHOP | فروشگاه دیجیتال گیمینگ{% endblock %}
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=13">
     <link rel="stylesheet" href="{% static 'Dpages/home-discovery.css' %}?v=3">
     <link rel="stylesheet" href="{% static 'Dpages/home-market.css' %}">
     <script defer src="{% static 'Dpages/home-market.js' %}"></script>
-    <script defer src="{% static 'Dpages/home-events.js' %}"></script>
 {% endblock %}
 {% block content %}
 <div class="shell storefront">
@@ -59,19 +58,27 @@
             {% endif %}
         </section>
         <section class="home-panel events-panel" id="events" aria-labelledby="events-title">
-            <div class="events-art" aria-hidden="true">
-                <img src="{% static 'Dpages/art/events-crossover.webp' %}" alt="" width="1774" height="887" loading="lazy">
-            </div>
             <div class="events-copy">
-                <h2 id="events-title">رویدادهای بازی‌ها</h2>
-                <p class="panel-note">خبرهای فصل، به‌روزرسانی‌ها و تاریخ رویدادها را دنبال کن.</p>
-                <a class="button button-primary events-calendar" href="{% url 'Dpages:game_calendar' %}">مشاهده تقویم بازی‌ها</a>
-                <ul class="events-games" aria-label="خبرهای هر بازی">
-                    {% for game in season_catalog %}
-                        <li><a href="{% url 'Dpages:game_detail' game.slug %}">{{ game.shop_name }}</a></li>
-                    {% endfor %}
-                </ul>
+                <div>
+                    <h2 id="events-title">رویدادهای بازی‌ها</h2>
+                    <p class="panel-note">خبرهای فصل، به‌روزرسانی‌ها و تاریخ رویدادها را دنبال کن.</p>
+                </div>
+                <a class="button button-primary events-calendar" href="{% url 'Dpages:events' %}">مشاهده تقویم بازی‌ها</a>
             </div>
+            <ul class="events-games" aria-label="خبرهای هر بازی">
+                {% for game in season_catalog %}
+                    <li>
+                        <a class="events-game events-game--{{ game.slug }}" href="{% url 'Dpages:game_events' game.slug %}">
+                            <div class="events-portrait">
+                                {% with portrait='Dpages/art/event-skin-'|add:game.slug|add:'.webp' %}
+                                    <img src="{% static portrait %}" alt="" loading="lazy" decoding="async">
+                                {% endwith %}
+                            </div>
+                            <span>{{ game.shop_name }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
         </section>
     </div>
     {% include 'Dpages/_home_discovery.html' %}

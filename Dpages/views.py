@@ -1,16 +1,22 @@
 from calendar import Calendar
+from zoneinfo import ZoneInfo
 
-from django.db.models import Count, Q
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.db.models import Count, F, Q
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
+from django.views.decorators.http import require_POST
 
 from Dblog.categories import COD_CATEGORY_SLUG
 from Dblog.models import Post
 from Dstore.models import Category, Product
 
+from .models import EventRegistration, GameEvent
 from .season_data import SEASONS
 
 GAMES = {
@@ -162,6 +168,74 @@ def home_view(request):
 
 def game_calendar_view(request):
     return render(request, 'Dpages/game_calendar.html', {'games': game_entries()})
+
+
+def game_events_view(request, game_slug=None):
+    games = game_entries()
+    game = next((entry for entry in games if entry['slug'] == game_slug), None)
+    if game_slug and game is None:
+        raise Http404
+
+    events = GameEvent.objects.filter(published=True, game_slug__in=GAMES)
+    if game:
+        events = events.filter(game_slug=game_slug)
+    events = list(events.annotate(participants=Count('registrations')))
+    joined = set()
+    if request.user.is_authenticated:
+        joined = set(EventRegistration.objects.filter(
+            user=request.user, event__in=events,
+        ).values_list('event_id', flat=True))
+    now = timezone.now()
+    for event in events:
+        event.game_name = GAMES[event.game_slug][0]
+        event.joined = event.pk in joined
+        event.can_join = (
+            event.registration_opens <= now < event.registration_closes
+            and event.participants < event.capacity
+        )
+        if event.ends_at <= now:
+            event.status = 'پایان‌یافته'
+        elif event.starts_at <= now:
+            event.status = 'در حال برگزاری'
+        elif event.can_join:
+            event.status = 'ثبت‌نام باز'
+        elif event.participants >= event.capacity:
+            event.status = 'ظرفیت تکمیل'
+        elif event.registration_closes <= now:
+            event.status = 'ثبت‌نام بسته'
+        else:
+            event.status = 'به‌زودی'
+    featured = next((event for event in events if event.can_join), None)
+    if featured is None:
+        featured = next((event for event in events if event.ends_at > now), None)
+    with timezone.override(ZoneInfo('Asia/Tehran')):
+        return render(request, 'Dpages/game_events.html', {
+            'game': game, 'games': games, 'events': events, 'featured': featured,
+            'hero_slug': featured.game_slug if featured else game_slug or 'pubg-mobile',
+        })
+
+
+@require_POST
+@login_required
+@transaction.atomic
+def join_event(request, game_slug, event_id):
+    events = GameEvent.objects.filter(pk=event_id, game_slug=game_slug, published=True)
+    # Acquire the database write lock before counting registrations, including on SQLite.
+    if not events.update(capacity=F('capacity')):
+        raise Http404
+    event = get_object_or_404(events)
+    registrations = event.registrations
+    now = timezone.now()
+    if registrations.filter(user=request.user).exists():
+        messages.info(request, 'قبلاً در این رویداد ثبت‌نام کرده‌ای.')
+    elif not event.registration_opens <= now < event.registration_closes:
+        messages.error(request, 'مهلت ثبت‌نام این رویداد باز نیست.')
+    elif registrations.count() >= event.capacity:
+        messages.error(request, 'ظرفیت این رویداد تکمیل شده است.')
+    else:
+        registrations.create(user=request.user)
+        messages.success(request, 'ثبت‌نامت در رویداد انجام شد.')
+    return redirect(reverse('Dpages:game_events', args=[game_slug]) + f'#event-{event.pk}')
 
 
 def game_detail_view(request, game_slug):

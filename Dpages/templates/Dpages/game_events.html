@@ -1,0 +1,84 @@
+{% extends 'Dpages/base.html' %}
+{% load static tz %}
+{% block title %}رویدادهای {{ game.name|default:'بازی‌ها' }} | DRAXO{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'Dpages/events.css' %}">
+<script defer src="{% static 'Dpages/events.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="shell event-page">
+    <nav class="event-filters" aria-label="فیلتر بازی">
+        <a href="{% url 'Dpages:events' %}" {% if not game %}aria-current="page"{% endif %}>همه بازی‌ها</a>
+        {% for item in games %}
+        <a href="{% url 'Dpages:game_events' item.slug %}" {% if item.slug == game.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
+        {% endfor %}
+    </nav>
+    <section class="event-hero" data-event-hero aria-labelledby="events-heading">
+        {% with backdrop='Dpages/art/events-'|add:hero_slug|add:'.webp' portrait='Dpages/art/event-skin-'|add:hero_slug|add:'.webp' %}
+        <img class="event-backdrop" src="{% static backdrop %}" alt="">
+        <div class="event-figure" aria-hidden="true"><img src="{% static portrait %}" alt=""></div>
+        {% endwith %}
+        <div class="event-hero-content">
+            <h1 id="events-heading">رویدادهای {{ game.name|default:'بازی‌ها' }}</h1>
+            {% if featured %}
+                <h2>{{ featured.title }}</h2>
+                {% if featured.reward %}<p>جایزهٔ برندگان · {{ featured.reward }}</p>{% endif %}
+                {% include 'Dpages/_event_facts.html' with event=featured %}
+                {% if featured.can_join and not featured.joined %}
+                    <p>تا پایان ثبت‌نام · <time data-event-countdown datetime="{{ featured.registration_closes|date:'c' }}">{{ featured.registration_closes|date:'Y/m/d، H:i' }}</time></p>
+                    <a class="event-action" href="#event-{{ featured.pk }}">ثبت‌نام در رویداد</a>
+                {% else %}
+                    <a class="event-action" href="#event-{{ featured.pk }}">جزئیات رویداد</a>
+                {% endif %}
+            {% else %}
+                <p>برنامهٔ رویدادهای تازه از همین صفحه اعلام می‌شود.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="event-schedule" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading">برنامهٔ رویدادها</h2>
+        {% if events %}
+        <ol class="event-timeline">
+            {% for event in events %}
+            <li id="event-{{ event.pk }}">
+                <article class="event-row">
+                    {% with image='Dpages/art/events-'|add:event.game_slug|add:'.webp' %}
+                    <img src="{% static image %}" alt="" loading="lazy">
+                    {% endwith %}
+                    <div class="event-row-content">
+                        <span class="event-status">{{ event.status }}</span>
+                        <h3>{{ event.title }}</h3>
+                        {% if not game %}<p>{{ event.game_name }}</p>{% endif %}
+                        {% include 'Dpages/_event_facts.html' %}
+                        {% if event.rules or event.reward or event.results %}
+                        <details>
+                            <summary>{% if event.results %}قوانین، جوایز و نتایج{% else %}قوانین و جوایز{% endif %}</summary>
+                            {% if event.reward %}<p>جایزهٔ برندگان · {{ event.reward }}</p>{% endif %}
+                            {{ event.rules|linebreaks }}
+                            {% if event.results %}<h4>نتایج</h4>{{ event.results|linebreaks }}{% endif %}
+                        </details>
+                        {% endif %}
+                        {% if event.joined %}
+                            <p>در این رویداد ثبت‌نام کردی.</p>
+                        {% elif event.can_join %}
+                            {% if user.is_authenticated %}
+                                <form method="post" action="{% url 'Dpages:join_event' event.game_slug event.pk %}">
+                                    {% csrf_token %}
+                                    <button class="event-action" type="submit">ثبت‌نام در رویداد</button>
+                                </form>
+                            {% else %}
+                                <a class="event-action" href="{% url 'Daccount:login' %}?next={{ request.path|urlencode }}%23event-{{ event.pk }}">ورود برای ثبت‌نام</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </article>
+            </li>
+            {% endfor %}
+        </ol>
+        {% else %}
+        <p class="event-empty">هنوز رویدادی منتشر نشده است.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
