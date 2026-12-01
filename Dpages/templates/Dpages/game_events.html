@@ -13,11 +13,11 @@
         <a href="{% url 'Dpages:game_events' item.slug %}" {% if item.slug == game.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
         {% endfor %}
     </nav>
-    <section class="event-hero" data-event-hero aria-labelledby="events-heading">
-        {% with backdrop='Dpages/art/events-'|add:hero_slug|add:'.webp' portrait='Dpages/art/event-skin-'|add:hero_slug|add:'.webp' %}
+    <section class="event-hero event-hero--{{ hero_slug }}" data-event-hero aria-labelledby="events-heading">
+        {% with backdrop='Dpages/art/event-arena-'|add:hero_slug|add:'.webp' %}
         <img class="event-backdrop" src="{% static backdrop %}" alt="">
-        <div class="event-figure" aria-hidden="true"><img src="{% static portrait %}" alt=""></div>
         {% endwith %}
+        <div class="event-light" aria-hidden="true"></div>
         <div class="event-hero-content">
             <h1 id="events-heading">رویدادهای {{ game.name|default:'بازی‌ها' }}</h1>
             {% if featured %}
@@ -31,7 +31,8 @@
                     <a class="event-action" href="#event-{{ featured.pk }}">جزئیات رویداد</a>
                 {% endif %}
             {% else %}
-                <p>برنامهٔ رویدادهای تازه از همین صفحه اعلام می‌شود.</p>
+                <p>زمان مسابقه‌ها، شرایط شرکت و جوایز هر رویداد را اینجا ببین.</p>
+                <a class="event-action" href="#schedule-heading">مشاهدهٔ برنامه ↓</a>
             {% endif %}
         </div>
     </section>
@@ -43,9 +44,10 @@
             {% for event in events %}
             <li id="event-{{ event.pk }}">
                 <article class="event-row">
-                    {% with image='Dpages/art/events-'|add:event.game_slug|add:'.webp' %}
-                    <img src="{% static image %}" alt="" loading="lazy">
-                    {% endwith %}
+                    <time class="event-date-tile" datetime="{{ event.starts_at|date:'c' }}">
+                        <strong>{{ event.starts_at|date:'j' }}</strong>
+                        <span>{{ event.starts_at|date:'F' }}</span>
+                    </time>
                     <div class="event-row-content">
                         <span class="event-status">{{ event.status }}</span>
                         <h3>{{ event.title }}</h3>
@@ -77,7 +79,11 @@
             {% endfor %}
         </ol>
         {% else %}
-        <p class="event-empty">هنوز رویدادی منتشر نشده است.</p>
+        <div class="event-empty">
+            <div class="event-empty-icon" aria-hidden="true">◷</div>
+            <div><h3>هنوز رویدادی منتشر نشده</h3><p>بعد از اعلام برنامه، زمان شروع و ظرفیت هر مسابقه اینجا نمایش داده می‌شه.</p></div>
+            {% if game %}<a class="event-action" href="{% url 'Dpages:events' %}">رویدادهای همهٔ بازی‌ها</a>{% endif %}
+        </div>
         {% endif %}
     </section>
 </div>
