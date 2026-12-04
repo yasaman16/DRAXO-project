@@ -1,0 +1,13 @@
+{% load static %}
+<div class="shop-product-art{% if catalog_art %} shop-product-art--catalog{% endif %}{% if cod_products %} shop-product-art--cod{% endif %}{% if royale_products %} shop-product-art--royale{% endif %}{% if pubg_products %} shop-product-art--pubg{% endif %}{% if fire_products %} shop-product-art--fire{% endif %}">
+    {% if clans_products %}
+        <span class="shop-clans-gem" aria-hidden="true"></span>
+    {% elif product.image and not fire_products %}
+        <img src="{{ product.image.url }}" alt="" decoding="async">
+    {% elif catalog_art %}
+        <img src="{% static catalog_art %}" alt="" decoding="async">
+        <span class="shop-art-brand" aria-hidden="true" dir="ltr">DRAXO</span>
+    {% else %}
+        <span class="shop-token" aria-hidden="true">+</span>
+    {% endif %}
+</div>

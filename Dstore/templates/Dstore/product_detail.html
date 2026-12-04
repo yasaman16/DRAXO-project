@@ -1,0 +1,25 @@
+{% extends 'Dpages/base.html' %}
+{% load humanize %}
+{% block title %}{% if offer %}{{ offer.title }}{% else %}{{ product.title }}{% endif %} | DRAXO{% endblock %}
+{% block content %}
+<div class="shell shop-page">
+    <a class="shop-back" href="{% url 'Dstore:category_detail' category_slug %}">→ بازگشت به بسته‌ها</a>
+    <article class="shop-detail">
+        {% include 'Dstore/_product_art.html' %}
+        <div class="shop-detail-content">
+            {% if offer %}<p class="shop-offer-label" dir="auto">{{ offer.label }}</p>{% endif %}
+            <h1>{% if offer %}{{ offer.title }}{% else %}{{ product.title }}{% endif %}</h1>
+            {% if offer %}
+                <p class="shop-empty">{% if offer.unavailable %}این بسته فعلاً ناموجود است.{% else %}فروش پس از ثبت قیمت و موجودی فعال می‌شود.{% endif %}</p>
+                <button class="shop-buy" type="button" disabled>افزودن به سبد خرید</button>
+            {% else %}
+                {% if product.description %}<p class="shop-detail-description">{{ product.description|linebreaksbr }}</p>{% endif %}
+                <div class="shop-detail-checkout">
+                    <p class="shop-price"><b>{{ product.price|intcomma }}</b> تومان <small>برای هر بسته</small></p>
+                    {% include 'Dstore/_product_purchase.html' with show_quantity=True %}
+                </div>
+            {% endif %}
+        </div>
+    </article>
+</div>
+{% endblock %}

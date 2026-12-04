@@ -1,0 +1,124 @@
+{% extends 'Dpages/tools_base.html' %}
+{% load static %}
+{% block title %}{{ config.name }} | DRAXO{% endblock %}
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'Dpages/clash-decks.css' %}?v=3">
+<script defer src="{% static 'Dpages/clash-decks.js' %}?v=2"></script>
+{% endblock %}
+{% block tool_content %}
+<div class="deck-page">
+    {{ analysis_cards|json_script:"royale-analysis-cards" }}
+    <nav class="deck-navigation" aria-label="بخش‌های ابزار کلش">
+        <div class="shell">
+            <a href="{% url 'Dpages:tools' %}" class="deck-back">← فهرست طلایی</a>
+            <a href="#deck-library">دک‌های منتخب</a>
+            <a href="#deck-builder">دک‌ساز</a>
+            <a href="#deck-finder">ترکیب‌یاب</a>
+            <a href="#card-library">کارت‌ها</a>
+            <a href="#deck-faq">راهنما</a>
+        </div>
+    </nav>
+    <header class="shell deck-hero">
+        <div class="deck-intro">
+            <span class="deck-game" lang="en" dir="ltr">CLASH ROYALE</span>
+            <h1>ترکیب‌های <span>کلش رویال</span></h1>
+            <p>دک‌های منتخب رو ببین، دک خودت رو بساز و هزینهٔ اکسیرش رو بررسی کن.</p>
+            <form class="deck-search" method="get" action="#deck-library">
+                <label for="deck-query">جستجوی ترکیب‌ها</label>
+                <div>
+                    <input id="deck-query" name="q" type="search" value="{{ query }}" placeholder="مثلاً هوگ فایربال یا لاوا بالن">
+                    <button class="deck-primary" type="submit">جستجو</button>
+                </div>
+            </form>
+            <div class="deck-quick" aria-label="جستجوهای پیشنهادی">
+                <a href="?q=هوگ#deck-library">هوگ رایدر</a>
+                <a href="?q=لاوا+بالن#deck-library">لاوا بالن</a>
+                <a href="?q=گریویارد#deck-library">گریویارد</a>
+            </div>
+            <div class="royale-actions">
+                <a class="deck-primary" href="#deck-builder">دکم رو تحلیل کن ↓</a>
+                <a class="deck-secondary" href="#deck-finder">ترکیب‌یاب</a>
+            </div>
+        </div>
+        {% if featured %}
+        <aside class="deck-featured" aria-label="دک پیشنهادی" data-royale-motion>
+            <div class="deck-feature-head">
+                <span>دک پیشنهادی DRAXO</span>
+                <a href="{% url 'Dpages:tool_build' tool featured.build.slug %}">{{ featured.build.title }} ←</a>
+            </div>
+            {% include 'Dpages/_royale_lineup.html' with deck=featured eager=True %}
+            {% include 'Dpages/_royale_metrics.html' with deck=featured %}
+        </aside>
+        {% else %}
+        <div class="deck-hero-art"><img src="{% static config.art %}" alt="" width="1672" height="941"></div>
+        {% endif %}
+    </header>
+
+    <section id="deck-library" class="shell deck-section" aria-labelledby="deck-title">
+        <div class="deck-heading"><h2 id="deck-title">دک‌های منتخب</h2><span>{{ decks|length }} ترکیب</span></div>
+        <nav class="deck-filter-row deck-quick" aria-label="سبک دک">
+            <a href="?q={{ query|urlencode }}#deck-library" {% if not category %}aria-current="true"{% endif %}>همه</a>
+            {% for option in categories %}
+            <a href="?q={{ query|urlencode }}&amp;category={{ option|urlencode }}#deck-library" {% if category == option %}aria-current="true"{% endif %}>{{ option }}</a>
+            {% endfor %}
+            {% if query %}<a href="{% url 'Dpages:tool_catalog' tool %}#deck-library">پاک کردن جستجو</a>{% endif %}
+        </nav>
+        <div class="deck-grid">
+        {% for deck in decks %}
+            {% include 'Dpages/_royale_deck_item.html' %}
+        {% empty %}
+            <p class="deck-empty">ترکیبی با این جستجو و سبک پیدا نشد.</p>
+        {% endfor %}
+        </div>
+    </section>
+
+    <section id="deck-builder" class="shell deck-section" aria-labelledby="builder-title">
+        <div class="deck-heading"><h2 id="builder-title">دک‌ساز و تحلیل ترکیب</h2></div>
+        <div class="deck-workspace" data-deck-builder>
+            {{ selected_cards|json_script:"royale-selected-cards" }}
+            <div class="deck-builder-panel">
+                <h3>ترکیب تو</h3>
+                <p>از فهرست، هشت کارت انتخاب کن. برای حذف کارت دوباره روی آن بزن.</p>
+                <ul class="royale-lineup deck-selection" data-deck-selection aria-label="کارت‌های انتخاب‌شده"></ul>
+                <p class="deck-builder-status" data-deck-status role="status">۰ از ۸ کارت</p>
+                <section class="deck-analysis" aria-label="تحلیل دک">
+                    <h3>نقاط قوت و ضعف</h3>
+                    <p data-deck-analysis-empty>با انتخاب هر کارت، نتیجهٔ تحلیل اینجا به‌روز می‌شه.</p>
+                    <ul class="deck-insights" data-deck-analysis></ul>
+                </section>
+                <div class="royale-actions">
+                    <a class="deck-primary" data-deck-copy hidden>کپی در بازی ↗</a>
+                    <button class="deck-secondary" type="button" data-deck-clear>پاک کردن دک</button>
+                </div>
+                <noscript><p>برای ساخت دک، جاوااسکریپت رو فعال کن.</p></noscript>
+            </div>
+            <div class="deck-card-library" id="card-library">
+                <div class="deck-card-library-head">
+                    <h3>کارت‌ها</h3>
+                    <label class="deck-card-search">جستجوی کارت<input type="search" placeholder="نام کارت" data-card-query></label>
+                </div>
+                <ul class="deck-card-pool" aria-label="کارت‌های قابل انتخاب">
+                    {% for card in cards %}
+                    <li>
+                        <button class="deck-pick" type="button" aria-pressed="false" aria-label="{{ card.label }} {{ card.form_label|default:'' }}، {{ card.elixir|default_if_none:'هزینهٔ متغیر' }}" data-card-key="{{ card.key }}" data-card-base="{{ card.base }}" data-card-form="{{ card.form|default:'' }}" data-card-champion="{% if card.frame == 'champion' %}true{% else %}false{% endif %}" data-card-id="{{ card.id }}" data-card-cost="{{ card.elixir|default_if_none:'' }}" data-card-name="{{ card.name }}" data-card-label="{{ card.label }}" data-card-form-label="{{ card.form_label|default:'' }}">
+                            {% include 'Dpages/_royale_card.html' %}
+                        </button>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <p data-card-empty hidden>کارتی با این اسم پیدا نشد.</p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'Dpages/_royale_finder.html' %}
+
+    <section id="deck-faq" class="shell deck-section deck-guide" aria-labelledby="faq-title">
+        <h2 id="faq-title">راهنمای ترکیب‌ها</h2>
+        <details><summary>چرخهٔ چهار کارت یعنی چی؟</summary><p>مجموع هزینهٔ چهار کارت ارزان‌تر دک است. این عدد کمک می‌کنه سرعت برگشتن به کارت اصلی دک رو بسنجی.</p></details>
+        <details><summary>چطور دک رو داخل بازی کپی کنم؟</summary><p>اگر کلش رویال روی دستگاه نصبه، «کپی در بازی» فهرست هشت کارت رو در بازی باز می‌کنه. جایگاه‌های ویژهٔ هیرو و تکامل رو بعد از باز شدن دک داخل بازی تنظیم کن.</p></details>
+        <p class="deck-credit">این ابزار غیررسمی است و تأیید سوپرسل را ندارد. <a href="https://supercell.com/en/fan-content-policy/">سیاست محتوای هواداری سوپرسل</a> · <a href="https://github.com/RoyaleAPI/cr-api-assets">تصاویر کارت‌ها از RoyaleAPI</a></p>
+    </section>
+</div>
+{% endblock %}

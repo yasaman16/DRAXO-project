@@ -26,6 +26,42 @@ class GameToolsTests(TestCase):
         GameBuild.objects.filter(slug='m4-mp').update(published=False)
         self.assertEqual(self.client.get(detail).status_code, 404)
 
+    def test_clash_deck_search_and_builder_prefill(self):
+        catalog = reverse('Dpages:tool_catalog', args=['clash-decks'])
+        response = self.client.get(catalog, {'q': 'هوگ فایربال', 'deck': 'hog-cycle'})
+        self.assertEqual([deck['build'].slug for deck in response.context['decks']], ['hog-cycle'])
+        self.assertEqual(len(response.context['selected_cards']), 8)
+        self.assertContains(response, 'art/royale-cards/hog-rider.png')
+        self.assertContains(response, 'link.clashroyale.com')
+        draft = GameBuild.objects.get(slug='hog-cycle')
+        draft.published = False
+        draft.save(update_fields=['published'])
+        response = self.client.get(catalog, {'q': 'هوگ فایربال', 'deck': 'hog-cycle'})
+        self.assertEqual(response.context['decks'], [])
+        self.assertEqual(response.context['selected_cards'], [])
+
+    def test_clash_finder_intersects_cards_and_elixir(self):
+        catalog = reverse('Dpages:tool_catalog', args=['clash-decks'])
+        response = self.client.get(catalog, {'include': ['furnace', 'graveyard'], 'exclude': ['the-log'], 'elixir': 'medium'})
+        self.assertEqual([deck['build'].slug for deck in response.context['finder_decks']], ['graveyard-arena'])
+        self.assertContains(response, 'art/royale-cards/furnace-ev1.png')
+        self.assertContains(response, 'art/royale-cards/ice-wizard-hero.png')
+        response = self.client.get(catalog, {'include': ['graveyard'], 'exclude': ['furnace'], 'elixir': 'light'})
+        self.assertEqual(response.context['finder_decks'], [])
+
+
+class HomeMarketTests(TestCase):
+    def test_package_links_open_each_game_store(self):
+        home = self.client.get(reverse('Dpages:home'), {'game': 'free-fire', 'q': 'CP'})
+        for slug in ('pubg-mobile', 'call-of-duty-mobile', 'free-fire', 'clash-royale', 'clash-of-clans'):
+            with self.subTest(game=slug):
+                url = reverse('Dstore:category_detail', args=[slug])
+                self.assertContains(
+                    home, f'<a class="market-cta" href="{url}">مشاهده بسته‌ها</a>', html=True,
+                )
+                self.assertTemplateUsed(self.client.get(url), 'Dstore/category_detail.html')
+        self.assertNotContains(home, '<a class="text-link" href="#packs">ماشین‌حساب خرید</a>', html=True)
+
 
 class GameEventsTests(TestCase):
     def setUp(self):

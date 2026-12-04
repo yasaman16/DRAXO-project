@@ -5,6 +5,7 @@ from django.utils.text import slugify
 
 from .codm_roster import ROSTER
 from .models import GameBuild
+from .royale_decks import ANALYSIS_CARDS, deck_catalog, deck_data
 
 
 TOOLS = {
@@ -16,7 +17,7 @@ TOOLS = {
     },
     'clash-decks': {
         'name': 'ترکیب‌های کلش رویال', 'game': 'CLASH ROYALE',
-        'art': 'Dpages/art/clash-arena.webp',
+        'art': 'Dpages/art/clash-decks-poster.webp',
         'description': 'دک‌ها را براساس کارت اصلی یا سبک بازی پیدا کن و نقش هر کارت را ببین.',
         'modes': (GameBuild.Mode.DECK,),
     },
@@ -94,10 +95,17 @@ def catalog(request, tool, slug=None):
     published = GameBuild.objects.filter(published=True, mode__in=config['modes'])
     if slug:
         build = get_object_or_404(published.prefetch_related('pieces'), slug=slug)
+        if tool == 'clash-decks':
+            return render(request, 'Dpages/clash_deck_detail.html', {
+                'tool': tool, 'config': config, 'deck': deck_data(build),
+                'analysis_cards': ANALYSIS_CARDS,
+            })
         related = published.filter(item=build.item).exclude(pk=build.pk)
         return render(request, 'Dpages/tool_build.html', {
             'tool': tool, 'config': config, 'build': build, 'related': related,
         })
+    if tool == 'clash-decks':
+        return deck_catalog(request, config, published)
 
     query = request.GET.get('q', '').strip()[:100]
     mode = request.GET.get('mode', '')

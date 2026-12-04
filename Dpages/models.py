@@ -74,11 +74,16 @@ class GameBuild(models.Model):
 
 
 class BuildPiece(models.Model):
+    class RoyaleForm(models.TextChoices):
+        EVOLUTION = 'evo', 'تکامل'
+        HERO = 'hero', 'هیرو'
+
     build = models.ForeignKey(GameBuild, on_delete=models.CASCADE, related_name='pieces')
     position = models.PositiveSmallIntegerField('ترتیب', validators=[MinValueValidator(1)])
     slot = models.CharField('جایگاه یا نقش کارت', max_length=60, blank=True)
     name = models.CharField('نام داخل بازی', max_length=100)
     note = models.CharField('توضیح کوتاه', max_length=160, blank=True)
+    royale_form = models.CharField('نسخهٔ کارت کلش', max_length=4, choices=RoyaleForm.choices, blank=True)
 
     class Meta:
         ordering = ('position',)
@@ -90,5 +95,7 @@ class BuildPiece(models.Model):
         super().clean()
         if self.build_id or getattr(self, 'build', None):
             limit = 8 if self.build.mode == GameBuild.Mode.DECK else 5
+            if self.royale_form and self.build.mode != GameBuild.Mode.DECK:
+                raise ValidationError({'royale_form': 'این گزینه برای کارت‌های کلش رویال است.'})
             if self.position is not None and self.position > limit:
                 raise ValidationError({'position': f'ترتیب باید بین ۱ تا {limit} باشد.'})

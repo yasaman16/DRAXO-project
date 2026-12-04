@@ -1,35 +1,95 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>محصولات {{ category.name }}</title>
-    <style>
-        body { background: #0b0c10; color: #fff; font-family: Tahoma; padding: 20px; }
-        h1 { color: #00f3ff; text-shadow: 0 0 10px #00f3ff; text-align: center; }
-        .section-title { margin-top: 40px; border-bottom: 2px solid #ff007f; padding-bottom: 10px; }
-        .grid { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
-        .product-card { background: #151720; padding: 15px; border-radius: 10px; border: 1px solid #333; width: 200px; text-align: center; }
-        .product-card:hover { border-color: #00f3ff; box-shadow: 0 0 15px #00f3ff; }
-        .price { color: #ff007f; font-weight: bold; margin: 10px 0; }
-        .btn { background: #ff007f; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; display: inline-block; }
-        button.btn { border: 0; font: inherit; cursor: pointer; }
-        .product-card form { margin-block-start: auto; }
-    </style>
-    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
-</head>
-<body class="shop-page">
-    <h1>بخش {{ category.name }}</h1>
-
-    {% for title, products in product_sections %}
-        <h2 class="section-title">{{ title }}</h2>
-        <div class="grid">
-            {% for product in products %}
-                {% include "Dstore/_product_card.html" with product=product user=user csrf_token=csrf_token only %}
-            {% endfor %}
+{% extends 'Dpages/base.html' %}
+{% load static %}
+{% block title %}{{ category_name }} | فروشگاه DRAXO{% endblock %}
+{% block styles %}
+    {% if clans_products %}<link rel="stylesheet" href="{% static 'Dstore/clans-skins.css' %}?v=11">{% endif %}
+{% endblock %}
+{% block content %}
+<div class="shell shop-page{% if clans_products %} clans-gallery{% endif %}">
+    {% if banner_art %}
+    <header class="shop-cod-hero">
+        <div class="shop-cod-frame">
+            <img class="shop-cod-art" src="{% static banner_art %}" alt="" fetchpriority="high">
+            <div class="shop-cod-copy">
+                <h1>{{ category_name }}</h1>
+            </div>
+            <img class="shop-cod-ornament" src="{% static banner_frame %}" width="2172" height="724" alt="">
         </div>
-    {% empty %}
-        <p>?? ??? ???? ?????? ?? ??? ???? ????? ????.</p>
+    </header>
+    {% else %}
+    <header class="shop-heading shop-heading--game">
+        <div class="shop-hero-copy">
+            <h1>{{ category_name }}</h1>
+        </div>
+    </header>
+    {% endif %}
+    {% if clans_products %}
+        {% include 'Dstore/_clans_tabs.html' with active_tab='gems' %}
+    {% endif %}
+    {% with preview_sections=preview_packs|add:royale_sections|add:pubg_sections|add:fire_sections|add:clans_sections %}
+    {% if product_sections or preview_sections or preview_offers %}
+        <nav class="shop-section-nav" aria-label="نوع بسته">
+            {% for kind, title, products in product_sections %}
+                <a href="#shop-{{ kind }}">{{ title }} <small>{{ products|length }}</small></a>
+            {% endfor %}
+            {% for group, title, packs in preview_sections %}
+                {% if packs %}<a href="#shop-{{ group }}">{{ title }} <small>{{ packs|length }}</small></a>{% endif %}
+            {% endfor %}
+            {% if preview_offers %}<a href="#shop-offers">آفرهای کالاف <small>{{ preview_offers|length }}</small></a>{% endif %}
+        </nav>
+        {% for kind, title, products in product_sections %}
+            <section id="shop-{{ kind }}" aria-labelledby="shop-title-{{ kind }}">
+                <h2 class="shop-section-title" id="shop-title-{{ kind }}">{{ title }}</h2>
+                <div class="shop-product-grid">
+                    {% for product, catalog_art in products %}
+                        {% include 'Dstore/_product_card.html' %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    {% endif %}
+    {% for group, title, packs in preview_sections %}
+        {% if packs %}
+        <section id="shop-{{ group }}" aria-labelledby="shop-title-{{ group }}">
+            <h2 class="shop-section-title" id="shop-title-{{ group }}">{{ title }}</h2>
+            <div class="shop-product-grid">
+                {% for pack in packs %}
+                    {% include 'Dstore/_product_card.html' with offer=pack catalog_art=pack.art %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
     {% endfor %}
-</body>
-</html>
+    {% if preview_offers %}
+        <section id="shop-offers" aria-labelledby="shop-offers-title">
+            <h2 class="shop-section-title" id="shop-offers-title">آفرهای کالاف</h2>
+            <div class="shop-product-grid">
+                {% for offer in preview_offers %}
+                    {% include 'Dstore/_product_card.html' with catalog_art=offer.art %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+    {% if not product_sections and not preview_sections and not preview_offers %}
+        <p class="shop-empty">در حال حاضر بسته‌ای برای این بازی موجود نیست.</p>
+    {% endif %}
+    {% endwith %}
+    {% if featured_clans_skins %}
+        <section class="clans-gallery-group" aria-labelledby="featured-clans-skins">
+            <h2 id="featured-clans-skins">پوسته‌های قهرمان‌ها</h2>
+            <p class="clans-gallery-nav"><a href="{% url 'Dstore:clans_skins' %}">همهٔ پوسته‌ها ←</a></p>
+            <div class="clans-skin-grid">
+                {% for skin in featured_clans_skins %}
+                    <a class="clans-skin-card" href="{% url 'Dstore:clans_skin' skin.slug %}">
+                        <div class="clans-skin-art">{% include 'Dstore/_clans_skin_art.html' %}</div>
+                        <div class="clans-skin-copy">
+                            <strong>{{ skin.title }}</strong>
+                            <p lang="en" dir="ltr">{{ skin.name }}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% load static %}
+<section class="player-card{% if card_rank %} player-card-framed{% endif %}" aria-labelledby="player-heading" data-rank="{{ card_rank }}" data-game="{{ card_game }}">
+    {% if card_rank %}
+        {% static 'Daccount/'|add:card_game|add:'/ranks/'|add:card_rank|add:'.png' as frame_url %}
+        <img class="player-rank-frame" src="{{ frame_url }}?v=2" alt="" width="2172" height="724">
+    {% endif %}
+    <div class="player-identity">
+        {% include 'Daccount/_player_avatar.html' with avatar=user.player_avatar game=card_game only %}
+        <div>
+            <p class="player-game-name" lang="en" dir="ltr">{{ card_game_label }}</p>
+            <h1 id="player-heading" dir="auto">{{ user.player_name|default:user.username }}</h1>
+        </div>
+    </div>
+    {% if card_game == 'draxo' %}
+        <span class="draxo-card-ornament" aria-hidden="true"></span>
+    {% endif %}
+    <div class="player-rank">
+        {% if card_rank %}
+            <strong{% if card_game != 'draxo' %} lang="en"{% endif %}>{{ card_rank_label }}</strong>
+            <small>{% if preview_rank %}پیش‌نمایش مدیر{% elif card_game == 'draxo' %}رنک عضویت دراکسو{% else %}ثبت‌شده توسط بازیکن{% endif %}</small>
+        {% else %}
+            <span>رنک هنوز انتخاب نشده</span>
+        {% endif %}
+    </div>
+</section>

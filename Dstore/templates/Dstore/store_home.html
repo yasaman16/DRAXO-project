@@ -1,28 +1,23 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>فروشگاه DRAXO</title>
-    <style>
-        body { background: #0b0c10; color: #fff; font-family: Tahoma; padding: 20px; }
-        .grid { display: flex; gap: 20px; flex-wrap: wrap; }
-        .card { background: #151720; padding: 20px; border-radius: 10px; border: 1px solid #8b5cf6; width: 200px; text-align: center; text-decoration: none; color: white; transition: 0.3s; }
-        .card:hover { box-shadow: 0 0 20px #8b5cf6; transform: translateY(-5px); }
-    </style>
-    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
-</head>
-<body class="shop-page">
-    <h1>محصولات فروشگاه</h1>
-    <div class="grid">
-        {% for cat in categories %}
-            <a href="{% url 'Dstore:category_detail' cat.slug %}" class="card">
-                <h3>{{ cat.name }}</h3>
-                <p>مشاهده محصولات</p>
-            </a>
-        {% empty %}
-            <p>هیچ دسته‌بندی وجود ندارد. از پنل ادمین اضافه کنید.</p>
-        {% endfor %}
-    </div>
-</body>
-</html>
+{% extends 'Dpages/base.html' %}
+{% load static %}
+{% block title %}فروشگاه DRAXO{% endblock %}
+{% block content %}
+<section class="shell shop-page">
+    <header class="shop-heading shop-heading--storefront">
+        <img class="shop-storefront-art" src="{% static 'Dstore/art/draxo-store-banner.webp' %}" alt="" fetchpriority="high">
+        <div class="shop-hero-copy">
+            <h1>فروشگاه DRAXO</h1>
+            <p>بازی‌ات را انتخاب کن و بسته‌های موجود را ببین.</p>
+        </div>
+    </header>
+    {% include 'Dstore/_game_links.html' with featured=True %}
+    {% if categories %}
+        <h2 class="shop-section-title">دسته‌های دیگر</h2>
+        <div class="shop-game-grid">
+            {% for category in categories %}
+                <a href="{% url 'Dstore:category_detail' category.slug %}">{{ category.name }}</a>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

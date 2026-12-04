@@ -2,28 +2,76 @@
 <!doctype html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
+    <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="فروشگاه محصولات دیجیتال بازی‌های موبایلی DRAXO SHOP">
     <title>{% block title %}DRAXO SHOP{% endblock %}</title>
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
-    <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=3">
-    <script defer src="{% static 'Dpages/site.js' %}?v=5"></script>
+    <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=4">
+    <script defer src="{% static 'Dpages/site.js' %}?v=6"></script>
     <link rel="stylesheet" href="{% static 'Dpages/season-hub.css' %}?v=5">
     {% block styles %}{% endblock %}
     {% include 'Dpages/_responsive_styles.html' %}
+    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'Dpages/header.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'Dstore/shop.css' %}?v=15">
+    <script defer src="{% static 'Dstore/shop-menu.js' %}"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
     <header class="site-header">
         <div class="shell header-inner">
             <a class="wordmark" href="{% url 'Dpages:home' %}" dir="ltr"><img class="brand-emblem" src="{% static 'Dpages/logo.png' %}" alt="">DRAXO <span>SHOP</span></a>
+            <nav class="shop-quick-links" aria-label="خرید سریع">
+                <a href="{% url 'Dstore:category_detail' 'call-of-duty-mobile' %}"><b>CP</b> سی‌پی کالاف</a>
+                <a href="{% url 'Dstore:category_detail' 'pubg-mobile' %}"><b>UC</b> یوسی پابجی</a>
+                <a href="{% url 'Dstore:category_detail' 'free-fire' %}"><b>◆</b> الماس فری فایر</a>
+                <a href="{% url 'Dstore:category_detail' 'clash-royale' %}"><b>✦</b> کلش رویال</a>
+            </nav>
+            <div class="utility-nav">
+                <button type="button" id="theme-toggle" aria-pressed="false">حالت روز</button>
+                {% include 'Dpages/_music_player.html' %}
+            </div>
+            <div class="account-nav">
+                <a class="header-cart" href="{% url 'Dorder:cart_detail' %}">سبد خرید</a>
+                {% if user.is_authenticated %}
+                    <a class="account-link header-player-link" href="{% url 'Daccount:profile' %}"
+                       data-game="{{ user.player_game }}" data-rank="{{ user.display_rank }}"
+                       aria-label="حساب من{% if user.player_game %}، {{ user.get_player_game_display }}{% endif %}{% if user.display_rank %}، {{ user.display_rank_label }}{% endif %}">
+                        <span class="header-player-frame">
+                            {% include 'Daccount/_player_avatar.html' with avatar=user.player_avatar game=user.player_game only %}
+                            {% if user.player_game and user.display_rank %}
+                                {% static 'Daccount/'|add:user.player_game|add:'/ranks/'|add:user.display_rank|add:'.png' as frame_url %}
+                                <span class="header-player-crest" aria-hidden="true">
+                                    <img src="{{ frame_url }}?v=2" alt="">
+                                </span>
+                            {% endif %}
+                        </span>
+                    </a>
+                    <form action="{% url 'Daccount:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-button">خروج</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'Daccount:login' %}">ورود</a>
+                    <a class="account-link" href="{% url 'Daccount:signup' %}">ثبت‌نام</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="shell header-inner header-navigation">
             <nav class="site-nav" aria-label="منوی اصلی">
+                <details class="shop-menu" id="shop-menu">
+                    <summary class="shop-menu-trigger">فروشگاه <span aria-hidden="true">⌄</span></summary>
+                    <div class="shop-menu-panel">
+                        <div class="shop-menu-heading"><strong>بازی‌های موبایلی</strong></div>
+                        {% include 'Dstore/_game_links.html' %}
+                    </div>
+                </details>
                 <a href="{% url 'Dpages:home' %}">صفحه اصلی</a>
-                <a href="{% url 'Dstore:store_home' %}">محصولات</a>
                 <a href="{% url 'Dpages:home' %}#games">بازی‌ها</a>
                 <a href="{% url 'Dpages:home' %}#events">رویدادها</a>
-                <a href="{% url 'Dpages:tools' %}">ابزار</a>
+                <a class="golden-list-link" href="{% url 'Dpages:tools' %}">فهرست طلایی</a>
                 <details class="game-dropdown">
                     <summary>تقویم بازی‌ها</summary>
                     <div>
@@ -40,38 +88,6 @@
                 <input type="search" name="q" aria-label="جست‌وجوی ارز بازی" placeholder="جست‌وجو در DRAXO SHOP…" value="{{ currency_query }}">
                 <button type="submit" aria-label="جست‌وجو">⌕</button>
             </form>
-            <div class="utility-nav">
-                <button type="button" id="theme-toggle" aria-pressed="false">حالت روز</button>
-                {% if soundtrack %}
-                    <button type="button" id="music-toggle" class="music-toggle" data-track="{{ soundtrack }}" aria-label="موسیقی پس‌زمینه" aria-pressed="false">
-                        <span class="music-symbol" aria-hidden="true">♫</span>
-                    </button>
-                    {% if soundtrack == 'home' %}
-                        <audio id="home-soundtrack" src="{% static 'Dpages/bg-music.mp3' %}" autoplay loop></audio>
-                    {% elif soundtrack == 'pubg' %}
-                        <audio id="pubg-soundtrack" src="{% static 'Dpages/pubgy2.mp3' %}" autoplay loop></audio>
-                    {% elif soundtrack == 'cod' %}
-                        <audio id="cod-soundtrack" src="{% static 'Dpages/call-of-duty.mp3' %}" autoplay loop></audio>
-                    {% elif soundtrack == 'fire' %}
-                        <audio id="fire-soundtrack" src="{% static 'Dpages/free-fire-soundtrack.mp3' %}" autoplay loop></audio>
-                    {% elif soundtrack == 'clash' %}
-                        <audio id="clash-soundtrack" src="{% static 'Dpages/clash-royale-soundtrack.mp3' %}" autoplay loop></audio>
-                    {% endif %}
-                {% endif %}
-            </div>
-            <div class="account-nav">
-                <a href="{% url 'Dorder:cart_detail' %}">سبد خرید</a>
-                {% if user.is_authenticated %}
-                    <a class="account-link" href="{% url 'Daccount:profile' %}">حساب من</a>
-                    <form action="{% url 'Daccount:logout' %}" method="post">
-                        {% csrf_token %}
-                        <button type="submit" class="logout-button">خروج</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'Daccount:login' %}">ورود</a>
-                    <a class="account-link" href="{% url 'Daccount:signup' %}">ثبت‌نام</a>
-                {% endif %}
-            </div>
         </div>
     </header>
     {% if messages %}
@@ -85,18 +101,11 @@
             <a class="wordmark" href="{% url 'Dpages:home' %}" dir="ltr">DRAXO <span>SHOP</span></a>
             <a href="{% url 'Dstore:store_home' %}">فروشگاه</a>
             <a href="{% url 'Dblog:post_list' %}">وبلاگ</a>
-            {% if soundtrack == 'fire' or soundtrack == 'clash' %}
-                <small dir="ltr" lang="en">
-                    {% if soundtrack == 'fire' %}
-                        <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500029">Exit the Premises</a>
-                    {% else %}
-                        <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100848">Heroic Age</a>
-                    {% endif %}
-                    by Kevin MacLeod ·
-                    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
-                </small>
-            {% endif %}
+            <a href="{% url 'Dpages:music' %}">موسیقی گیمینگ</a>
         </div>
     </footer>
+    {% if request.resolver_match.url_name == 'home' and request.resolver_match.namespace == 'Dpages' %}
+        {% include 'Dpages/_music_invite.html' %}
+    {% endif %}
 </body>
 </html>

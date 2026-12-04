@@ -1,0 +1,581 @@
+[
+  {
+    "slug": "titan-king",
+    "hero": "king",
+    "title": "شاه تایتان",
+    "name": "Titan King",
+    "art": "Dstore/art/clans-gallery/titan-king.webp",
+    "art_wide": true,
+    "description": "زره مکانیکی طلایی با شانه‌های سرخ و چکش بزرگ، ظاهر شاه تایتان را شکل می‌دهد."
+  },
+  {
+    "slug": "berserker-king",
+    "hero": "king",
+    "title": "شاه برزرکر",
+    "name": "Berserker King",
+    "art": "Dstore/art/clans-gallery/berserker-king.webp",
+    "art_wide": true,
+    "description": "شاه برزرکر با کلاه‌خود آهنی، شال قرمز و شمشیر بزرگ شعله‌ور نمایش داده می‌شود."
+  },
+  {
+    "slug": "cody-rhodes",
+    "hero": "king",
+    "title": "کودی رودز",
+    "name": "Cody Rhodes",
+    "art": "Dstore/art/clans-gallery/cody-rhodes.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "titan-queen",
+    "hero": "queen",
+    "title": "ملکه تایتان",
+    "name": "Titan Queen",
+    "art": "Dstore/art/clans-gallery/titan-queen.webp",
+    "art_wide": true,
+    "description": "ملکهٔ تایتان کلاه‌خود طلایی و زره مکانیکی سبز تیره دارد."
+  },
+  {
+    "slug": "titan-prince",
+    "hero": "prince",
+    "title": "شاهزاده تایتان",
+    "name": "Titan Prince",
+    "art": "Dstore/art/clans-gallery/titan-prince.webp",
+    "art_wide": true,
+    "description": "شاهزادهٔ تایتان با زره آبی و بنفش و مشت‌های مکانیکی بزرگ دیده می‌شود."
+  },
+  {
+    "slug": "titan-duke",
+    "hero": "duke",
+    "title": "دوک تایتان",
+    "name": "Titan Duke",
+    "art": "Dstore/art/clans-gallery/titan-duke.webp",
+    "art_wide": true,
+    "description": "دوک تایتان با بدنهٔ مکانیکی سرخ، بال‌های تیغه‌دار و پنجهٔ درخشان نمایش داده می‌شود."
+  },
+  {
+    "slug": "awakened-king",
+    "hero": "king",
+    "title": "پادشاه هوشیار",
+    "name": "Awakened King",
+    "art": "Dstore/art/clans-gallery/awakened-king.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "savage-king",
+    "hero": "king",
+    "title": "شاه وحشی",
+    "name": "Savage King",
+    "art": "Dstore/art/clans-gallery/savage-king.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "elven-archer",
+    "hero": "queen",
+    "title": "کماندار الفی",
+    "name": "Elven Archer",
+    "art": "Dstore/art/clans-gallery/elven-archer.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "medusa-queen",
+    "hero": "queen",
+    "title": "ملکه مدوسا",
+    "name": "Medusa Queen",
+    "art": "Dstore/art/clans-gallery/medusa-queen.webp",
+    "art_wide": true,
+    "description": "این نسخه از ملکه با موهای مارمانند و طراحی سبز و بنفش از مدوسا الهام گرفته است."
+  },
+  {
+    "slug": "blizzard-queen",
+    "hero": "queen",
+    "title": "ملکه کولاک",
+    "name": "Blizzard Queen",
+    "art": "Dstore/art/clans-gallery/blizzard-queen.webp",
+    "art_wide": true,
+    "description": "ملکهٔ کولاک با تاج یخی، لباس آبی‌وسفید و کمان یخ‌زده نمایش داده می‌شود."
+  },
+  {
+    "slug": "eternal-warden",
+    "hero": "warden",
+    "title": "نگهبان ابدی",
+    "name": "Eternal Warden",
+    "art": "Dstore/art/clans-gallery/eternal-warden.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "spider-warden",
+    "hero": "warden",
+    "title": "نگهبان عنکبوتی",
+    "name": "Spider Warden",
+    "art": "Dstore/art/clans-gallery/spider-warden.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "titan-champion",
+    "hero": "champion",
+    "title": "قهرمان تایتان",
+    "name": "Titan Champion",
+    "art": "Dstore/art/clans-gallery/titan-champion.webp",
+    "art_wide": true,
+    "description": "قهرمان تایتان زره مکانیکی نارنجی و آبی، سپر گرد و تیغهٔ بلند دارد."
+  },
+  {
+    "slug": "cursed-champion",
+    "hero": "champion",
+    "title": "قهرمان نفرین‌شده",
+    "name": "Cursed Champion",
+    "art": "Dstore/art/clans-gallery/cursed-champion.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "nightmare-prince",
+    "hero": "prince",
+    "title": "شاهزاده کابوس",
+    "name": "Nightmare Prince",
+    "art": "Dstore/art/clans-gallery/nightmare-prince.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "behemoth-duke",
+    "hero": "duke",
+    "title": "دوک بهیموث",
+    "name": "Behemoth Duke",
+    "art": "Dstore/art/clans-gallery/behemoth-duke.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "undertaker-warden",
+    "hero": "warden",
+    "title": "نگهبان آندرتیکر",
+    "name": "Undertaker Warden",
+    "art": "Dstore/art/clans-gallery/undertaker-warden.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "grand-mage",
+    "hero": "warden",
+    "title": "ساحر بزرگ",
+    "name": "Grand Mage",
+    "art": "Dstore/art/clans-gallery/grand-mage.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "poseidon-warden",
+    "hero": "warden",
+    "title": "نگهبان پوسایدن",
+    "name": "Poseidon Warden",
+    "art": "Dstore/art/clans-gallery/poseidon-warden.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "terror-champion",
+    "hero": "champion",
+    "title": "قهرمان وحشت",
+    "name": "Terror Champion",
+    "art": "Dstore/art/clans-gallery/terror-champion.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "iyo-sky-champion",
+    "hero": "champion",
+    "title": "قهرمان اسکای",
+    "name": "IYO SKY Champion",
+    "art": "Dstore/art/clans-gallery/iyo-sky-champion.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "hades-champion",
+    "hero": "champion",
+    "title": "قهرمان هاداس",
+    "name": "Hades Champion",
+    "art": "Dstore/art/clans-gallery/hades-champion.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "amber-half-time-champion",
+    "hero": "champion",
+    "title": "قهرمان کهربایی بین دو نیمه",
+    "name": "Amber Half Time Champion",
+    "art": "Dstore/art/clans-gallery/amber-half-time-champion.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "nasty-prince",
+    "hero": "prince",
+    "title": "شاهزاده بدجنس",
+    "name": "Nasty Prince",
+    "art": "Dstore/art/clans-gallery/nasty-prince.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "midas-prince",
+    "hero": "prince",
+    "title": "شاهزاده میداس",
+    "name": "Midas Prince",
+    "art": "Dstore/art/clans-gallery/midas-prince.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "duke-kane",
+    "hero": "duke",
+    "title": "دوک کین",
+    "name": "Duke Kane",
+    "art": "Dstore/art/clans-gallery/duke-kane.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "hydra-duke",
+    "hero": "duke",
+    "title": "دوک هایدرا",
+    "name": "Hydra Duke",
+    "art": "Dstore/art/clans-gallery/hydra-duke.webp",
+    "art_wide": true
+  },
+  {
+    "slug": "king-141596",
+    "hero": "king",
+    "title": "Clash-A-Rama King",
+    "name": "Clash A Rama King",
+    "art": "Dstore/art/clans-renders/king-141596.webp"
+  },
+  {
+    "slug": "king-137257",
+    "hero": "king",
+    "title": "قصاب بربر",
+    "name": "Barbarian Butcher",
+    "art": "Dstore/art/clans-renders/king-137257.webp"
+  },
+  {
+    "slug": "king-111228",
+    "hero": "king",
+    "title": "شاه شطرنج",
+    "name": "Chess King",
+    "art": "Dstore/art/clans-renders/king-111228.webp",
+    "preview_art": "Dstore/art/clans-gallery/chess-king-preview.webp"
+  },
+  {
+    "slug": "king-111229",
+    "hero": "king",
+    "title": "شاه شبح",
+    "name": "Ghost King",
+    "art": "Dstore/art/clans-renders/king-111229.webp",
+    "preview_art": "Dstore/art/clans-gallery/ghost-king-preview.webp"
+  },
+  {
+    "slug": "king-90148",
+    "hero": "king",
+    "title": "پادشاه نقاش",
+    "name": "Painter King",
+    "art": "Dstore/art/clans-renders/king-90148.webp"
+  },
+  {
+    "slug": "king-90149",
+    "hero": "king",
+    "title": "پادشاه آینده",
+    "name": "Future King",
+    "art": "Dstore/art/clans-renders/king-90149.webp"
+  },
+  {
+    "slug": "king-19688",
+    "hero": "king",
+    "title": "پادشاه تابستان",
+    "name": "Summer King",
+    "art": "Dstore/art/clans-renders/king-19688.webp"
+  },
+  {
+    "slug": "king-19689",
+    "hero": "king",
+    "title": "پادشاه جادویی",
+    "name": "Magic King",
+    "art": "Dstore/art/clans-renders/king-19689.webp"
+  },
+  {
+    "slug": "king-19690",
+    "hero": "king",
+    "title": "پادشاه جنگجو",
+    "name": "Warrior King",
+    "art": "Dstore/art/clans-renders/king-19690.webp"
+  },
+  {
+    "slug": "king-19691",
+    "hero": "king",
+    "title": "پادشاه ضرب آهنگ",
+    "name": "Beat King",
+    "art": "Dstore/art/clans-renders/king-19691.webp"
+  },
+  {
+    "slug": "king-19692",
+    "hero": "king",
+    "title": "پادشاه قهرمان",
+    "name": "Champion King",
+    "art": "Dstore/art/clans-renders/king-19692.webp"
+  },
+  {
+    "slug": "king-19693",
+    "hero": "king",
+    "title": "پادشاه یخی",
+    "name": "Ice King",
+    "art": "Dstore/art/clans-renders/king-19693.webp",
+    "description": "پادشاه یخی زره آبی و سفید، تاج یخی و سلاحی با بلورهای آبی دارد."
+  },
+  {
+    "slug": "king-19694",
+    "hero": "king",
+    "title": "شاه قمری",
+    "name": "Lunar King",
+    "art": "Dstore/art/clans-renders/king-19694.webp",
+    "description": "شاه قمری با زره سفید و طلایی، نقاب الهام‌گرفته از ببر و شمشیر طلایی نمایش داده می‌شود."
+  },
+  {
+    "slug": "king-146553",
+    "hero": "king",
+    "title": "پادشاه افسانه ای",
+    "name": "Legendary King"
+  },
+  {
+    "slug": "king-137256",
+    "hero": "king",
+    "title": "پلیس مینیون",
+    "name": "Minion Cop"
+  },
+  {
+    "slug": "king-127167",
+    "hero": "king",
+    "title": "ژنرال مینیون",
+    "name": "Minion General"
+  },
+  {
+    "slug": "king-119078",
+    "hero": "king",
+    "title": "کینگ آتش",
+    "name": "Fire King"
+  },
+  {
+    "slug": "king-113988",
+    "hero": "king",
+    "title": "پادشاه ربات",
+    "name": "Robo King"
+  },
+  {
+    "slug": "warden-146555",
+    "hero": "warden",
+    "title": "نگهبان افسانه ای",
+    "name": "Legendary Warden"
+  },
+  {
+    "slug": "champion-148170",
+    "hero": "champion",
+    "title": "fury queen",
+    "name": "Fury Queen"
+  },
+  {
+    "slug": "champion-148171",
+    "hero": "champion",
+    "title": "armored prince",
+    "name": "Armored Prince"
+  },
+  {
+    "slug": "champion-146557",
+    "hero": "champion",
+    "title": "قهرمان افسانه ای",
+    "name": "Cosmic Prince"
+  },
+  {
+    "slug": "heart-hunter-queen",
+    "hero": "queen",
+    "title": "ملکه شکارچی قلب",
+    "name": "Heart Hunter Queen"
+  },
+  {
+    "slug": "fire-queen",
+    "hero": "queen",
+    "title": "ملکه آتش",
+    "name": "Fire Queen"
+  },
+  {
+    "slug": "justice-queen",
+    "hero": "queen",
+    "title": "ملکه عدالت",
+    "name": "Justice Queen"
+  },
+  {
+    "slug": "queen-fatale",
+    "hero": "queen",
+    "title": "ملکه مرگبار",
+    "name": "Queen Fatale"
+  },
+  {
+    "slug": "p-e-q-q-a-queen",
+    "hero": "queen",
+    "title": "ملکه P.E.Q.Q.A",
+    "name": "P.E.Q.Q.A Queen"
+  },
+  {
+    "slug": "clash-a-rama-queen",
+    "hero": "queen",
+    "title": "Clash-A-Rama ملکه",
+    "name": "Clash-A-Rama Queen"
+  },
+  {
+    "slug": "future-queen",
+    "hero": "queen",
+    "title": "ملکه آینده",
+    "name": "Future Queen"
+  },
+  {
+    "slug": "dark-ages-queen",
+    "hero": "queen",
+    "title": "ملکه دوران تاریک",
+    "name": "Dark Ages Queen"
+  },
+  {
+    "slug": "painter-queen",
+    "hero": "queen",
+    "title": "ملکه نقاش",
+    "name": "Painter Queen"
+  },
+  {
+    "slug": "pixel-queen",
+    "hero": "queen",
+    "title": "ملکه پیکسلی",
+    "name": "Pixel Queen"
+  },
+  {
+    "slug": "magic-queen",
+    "hero": "queen",
+    "title": "ملکه جادویی",
+    "name": "Magic Queen"
+  },
+  {
+    "slug": "champion-queen",
+    "hero": "queen",
+    "title": "ملکه قهرمان",
+    "name": "Champion Queen"
+  },
+  {
+    "slug": "warrior-queen",
+    "hero": "queen",
+    "title": "ملکه مبارز",
+    "name": "Warrior Queen"
+  },
+  {
+    "slug": "jetpack-warden",
+    "hero": "warden",
+    "title": "نگهبان جت پک",
+    "name": "Jetpack Warden"
+  },
+  {
+    "slug": "snake-prince",
+    "hero": "warden",
+    "title": "شاهزاده مار",
+    "name": "Snake Prince"
+  },
+  {
+    "slug": "shadow-warden",
+    "hero": "warden",
+    "title": "نگهبان سایه",
+    "name": "Shadow Warden"
+  },
+  {
+    "slug": "ghost-warden",
+    "hero": "warden",
+    "title": "نگهبان شبح",
+    "name": "Ghost Warden"
+  },
+  {
+    "slug": "goblin-warden",
+    "hero": "warden",
+    "title": "نگهبان گابلین",
+    "name": "Goblin Warden"
+  },
+  {
+    "slug": "painter-warden",
+    "hero": "warden",
+    "title": "نگهبان نقاش",
+    "name": "Painter Warden"
+  },
+  {
+    "slug": "pixel-warden",
+    "hero": "warden",
+    "title": "نگهبان پیکسلی",
+    "name": "Pixel Warden"
+  },
+  {
+    "slug": "magic-warden",
+    "hero": "warden",
+    "title": "نگهبان جادویی",
+    "name": "Magic Warden"
+  },
+  {
+    "slug": "champion-warden",
+    "hero": "warden",
+    "title": "نگهبان قهرمان",
+    "name": "Champion Warden"
+  },
+  {
+    "slug": "prince-of-nightmares",
+    "hero": "champion",
+    "title": "شاهزاده کابوس ها",
+    "name": "Prince of Nightmares"
+  },
+  {
+    "slug": "sniper-champion",
+    "hero": "champion",
+    "title": "قهرمان تک تیرانداز",
+    "name": "Sniper Champion"
+  },
+  {
+    "slug": "snake-champion",
+    "hero": "champion",
+    "title": "قهرمان مار",
+    "name": "Snake Champion"
+  },
+  {
+    "slug": "primal-champion",
+    "hero": "champion",
+    "title": "قهرمان نخستین",
+    "name": "Primal Champion"
+  },
+  {
+    "slug": "magic-champion",
+    "hero": "champion",
+    "title": "قهرمان جادویی",
+    "name": "Magic Champion"
+  },
+  {
+    "slug": "pixel-champion",
+    "hero": "champion",
+    "title": "قهرمان پیکسلی",
+    "name": "Pixel Champion"
+  },
+  {
+    "slug": "jolly-champion",
+    "hero": "champion",
+    "title": "قهرمان شاد",
+    "name": "Jolly Champion"
+  },
+  {
+    "slug": "painter-champion",
+    "hero": "champion",
+    "title": "قهرمان نقاش",
+    "name": "Painter Champion"
+  },
+  {
+    "slug": "goblin-champion",
+    "hero": "champion",
+    "title": "قهرمان گابلین",
+    "name": "Goblin Champion"
+  },
+  {
+    "slug": "dark-ages-champion",
+    "hero": "champion",
+    "title": "قهرمان دوران تاریک",
+    "name": "Dark Ages Champion"
+  },
+  {
+    "slug": "future-champion",
+    "hero": "champion",
+    "title": "قهرمان آینده",
+    "name": "Future Champion"
+  }
+]

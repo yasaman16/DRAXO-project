@@ -1,0 +1,21 @@
+<div class="player-field">{{ fields.player_name.as_field_group }}</div>
+{% if fields.is_draxo %}
+    {{ fields.player_rank.errors }}
+    {{ fields.player_avatar.errors }}
+    <p>رنک دراکسو خودکار محاسبه می‌شود.</p>
+{% else %}
+<div class="player-field">{{ fields.player_rank.as_field_group }}</div>
+<fieldset class="player-avatar-picker">
+    <legend>{{ fields.player_avatar.label }}</legend>
+    {{ fields.player_avatar.errors }}
+    <div class="player-avatars">
+        {% for option in fields.player_avatar %}
+            <label>
+                {{ option.tag }}
+                {% include 'Daccount/_player_avatar.html' with avatar=option.data.value game=fields.player_game.value only %}
+                <span>{{ option.choice_label }}</span>
+            </label>
+        {% endfor %}
+    </div>
+</fieldset>
+{% endif %}

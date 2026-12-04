@@ -118,7 +118,7 @@ def home_view(request):
     }
     catalog['clash-of-clans'] = {
         'slug': 'clash-of-clans', 'shop_name': 'کلش آف کلنز', 'label': 'جم کلش آف کلنز',
-        'services': 'جم و گلد پس', 'style': 'clans', 'packs': [],
+        'services': 'جم و پوستهٔ قهرمان‌ها', 'style': 'clans', 'packs': [],
     }
     games_by_category.update({'clash-of-clans': 'clash-of-clans', 'coc': 'clash-of-clans'})
     categories = Category.objects.filter(slug__in=games_by_category).annotate(
@@ -126,8 +126,6 @@ def home_view(request):
     ).order_by('slug')
     for category in categories:
         entry = catalog[games_by_category[category.slug]]
-        if category.slug == entry['slug'] or 'url' not in entry:
-            entry['url'] = reverse('Dstore:category_detail', args=[category.slug])
         entry['count'] = entry.get('count', 0) + category.active_count
     for product in Product.objects.filter(
         is_active=True, product_type__in=('currency', 'battle_pass'),
@@ -151,7 +149,6 @@ def home_view(request):
     )
     return render(request, 'Dpages/home.html', {
         'games': games,
-        'soundtrack': 'home',
         'currencies': currencies,
         'currency_query': query,
         'offer': Product.objects.filter(is_active=True, product_type='special_offer').select_related('category').first(),
@@ -262,7 +259,6 @@ def game_detail_view(request, game_slug):
         'products': products,
         'posts': posts,
         **current_month_context(),
-        'soundtrack': game['style'],
         'faqs': GAME_FAQS[game['style']],
         'game_headline': GAME_HEADLINES.get(game['style']),
     })

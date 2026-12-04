@@ -1,14 +1,36 @@
-<div class="product-card">
-    {% if product.image %}<img src="{{ product.image.url }}" alt="" width="100%" style="border-radius: 5px;">{% endif %}
-    <h3>{{ product.title }}</h3>
-    <div class="price">{{ product.price }} تومان</div>
-    {% if user.is_authenticated %}
-        <form action="{% url 'Dorder:add_to_cart' product.id %}" method="post">
-            {% csrf_token %}
-            <button type="submit" class="btn">افزودن به سبد</button>
-        </form>
-    {% else %}
-        {% url 'Dstore:category_detail' product.category.slug as category_url %}
-        <a href="{% url 'Daccount:login' %}?next={{ category_url|urlencode }}" class="btn">افزودن به سبد</a>
+{% load humanize static %}
+{% if offer and pubg_products %}
+    {% url 'Dstore:pubg_preview' offer.amount as detail_url %}
+{% elif offer and royale_products %}
+    {% url 'Dstore:royale_preview' offer.slug as detail_url %}
+{% elif offer and fire_products %}
+    {% url 'Dstore:fire_preview' offer.slug as detail_url %}
+{% elif offer and clans_products %}
+    {% url 'Dstore:clans_gem' offer.amount as detail_url %}
+{% elif offer.group %}
+    {% url 'Dstore:cod_pack' offer.group offer.amount as detail_url %}
+{% elif offer %}
+    {% url 'Dstore:cod_offer' offer.slug as detail_url %}
+{% else %}
+    {% url 'Dstore:product_detail' product.slug as detail_url %}
+{% endif %}
+<article class="shop-product{% if cod_products or royale_products or pubg_products or fire_products %} shop-product--framed{% endif %}{% if royale_products %} shop-product--royale{% endif %}{% if pubg_products %} shop-product--pubg{% endif %}{% if fire_products %} shop-product--fire{% endif %}{% if clans_products %} clans-skin-card clans-gem-card{% endif %}">
+    {% if pubg_products %}
+        <img class="shop-product-frame" src="{% static 'Dstore/art/pubg-product-frame.webp' %}" alt="" loading="lazy" decoding="async">
+    {% elif royale_products %}
+        <img class="shop-product-frame" src="{% static 'Dstore/art/royale-product-frame.webp' %}" alt="" loading="lazy" decoding="async">
+    {% elif cod_products %}
+        <img class="shop-product-frame" src="{% static 'Dstore/art/cod-product-frame.png' %}" alt="" loading="lazy" decoding="async">
     {% endif %}
-</div>
+    <a class="shop-product-link" href="{{ detail_url }}">
+        {% include 'Dstore/_product_art.html' %}
+        <h3>{% if offer %}{{ offer.title }}{% else %}{{ product.title }}{% endif %}</h3>
+    </a>
+    {% if offer %}
+        <p class="shop-price">{% if offer.unavailable %}ناموجود{% else %}قیمت ثبت نشده{% endif %}</p>
+        <a class="shop-buy shop-offer-link" href="{{ detail_url }}">{% if royale_products or fire_products %}مشاهدهٔ جزئیات{% elif offer.group or pubg_products or clans_products %}مشاهدهٔ بسته{% else %}مشاهدهٔ آفر{% endif %}</a>
+    {% else %}
+        <p class="shop-price"><b>{{ product.price|intcomma }}</b> تومان</p>
+        {% include 'Dstore/_product_purchase.html' %}
+    {% endif %}
+</article>

@@ -1,9 +1,9 @@
 {% extends 'Dpages/tools_base.html' %}
 {% load static %}
-{% block title %}ابزار بازی‌ها | DRAXO{% endblock %}
+{% block title %}فهرست طلایی | DRAXO{% endblock %}
 {% block tool_content %}
 <div class="shell tools-hub">
-    <h1>ابزار بازی‌ها</h1>
+    <h1>فهرست طلایی</h1>
     <div class="tools-grid">
         {% for slug, config in tools.items %}
         <a class="tool-poster tool-poster--{{ slug }}" href="{% url 'Dpages:tool_catalog' slug %}">

@@ -1,11 +1,13 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>سبد خرید شما</title>
     <style>
-        body { background: #0b0c10; color: #fff; font-family: Tahoma; padding: 20px; }
+        body { background: #0b0c10; color: #fff; padding: 20px; }
         .container { max-width: 800px; margin: auto; background: #151720; padding: 30px; border-radius: 10px; border: 1px solid #333; }
         h1 { color: #00f3ff; text-align: center; }
         .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 15px 0; }
@@ -52,6 +54,9 @@
         <div style="text-align: center; margin-top: 30px;">
             <a href="{% url 'Dstore:store_home' %}" style="color: var(--day-accent, #00f3ff);">بازگشت به فروشگاه</a>
         </div>
+    </div>
+    <div class="music-standalone">
+        {% include 'Dpages/_music_player.html' %}
     </div>
 </body>
 </html>

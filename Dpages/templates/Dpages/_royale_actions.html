@@ -1,0 +1,4 @@
+<div class="royale-actions">
+    {% if deck.copy_url %}<a class="deck-primary" href="{{ deck.copy_url }}">کپی در بازی ↗</a>{% endif %}
+    <a class="deck-secondary" href="{% url 'Dpages:tool_catalog' tool %}?deck={{ deck.build.slug }}#deck-builder">تحلیل در دک‌ساز</a>
+</div>

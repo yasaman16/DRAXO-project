@@ -4,7 +4,7 @@
     {% else %}<img src="{% static config.art %}" alt="" fetchpriority="high">{% endif %}
     <div class="shell tool-hero-copy">
         {% if build %}<a href="{% url 'Dpages:tool_catalog' tool %}">← فهرست ترکیب‌ها</a>
-        {% else %}<a href="{% url 'Dpages:tools' %}">← ابزار بازی‌ها</a>{% endif %}
+        {% else %}<a href="{% url 'Dpages:tools' %}">← فهرست طلایی</a>{% endif %}
         <span class="tool-game" dir="ltr">{{ config.game }}</span>
         {% if build %}
         <h1><bdi>{{ build.item }}</bdi> <small>{{ build.title }}</small></h1>

@@ -1,0 +1,17 @@
+{% if user.is_authenticated %}
+    <form class="shop-purchase" action="{% url 'Dorder:add_to_cart' product.pk %}" method="post">
+        {% csrf_token %}
+        {% if show_quantity %}
+            <label for="shop-quantity">تعداد بسته</label>
+            <input id="shop-quantity" type="number" dir="ltr" name="quantity" value="1" min="1" max="99" step="1" required>
+        {% endif %}
+        <button class="shop-buy" type="submit">افزودن به سبد خرید</button>
+    </form>
+{% else %}
+    {% if show_quantity %}
+        {% url 'Dstore:product_detail' product.slug as return_url %}
+    {% else %}
+        {% url 'Dstore:category_detail' product.category.slug as return_url %}
+    {% endif %}
+    <a class="shop-buy" href="{% url 'Daccount:login' %}?next={{ return_url|urlencode }}">ورود و افزودن به سبد خرید</a>
+{% endif %}

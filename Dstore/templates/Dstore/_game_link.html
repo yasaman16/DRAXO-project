@@ -1,0 +1,6 @@
+{% load static %}
+<a class="shop-game-link shop-game-link--{{ tone }}" href="{% url 'Dstore:category_detail' slug %}">
+    <span class="shop-game-crown" aria-hidden="true"><i></i><i></i><i></i></span>
+    <img src="{% static art %}" alt="">
+    <span class="shop-game-name">{{ name }}</span>
+</a>

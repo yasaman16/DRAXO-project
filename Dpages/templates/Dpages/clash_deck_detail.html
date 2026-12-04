@@ -1,0 +1,32 @@
+{% extends 'Dpages/tools_base.html' %}
+{% load static %}
+{% block title %}{{ deck.build.title }} | DRAXO{% endblock %}
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'Dpages/clash-decks.css' %}?v=3">
+<script defer src="{% static 'Dpages/clash-decks.js' %}?v=2"></script>
+{% endblock %}
+{% block tool_content %}
+<div class="deck-page">
+    {{ analysis_cards|json_script:"royale-analysis-cards" }}
+    <div class="shell deck-detail">
+        <a class="deck-back" href="{% url 'Dpages:tool_catalog' tool %}#deck-library">← فهرست ترکیب‌ها</a>
+        <article class="deck-item">
+            <header class="deck-item-head"><h1>{{ deck.build.title }}</h1><span class="deck-style">{{ deck.build.category }}</span></header>
+            {% include 'Dpages/_royale_lineup.html' %}
+            {% include 'Dpages/_royale_metrics.html' %}
+            {% include 'Dpages/_royale_analysis.html' %}
+            {% if deck.build.summary %}<div class="deck-summary">{{ deck.build.summary|linebreaks }}</div>{% endif %}
+            {% include 'Dpages/_royale_actions.html' %}
+            {% if deck.cards %}
+            <dl class="deck-roles">
+                {% for card in deck.cards %}
+                <div><dt>{{ card.label }}</dt><dd>{{ card.note|default:card.role }}</dd></div>
+                {% endfor %}
+            </dl>
+            {% endif %}
+        </article>
+        <p class="deck-credit">این ابزار غیررسمی است و تأیید سوپرسل را ندارد. <a href="https://supercell.com/en/fan-content-policy/">سیاست محتوای هواداری سوپرسل</a> · <a href="https://github.com/RoyaleAPI/cr-api-assets">تصاویر کارت‌ها از RoyaleAPI</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,11 +1,13 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ورود به DRAXO</title>
     <style>
-        body { background-color: #0b0c10; color: #fff; font-family: Tahoma, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        body { background-color: #0b0c10; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         .box { background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 15px; border: 1px solid #8b5cf6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); width: 350px; text-align: center; }
         h2 { color: #00f3ff; text-shadow: 0 0 10px #00f3ff; margin-bottom: 20px; }
         input { width: 100%; padding: 10px; margin: 10px 0; background: #151720; border: 1px solid #333; color: #fff; border-radius: 5px; box-sizing: border-box; }
@@ -30,6 +32,9 @@
         </form>
         
         <p style="margin-top: 15px; font-size: 14px;">حساب ندارید؟ <a href="{% url 'Daccount:signup' %}" style="color: var(--day-accent, #ec4899);">ثبت‌نام کنید</a></p>
+    </div>
+    <div class="music-standalone">
+        {% include 'Dpages/_music_player.html' %}
     </div>
 </body>
 </html>

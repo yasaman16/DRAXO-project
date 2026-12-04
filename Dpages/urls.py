@@ -1,11 +1,14 @@
 from django.urls import path
 
-from . import views
+from . import music, views
 from . import game_tools
 
 app_name = 'Dpages'
 
 urlpatterns = [
+    path('music/', music.library, name='music'),
+    path('music/<slug:slug>/listen/', music.stream, name='music_stream'),
+    path('music/<slug:slug>/download/', music.download, name='music_download'),
     path('tools/', game_tools.index, name='tools'),
     path('tools/codm-loadouts/weapons/<slug:weapon_slug>/', game_tools.codm_directory, name='codm_weapon'),
     path('tools/<slug:tool>/', game_tools.catalog, name='tool_catalog'),

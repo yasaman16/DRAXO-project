@@ -1,0 +1,4 @@
+<nav class="clans-gallery-nav clans-store-tabs" aria-label="محصولات کلش آف کلنز">
+    <a href="{% url 'Dstore:category_detail' 'clash-of-clans' %}#shop-clans-gems">جم کلش</a>
+    <a href="{% url 'Dstore:clans_skins' %}"{% if active_tab == 'skins' %} aria-current="page"{% endif %}>پوسته‌ها</a>
+</nav>

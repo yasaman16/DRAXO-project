@@ -1,0 +1,41 @@
+{% extends 'Dpages/base.html' %}
+{% load static humanize %}
+{% block title %}{{ skin.title }} | DRAXO{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'Dstore/clans-skins.css' %}?v=9">
+{% endblock %}
+{% block content %}
+<div class="shell shop-page clans-gallery">
+    <a class="shop-back" href="{% url 'Dstore:clans_skins' %}#skins-{{ skin.hero }}">→ بازگشت به پوسته‌های {{ hero_name }}</a>
+    <article class="shop-detail clans-skin-card clans-skin-detail">
+        <div class="clans-skin-art">
+            {% include 'Dstore/_clans_skin_art.html' with detail_art=True %}
+        </div>
+        <div class="shop-detail-content">
+            <p>{{ hero_name }}</p>
+            <h1>{{ skin.title }}</h1>
+            {% if skin.name %}<p class="clans-skin-name" lang="en" dir="ltr">{{ skin.name }}</p>{% endif %}
+            <section aria-label="دربارهٔ پوسته">
+                <h2>دربارهٔ پوسته</h2>
+                {% if skin.description %}<p>{{ skin.description }}</p>{% endif %}
+                <p>این پوسته برای {{ hero_name }} در کلش آف کلنز است. پوسته ظاهر قهرمان را تغییر می‌دهد و قدرت، جان و توانایی‌های او را تغییر نمی‌دهد.</p>
+            </section>
+            {% if product %}
+                {% if product.description %}<p class="shop-detail-description">{{ product.description|linebreaksbr }}</p>{% endif %}
+                <div class="shop-detail-checkout">
+                    <p class="shop-price"><b>{{ product.price|intcomma }}</b> تومان</p>
+                    {% include 'Dstore/_product_purchase.html' with show_quantity=True %}
+                </div>
+            {% else %}
+                <p class="clans-skin-status">قیمت و موجودی در DRAXO ثبت نشده است.</p>
+            {% endif %}
+        </div>
+    </article>
+    {% if skin.preview_art %}
+        <figure>
+            <figcaption class="shop-section-title">نمای پوسته در بازی</figcaption>
+            <img src="{% static skin.preview_art %}" alt="{{ skin.title }}" width="370" style="max-width: 100%; height: auto" loading="lazy">
+        </figure>
+    {% endif %}
+</div>
+{% endblock %}

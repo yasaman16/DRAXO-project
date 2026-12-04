@@ -1,0 +1,10 @@
+{% url 'Dpages:music_stream' slug as stream_url %}
+<h3 dir="auto">{{ track.title }}</h3>
+{% if track.credit %}
+    <small class="music-credit"><a href="{{ track.credit }}">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></small>
+{% endif %}
+<div class="music-actions">
+    <button type="button" data-music-preview="{{ stream_url }}" aria-pressed="false">پخش</button>
+    <button type="button" data-music-select="{{ stream_url }}" data-music-title="{{ track.title }}">پخش در سایت</button>
+    <a href="{% url 'Dpages:music_download' slug %}">{% if user.is_authenticated %}دانلود{% else %}ورود برای دانلود{% endif %}</a>
+</div>

@@ -1,0 +1,11 @@
+{% load static %}
+{% if card.image %}
+    <span class="royale-art royale-art--{{ card.frame }}{% if card.form %} royale-art--{{ card.form }}{% endif %}">
+        <img src="{% static card.image %}" alt="" width="150" height="180" {% if not eager %}loading="lazy"{% endif %}>
+        <span class="royale-cost" aria-label="هزینهٔ اکسیر {{ card.elixir|default_if_none:'متغیر' }}">{{ card.elixir|default_if_none:'؟' }}</span>
+    </span>
+    {% if card.form_label %}<span class="royale-form royale-form--{{ card.form }}">{{ card.form_label }}</span>{% endif %}
+{% else %}
+    <span class="royale-art royale-art--blank" aria-hidden="true">{{ card.label|first }}</span>
+{% endif %}
+<span class="royale-card-name" dir="auto">{{ card.label }}</span>

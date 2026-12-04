@@ -1,0 +1,117 @@
+[data-rank="rookie"] { --rank-color: #dda681; --rank-glow: #c1845a; }
+[data-rank="veteran"] { --rank-color: #d8dee8; --rank-glow: #a7bddd; }
+[data-rank="elite"] { --rank-color: #f5df92; --rank-glow: #e6ba45; }
+[data-rank="pro"] { --rank-color: #9de9ed; --rank-glow: #2ed4ef; }
+[data-rank="master"] { --rank-color: #d0adff; --rank-glow: #9b53ff; }
+[data-rank="grandmaster"] { --rank-color: #ffda87; --rank-glow: #a95dff; }
+[data-rank="legendary"] { --rank-color: #ffcc78; --rank-glow: #ff4c54; }
+[data-rank="challenger-1"] { --rank-color: #edbb94; --rank-glow: #b57d55; }
+[data-rank="challenger-2"] { --rank-color: #dce5f6; --rank-glow: #879bb7; }
+[data-rank="challenger-3"] { --rank-color: #ffe198; --rank-glow: #d9aa36; }
+[data-rank="master-1"] { --rank-color: #ffc0c9; --rank-glow: #d04c6a; }
+[data-rank="master-2"] { --rank-color: #d2e7ec; --rank-glow: #80a6b1; }
+[data-rank="master-3"] { --rank-color: #bde8ff; --rank-glow: #4aa9eb; }
+[data-rank="champion"] { --rank-color: #ffe4a0; --rank-glow: #549fea; }
+[data-rank="grand-champion"] { --rank-color: #ffd08b; --rank-glow: #eb4d52; }
+[data-rank="royal-champion"] { --rank-color: #c4d2ff; --rank-glow: #637ee4; }
+[data-rank="ultimate-champion"] { --rank-color: #edc7ff; --rank-glow: #af57f3; }
+[data-rank="fire-bronze"] { --rank-color: #efbd99; --rank-glow: #bf794f; }
+[data-rank="fire-silver"] { --rank-color: #dce5ed; --rank-glow: #9cabbc; }
+[data-rank="fire-gold"] { --rank-color: #ffe291; --rank-glow: #e9b737; }
+[data-rank="fire-platinum"] { --rank-color: #b7d7ff; --rank-glow: #518fe5; }
+[data-rank="fire-diamond"] { --rank-color: #dfbaff; --rank-glow: #9e4eef; }
+[data-rank="fire-heroic"] { --rank-color: #ffabb0; --rank-glow: #f22d48; }
+
+.player-avatar.player-avatar-fire {
+    overflow: hidden;
+    background: radial-gradient(ellipse at top, #5a3743, #17141e);
+}
+
+.player-avatar.player-avatar-fire img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(2);
+    transform-origin: center 12%;
+}
+[data-rank="pubg-bronze"] { --rank-color: #efbb93; --rank-glow: #b87047; }
+[data-rank="pubg-silver"] { --rank-color: #dce7f3; --rank-glow: #9baaC2; }
+[data-rank="pubg-gold"] { --rank-color: #ffe18b; --rank-glow: #d8a735; }
+[data-rank="pubg-platinum"] { --rank-color: #aef1f4; --rank-glow: #47a7b6; }
+[data-rank="pubg-diamond"] { --rank-color: #bacaff; --rank-glow: #5879db; }
+[data-rank="pubg-crown"] { --rank-color: #f3d9a1; --rank-glow: #b6954f; }
+[data-rank="pubg-ace"] { --rank-color: #ffc6dc; --rank-glow: #ce6c94; }
+[data-rank="pubg-ace-master"] { --rank-color: #adf1d9; --rank-glow: #4cbb9b; }
+[data-rank="pubg-ace-dominator"] { --rank-color: #c3c4ff; --rank-glow: #7178ed; }
+[data-rank="pubg-conqueror"] { --rank-color: #ffd0aa; --rank-glow: #e77a45; }
+[data-rank="draxo-steel"] { --rank-color: #d7e4f2; --rank-glow: #8396ad; }
+[data-rank="draxo-ice"] { --rank-color: #a7f0ff; --rank-glow: #43bfd9; }
+[data-rank="draxo-royal"] { --rank-color: #b7caff; --rank-glow: #4a71e7; }
+[data-rank="draxo-emerald"] { --rank-color: #a9f3c8; --rank-glow: #41bb80; }
+[data-rank="draxo-violet"] { --rank-color: #ddbbff; --rank-glow: #9053ed; }
+[data-rank="draxo-pink"] { --rank-color: #ffc0e4; --rank-glow: #e85caf; }
+[data-rank="draxo-ruby"] { --rank-color: #ffadb4; --rank-glow: #df485d; }
+[data-rank="draxo-gold"] { --rank-color: #ffdb91; --rank-glow: #a961f0; }
+
+.player-card[data-game="draxo"] {
+    grid-template-columns: minmax(0, 1fr) clamp(24px, 12vw, 94px) max-content;
+}
+.player-card[data-game="draxo"]::before {
+    content: "";
+    position: absolute;
+    inset: 23% 4% 12%;
+    z-index: -2;
+    border-radius: 12% / 24%;
+    background:
+        radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--rank-glow) 25%, transparent), transparent 68%),
+        repeating-linear-gradient(135deg, #ffffff08 0 1px, transparent 1px 9px),
+        linear-gradient(160deg, #191d26, #0b0c10);
+}
+.player-card[data-game="draxo"] .player-avatar-draxo {
+    background: radial-gradient(ellipse at 50% 24%, var(--panel-glow), #10141d 78%);
+    border-color: var(--rank-color);
+    box-shadow: inset 0 0 12px var(--panel-glow), 0 0 16px var(--panel-glow);
+    overflow: hidden;
+}
+.draxo-card-ornament {
+    display: grid;
+    place-items: center;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rank-glow), transparent);
+}
+.draxo-card-ornament::before {
+    content: "";
+    width: clamp(7px, 1.4vw, 12px);
+    aspect-ratio: 1;
+    border: 1px solid var(--rank-color);
+    background: var(--rank-glow);
+    box-shadow: 0 0 15px var(--rank-glow);
+    transform: translateY(-50%) rotate(45deg);
+}
+.rank-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 12px;
+}
+.rank-preview-grid a {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid var(--panel-edge);
+    border-radius: 8px;
+    background: #10141d;
+    color: var(--rank-color);
+    text-decoration: none;
+}
+.rank-preview-grid a:is(:hover, :focus-visible, [aria-current="true"]) {
+    border-color: var(--rank-color);
+    background: color-mix(in srgb, var(--rank-glow) 18%, #10141d);
+}
+.rank-preview-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

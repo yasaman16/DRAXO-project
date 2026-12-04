@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
@@ -61,3 +62,82 @@ class ProductTests(TestCase):
         self.assertRedirects(response, reverse('Dorder:cart_detail'))
         item = OrderItem.objects.get(order__user=self.customer, product=self.active_product)
         self.assertEqual(item.price, 1)
+
+
+class FireStoreTests(TestCase):
+    def test_reference_catalog_links_to_previews_without_prices(self):
+        response = self.client.get(reverse('Dstore:category_detail', args=['free-fire']))
+        self.assertContains(response, 'shop-product--fire', count=22)
+        for character in ('kelly', 'rin', 'nero'):
+            path = f'Dstore/art/fire-{character}.png'
+            self.assertContains(response, f'/static/{path}')
+            self.assertIsNotNone(finders.find(path))
+        self.assertIsNotNone(finders.find('Dstore/art/fire-product-frame.png'))
+        for slug in ('fire-diamonds-4840', 'fire-weekly', 'fire-level-up-5', 'fire-gift-2200'):
+            url = reverse('Dstore:fire_preview', args=[slug])
+            self.assertContains(response, url)
+            self.assertContains(self.client.get(url), 'type="button" disabled')
+
+    def test_active_gift_code_replaces_preview(self):
+        category = Category.objects.create(name='Free Fire', slug='free-fire-mobile')
+        product = Product.objects.create(
+            category=category, title='کد گیفت فروشگاه', slug='fire-gift-100',
+            product_type='gift_card', price=100,
+        )
+        page = self.client.get(reverse('Dstore:category_detail', args=['free-fire']))
+        detail = reverse('Dstore:product_detail', args=[product.slug])
+        preview = reverse('Dstore:fire_preview', args=[product.slug])
+        self.assertContains(page, detail)
+        self.assertNotContains(page, preview)
+        self.assertRedirects(self.client.get(preview), detail)
+
+
+class ClansStoreTests(TestCase):
+    def test_category_displays_gems_and_links_to_hero_skins(self):
+        from .clans_catalog import CLANS_GEMS
+
+        category = Category.objects.create(name='Clans', slug='coc')
+        Product.objects.create(
+            category=category, title='Excluded offer', slug='excluded-offer',
+            product_type='special_offer', price=100,
+        )
+        response = self.client.get(reverse('Dstore:category_detail', args=['clash-of-clans']))
+        self.assertNotContains(response, 'Excluded offer')
+        self.assertContains(response, reverse('Dstore:clans_skins'))
+        self.assertContains(response, 'clans-store-frame.webp')
+        self.assertContains(response, 'Titan King')
+        for amount in CLANS_GEMS:
+            url = reverse('Dstore:clans_gem', args=[amount])
+            self.assertContains(response, url)
+            self.assertContains(self.client.get(url), 'shop-clans-gem')
+        self.assertEqual(self.client.get(reverse('Dstore:clans_gem', args=[81])).status_code, 404)
+
+    def test_skin_gallery_and_detail_show_the_same_image_and_name(self):
+        from .clans_catalog import CLANS_SKINS
+
+        gallery_url = reverse('Dstore:clans_skins')
+        legacy = self.client.get(reverse('Dstore:category_detail', args=['clash-of-clans']), {'tab': 'skins'})
+        self.assertRedirects(legacy, gallery_url)
+        gallery = self.client.get(gallery_url)
+        self.assertNotContains(gallery, '/art/clans-skins/')
+        for slug, skin in CLANS_SKINS.items():
+            self.assertContains(gallery, skin['title'])
+            detail = self.client.get(reverse('Dstore:clans_skin', args=[slug]))
+            if path := skin.get('art'):
+                self.assertIsNotNone(finders.find(path))
+                self.assertContains(gallery, path)
+                self.assertContains(detail, path)
+            else:
+                self.assertContains(detail, 'تصویر پوسته هنوز آماده نیست')
+            self.assertContains(detail, skin['title'])
+        self.assertEqual(self.client.get(reverse('Dstore:clans_skin', args=['missing-skin'])).status_code, 404)
+
+    def test_published_skin_uses_local_price(self):
+        category = Category.objects.create(name='Clans', slug='clash-of-clans')
+        product = Product.objects.create(
+            category=category, title='Titan King', slug='clans-skin-titan-king',
+            product_type='skin', price=12000,
+        )
+        detail = reverse('Dstore:clans_skin', args=['titan-king'])
+        self.assertRedirects(self.client.get(reverse('Dstore:product_detail', args=[product.slug])), detail)
+        self.assertContains(self.client.get(detail), '12,000')

@@ -10,7 +10,7 @@
     --hero-start: #101329;
     --hero-end: #17122c;
     --grid: #a0a6ff14;
-    font-family: Tahoma, Arial, sans-serif;
+    font-family: var(--site-font);
 }
 @media (prefers-color-scheme: light) {
     :root {
@@ -104,7 +104,7 @@ h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
 .game-fire { --game-color: #ff9bbd; --game-tint: #ea508a2c; }
 .game-clash { --game-color: #d0baff; --game-tint: #8857e92c; }
 .game-mark { display: grid; place-items: center; inline-size: 2.7rem; block-size: 2.7rem; border-radius: .65rem; color: var(--game-color); background: #1a1729; font: 800 1rem Arial, sans-serif; }
-.game h3 { text-align: right; margin-block: .85rem .15rem; font: 700 1rem/1.35 Arial, sans-serif; }
+.game h3 { text-align: right; margin-block: .85rem .15rem; font: 700 1rem/1.35 var(--site-font); }
 .game p, .blog-strip p { color: var(--muted); font-size: .87rem; }
 .blog-strip { margin-block-end: 3rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border); border-inline-start: 3px solid var(--accent); border-radius: 1rem; background: var(--surface); }
 .blog-strip p { margin-block-start: .35rem; }
@@ -218,7 +218,7 @@ h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
 }
 
 .storefront .hero-copy h1 {
-    font-family: Vazirmatn, 'Segoe UI', Tahoma, sans-serif;
+    font-family: inherit;
     font-size: clamp(1.85rem, 4.6vw, 4rem);
     font-weight: 900;
     line-height: 1.3;

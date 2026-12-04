@@ -1,0 +1,44 @@
+{% extends 'Dpages/base.html' %}
+{% load static %}
+{% block title %}موسیقی گیمینگ | DRAXO{% endblock %}
+{% block content %}
+<section class="shell music-library" aria-labelledby="music-title">
+    <header class="music-hero">
+        <h1 id="music-title">موسیقی گیمینگ</h1>
+        <p>با «گوش دادن» فهرست آهنگ‌ها را باز کن. برای ادامهٔ پخش در صفحات دیگر، کنار آهنگ «پخش در سایت» را بزن و با کلید ♪ سربرگ کنترلش کن.</p>
+    </header>
+    <div class="music-grid">
+        {% for game_slug, game, playlist in playlists %}
+            <section class="music-card music-card--{{ game_slug }}" aria-labelledby="playlist-{{ game_slug }}">
+                <details class="music-playlist">
+                    <summary class="music-card-summary">
+                        <img class="music-cover" src="{% static game.art %}" alt="">
+                        <span class="music-card-content">
+                            <span class="music-card-title" id="playlist-{{ game_slug }}">{{ game.game }}</span>
+                            <span class="music-playlist-toggle">
+                                <span class="music-playlist-open">گوش دادن</span>
+                                <span class="music-playlist-close-label">بستن فهرست</span>
+                                <small>({{ playlist|length }} آهنگ)</small>
+                            </span>
+                        </span>
+                    </summary>
+                    <div class="music-playlist-content">
+                        <ul>
+                            {% for slug, track in playlist %}
+                                <li>{% include 'Dpages/_music_track.html' %}</li>
+                            {% endfor %}
+                        </ul>
+                        <button class="music-playlist-toggle" type="button" data-music-close hidden>بستن فهرست</button>
+                    </div>
+                </details>
+            </section>
+        {% endfor %}
+    </div>
+    {% with slug='drax' track=tracks.drax %}
+        <section class="music-bonus" aria-label="موسیقی DRAXO">
+            {% include 'Dpages/_music_track.html' %}
+        </section>
+    {% endwith %}
+    <p id="music-feedback" role="status"></p>
+</section>
+{% endblock %}

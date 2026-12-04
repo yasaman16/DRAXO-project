@@ -1,0 +1,48 @@
+<section class="shell deck-section" id="deck-finder" aria-labelledby="finder-title">
+    <div class="deck-heading"><h2 id="finder-title">ترکیب‌یاب کلش رویال</h2></div>
+    <p class="deck-finder-intro">کارت‌های موردنظرت رو انتخاب کن تا دک‌هایی پیدا بشن که همون کارت‌ها رو دارن یا از کارت‌های مشخصی استفاده نمی‌کنن.</p>
+    <form class="deck-finder" method="get" action="#deck-finder" data-deck-finder>
+        {{ finder_selected|json_script:"royale-finder-selected" }}
+        <div class="deck-finder-controls">
+            <fieldset class="finder-modes">
+                <legend class="deck-sr-only">نوع فیلتر کارت</legend>
+                <label><input type="radio" name="finder-mode" value="include" checked> باید باشد</label>
+                <label><input type="radio" name="finder-mode" value="exclude"> نباید باشد</label>
+            </fieldset>
+            <label class="deck-card-search">
+                <span class="deck-sr-only">نام کارت</span>
+                <input type="search" placeholder="نام کارت رو بنویس" data-finder-query autocomplete="off">
+            </label>
+        </div>
+        <div class="finder-suggestions" data-finder-suggestions aria-label="کارت‌های پیشنهادی"></div>
+        <p data-finder-empty hidden>کارتی با این اسم پیدا نشد.</p>
+        <div class="finder-selection">
+            <div><strong>باید باشد</strong><div data-finder-list="include"></div></div>
+            <div><strong>نباید باشد</strong><div data-finder-list="exclude"></div></div>
+        </div>
+        <div data-finder-inputs></div>
+        <div class="deck-finder-footer">
+            <label class="deck-card-search">میانگین اکسیر
+                <select name="elixir">
+                    <option value="">همه</option>
+                    <option value="light" {% if elixir == 'light' %}selected{% endif %}>کمتر از ۳</option>
+                    <option value="medium" {% if elixir == 'medium' %}selected{% endif %}>۳ تا کمتر از ۴</option>
+                    <option value="heavy" {% if elixir == 'heavy' %}selected{% endif %}>۴ و بیشتر</option>
+                </select>
+            </label>
+            <button type="submit" class="deck-primary">پیدا کردن دک</button>
+            {% if finder_active %}<a class="deck-secondary" href="{% url 'Dpages:tool_catalog' tool %}#deck-finder">پاک کردن فیلترها</a>{% endif %}
+        </div>
+        <noscript><p>برای فیلتر بر اساس کارت، جاوااسکریپت رو فعال کن.</p></noscript>
+    </form>
+    {% if finder_active %}
+    <p class="deck-finder-count">{{ finder_decks|length }} ترکیب پیدا شد.</p>
+    <div class="deck-grid">
+        {% for deck in finder_decks %}
+            {% include 'Dpages/_royale_deck_item.html' %}
+        {% empty %}
+            <p class="deck-empty">دکی با این کارت‌ها و بازهٔ اکسیر پیدا نشد.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>

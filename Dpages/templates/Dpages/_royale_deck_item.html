@@ -1,0 +1,11 @@
+<article class="deck-item">
+    <header class="deck-item-head">
+        <h3><a href="{% url 'Dpages:tool_build' tool deck.build.slug %}">{{ deck.build.title }}</a></h3>
+        <span class="deck-style">{{ deck.build.category }}</span>
+    </header>
+    {% include 'Dpages/_royale_lineup.html' %}
+    {% include 'Dpages/_royale_metrics.html' %}
+    {% include 'Dpages/_royale_analysis.html' %}
+    {% if deck.build.summary %}<div class="deck-summary">{{ deck.build.summary|linebreaks }}</div>{% endif %}
+    {% include 'Dpages/_royale_actions.html' %}
+</article>

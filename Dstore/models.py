@@ -19,6 +19,7 @@ class Product(models.Model):
         ('battle_pass', 'بتل پس / پاس'),
         ('special_offer', 'پیشنهاد ویژه / آفر'),
         ('gift_card', 'گیفت کارت'),
+        ('skin', 'پوسته قهرمان'),
     )
 
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products')
