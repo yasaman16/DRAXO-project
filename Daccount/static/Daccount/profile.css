@@ -1,0 +1,279 @@
+.profile-page {
+    margin: 0;
+    color: #f1eef7;
+    background: #0e0e15;
+    --dashboard-surface: #171721;
+    --dashboard-inset: #11111a;
+    --dashboard-border: #343243;
+    --dashboard-muted: #b6b2c7;
+}
+.profile-page .navbar { padding: 0; background: var(--dashboard-surface); border-block-end: 1px solid var(--dashboard-border); }
+.dashboard-bar, .profile-page .main-container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.dashboard-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .7rem;
+    padding-block: .75rem;
+}
+.dashboard-bar .brand { color: #cbbeff; font-size: 1.4rem; font-weight: 900; text-decoration: none; }
+.profile-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.profile-home-link, .btn-logout {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    padding: .3rem .8rem;
+    border: 1px solid var(--dashboard-border);
+    border-radius: .55rem;
+    background: var(--dashboard-inset);
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.btn-logout { color: #f5b2bf; }
+:is(.profile-home-link, .btn-logout):hover { border-color: currentColor; }
+.profile-page .main-container {
+    display: grid;
+    gap: 1rem;
+    padding: 0 0 6rem;
+    margin-block: 1.65rem 0;
+}
+.dashboard-title { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); }
+.dashboard-overview { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 1rem; }
+.dashboard-overview-single { grid-template-columns: minmax(0, 1fr); }
+.dashboard-panel {
+    min-inline-size: 0;
+    padding: clamp(.85rem, 2.6vw, 1.35rem);
+    border: 1px solid var(--dashboard-border);
+    border-radius: 1rem;
+    background: var(--dashboard-surface);
+}
+.panel-title { margin: 0; font-size: 1.08rem; line-height: 1.55; }
+.dashboard-hero {
+    display: grid;
+    align-content: space-between;
+    gap: .55rem;
+    background: radial-gradient(ellipse at 75% 100%, var(--panel-glow), transparent 75%), var(--dashboard-surface);
+}
+.dashboard-hero .player-card { margin-block: 0; }
+.dashboard-hero .player-card-framed { min-height: 0; padding: 9% 9% 4%; }
+.dashboard-hero .player-card-framed:not([data-game="draxo"])::before {
+    content: "";
+    position: absolute;
+    inset: 9% 5%;
+    z-index: -2;
+    border-radius: .75rem;
+    background: radial-gradient(ellipse at 80% 75%, var(--panel-glow), transparent 70%), #13131b;
+}
+.dashboard-hero .player-card-framed[data-game="pubg"] { padding-block-start: 13%; }
+.dashboard-hero .player-card[data-game="draxo"]:not(.player-card-arena) { grid-template-columns: minmax(0, 1fr) minmax(14px, 8%) max-content; }
+.dashboard-hero .player-card h3 {
+    margin: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: clamp(.9rem, 2.3vw, 1.7rem);
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.dashboard-hero .player-identity .player-avatar { inline-size: clamp(32px, 7vw, 66px); }
+.dashboard-hero .player-rank { max-inline-size: 15ch; text-align: center; overflow-wrap: anywhere; }
+.dashboard-hero .player-card-arena[data-game] {
+    --card-corner: .9rem;
+    --card-outline: polygon(var(--card-corner) 0, 100% 0, 100% calc(100% - var(--card-corner)), calc(100% - var(--card-corner)) 100%, 0 100%, 0 var(--card-corner));
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr) minmax(5rem, 26%);
+    gap: clamp(.55rem, 2vw, 1.4rem);
+    min-block-size: clamp(8.15rem, 18vw, 12.5rem);
+    box-sizing: border-box;
+    padding: clamp(.75rem, 2.4vw, 1.8rem);
+    border: 0;
+    border-radius: 0;
+    clip-path: var(--card-outline);
+    background: linear-gradient(140deg, var(--rank-color), #454350 32%, #454350 66%, var(--rank-glow));
+}
+.dashboard-hero .player-card-arena::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 0;
+    clip-path: var(--card-outline);
+    background:
+        radial-gradient(ellipse at 86% 100%, color-mix(in srgb, var(--rank-glow) 34%, transparent), transparent 60%),
+        repeating-linear-gradient(124deg, #ffffff0b 0 1px, transparent 1px 9px),
+        linear-gradient(115deg, #0d0e18 28%, #242433 72%, #141522);
+}
+.player-card-arena::after {
+    content: "";
+    position: absolute;
+    inset-block: .4rem;
+    inset-inline: .5rem;
+    z-index: -1;
+    border-block: 4px solid transparent;
+    background:
+        linear-gradient(90deg, transparent 72%, var(--rank-color) 72%, var(--rank-color) 94%, transparent 94%) top / 100% 2px,
+        linear-gradient(90deg, transparent 5%, var(--rank-color) 5%, var(--rank-color) 28%, transparent 28%) bottom / 100% 2px;
+    background-repeat: no-repeat;
+    opacity: .8;
+}
+.dashboard-hero .player-card-arena .player-avatar {
+    inline-size: clamp(2.6rem, 8vw, 5.2rem);
+    border-radius: .65rem;
+    box-shadow: 0 0 0 3px #151524, 0 0 0 4px var(--rank-color), 0 0 22px var(--panel-glow);
+}
+.dashboard-hero .player-card-arena .player-game-name {
+    margin-block-end: .3rem;
+    font-weight: 650;
+    color: var(--rank-color);
+    overflow-wrap: anywhere;
+}
+.dashboard-hero .player-card-arena .player-rank {
+    box-sizing: border-box;
+    max-inline-size: none;
+    padding: .5rem .35rem;
+    border: 1px solid color-mix(in srgb, var(--rank-color) 45%, transparent);
+    border-radius: .55rem;
+    background: #10101ad9;
+}
+.player-card-arena .player-rank strong::before {
+    content: "";
+    display: block;
+    inline-size: .5rem;
+    block-size: .5rem;
+    margin: .2rem auto .5rem;
+    border: 1px solid var(--rank-color);
+    background: var(--rank-glow);
+    box-shadow: 0 0 9px var(--rank-glow);
+    transform: rotate(45deg);
+}
+.account-panel { display: grid; grid-template-rows: auto 1fr; }
+.profile-page .account-panel .user-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+    margin: .85rem 0 0;
+}
+.account-panel .info-item {
+    display: grid;
+    align-content: center;
+    gap: .18rem;
+    padding: .57rem .7rem;
+    border: 1px solid var(--dashboard-border);
+    border-radius: .6rem;
+    background: var(--dashboard-inset);
+    overflow-wrap: anywhere;
+}
+.account-panel dt { font-size: .8rem; color: var(--dashboard-muted); }
+.account-panel dd { margin: 0; font-size: .93rem; font-weight: 700; }
+.player-settings > summary { display: flex; justify-content: space-between; align-items: center; gap: .5rem; list-style: none; }
+.player-settings > summary::-webkit-details-marker { display: none; }
+.settings-toggle {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--dashboard-border);
+    border-radius: .55rem;
+    background: var(--dashboard-inset);
+}
+.settings-toggle::before {
+    content: "";
+    inline-size: .48rem;
+    aspect-ratio: 1;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-20%) rotate(45deg);
+}
+.player-settings[open] .settings-toggle::before { transform: translateY(20%) rotate(225deg); }
+.profile-page .player-settings { scroll-margin-block-start: 1rem; }
+.profile-page .player-settings .player-form {
+    margin-block-start: .9rem;
+    padding: .9rem 0 0;
+    border: 0;
+    border-block-start: 1px solid var(--dashboard-border);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+}
+.profile-page .player-game-options a {
+    padding: .42rem .8rem;
+    border-color: var(--dashboard-border);
+    background: var(--dashboard-inset);
+    font-size: .9rem;
+}
+.profile-page .player-game-options a:is([aria-current], :hover) {
+    border-color: #9281c8;
+    background: #34284c;
+    color: #f2eaff;
+}
+.profile-page .player-text-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; }
+.profile-page .player-field { margin: 0; }
+.profile-page .player-form :is(input:not([type="radio"]), select) {
+    min-height: 2.65rem;
+    background: var(--dashboard-inset);
+    border-color: var(--dashboard-border);
+}
+.dashboard-orders .orders-scroll, .dashboard-orders .empty-state { margin-block-start: .85rem; }
+.orders-table { width: 100%; min-width: 30rem; border-collapse: collapse; }
+.orders-table :is(th, td) { padding: .7rem .75rem; text-align: start; border-block-end: 1px solid var(--dashboard-border); }
+.orders-table th { background: var(--dashboard-inset); color: var(--dashboard-muted); font-weight: 650; }
+.orders-table tr:last-child td { border-block-end: 0; }
+.status { display: inline-block; padding: .2rem .55rem; border: 1px solid currentColor; border-radius: 2rem; font-size: .78rem; }
+.status.pending { color: #f4c968; }
+.status.completed { color: #87e5af; }
+.status.canceled { color: #f9a2ad; }
+.dashboard-orders .empty-state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    padding: .75rem;
+    border: 1px dashed var(--dashboard-border);
+    border-radius: .75rem;
+    background: var(--dashboard-inset);
+}
+.empty-state p { margin: 0; flex: 1 1 12rem; }
+.order-empty-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    aspect-ratio: 1;
+    border-radius: .55rem;
+    background: #34284c;
+    color: #e2d4ff;
+    font-size: 1.25rem;
+}
+.dashboard-ranks .rank-preview-grid { margin-block-start: .85rem; }
+
+[data-theme="light"] .profile-page {
+    --dashboard-surface: #fff;
+    --dashboard-inset: #f4f1fa;
+    --dashboard-border: #d6cfe2;
+    --dashboard-muted: #5b536b;
+}
+[data-theme="light"] .profile-page .brand { color: #593ba1; }
+[data-theme="light"] .profile-page .btn-logout { color: #972b4c; }
+[data-theme="light"] .profile-page .player-form { color-scheme: light; }
+
+@media (min-width: 1000px) {
+    .profile-page .draxo-avatar-controls { grid-template-columns: minmax(0, 1fr) 10rem; }
+    .profile-page .draxo-avatar-controls fieldset + fieldset {
+        padding-inline-start: .9rem;
+        border-inline-start: 1px solid #525578;
+    }
+}
+@media (max-width: 760px) {
+    .dashboard-overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+    .profile-navigation :is(.profile-home-link, .btn-logout) { padding-inline: .5rem; }
+    .dashboard-hero .player-rank { max-inline-size: 11ch; }
+    .dashboard-hero .player-rank small { display: none; }
+}

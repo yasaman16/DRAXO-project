@@ -10,10 +10,10 @@ from django.views.decorators.http import require_safe
 
 MUSIC_DIR = Path(__file__).with_name('music_tracks')
 TRACKS = {
-    'cod': {'game': 'کالاف دیوتی موبایل', 'title': 'آمادهٔ نبرد', 'file': 'call-of-duty.mp3', 'art': 'Dpages/art/cod-banner.webp'},
-    'pubg': {'game': 'پابجی موبایل', 'title': 'تا آخرین بازمانده', 'file': 'pubgy2.mp3', 'art': 'Dpages/art/pubg-banner.webp'},
-    'fire': {'game': 'فری فایر', 'title': 'Exit the Premises', 'file': 'free-fire-soundtrack.mp3', 'art': 'Dpages/art/season-fire.webp', 'credit': 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500029'},
-    'clash': {'game': 'کلش رویال', 'title': 'Heroic Age', 'file': 'clash-royale-soundtrack.mp3', 'art': 'Dpages/art/clash-banner.webp', 'credit': 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100848'},
+    'cod': {'game': 'کالاف دیوتی موبایل', 'title': 'آمادهٔ نبرد', 'file': 'call-of-duty.mp3', 'art': 'Dpages/art/music-cod.webp'},
+    'pubg': {'game': 'پابجی موبایل', 'title': 'تا آخرین بازمانده', 'file': 'pubgy2.mp3', 'art': 'Dpages/art/music-pubg.webp'},
+    'fire': {'game': 'فری فایر', 'title': 'Exit the Premises', 'file': 'free-fire-soundtrack.mp3', 'art': 'Dpages/art/music-fire.webp', 'credit': 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500029'},
+    'clash': {'game': 'کلش رویال', 'title': 'Heroic Age', 'file': 'clash-royale-soundtrack.mp3', 'art': 'Dpages/art/music-clash.webp', 'credit': 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100848'},
     'drax': {'title': 'موسیقی DRAXO', 'file': 'bg-music.mp3'},
     'volatile-reaction': {
         'title': 'Volatile Reaction',

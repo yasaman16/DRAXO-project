@@ -10,7 +10,8 @@
         body { background: #0b0c10; color: #fff; padding: 20px; }
         .container { max-width: 800px; margin: auto; background: #151720; padding: 30px; border-radius: 10px; border: 1px solid #333; }
         h1 { color: #00f3ff; text-align: center; }
-        .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 15px 0; }
+        .cart-item { display: flex; justify-content: space-between; gap: .75rem; border-bottom: 1px solid #333; padding: 15px 0; overflow-wrap: anywhere; }
+        .cart-item a { color: var(--day-accent, #00f3ff); }
         .total { text-align: left; font-size: 20px; color: #ff007f; margin-top: 20px; }
         .btn { padding: 10px 20px; border-radius: 5px; text-decoration: none; color: white; }
         .btn-remove { background: #ff4d4d; }
@@ -23,12 +24,18 @@
     <div class="container">
         <h1>سبد خرید شما</h1>
         
-        {% if order and order.items.all %}
-            {% for item in order.items.all %}
+        {% if items %}
+            {% for item in items %}
                 <div class="cart-item">
                     <div>
                         <h3>{{ item.product.title }}</h3>
                         <p>تعداد: {{ item.quantity }} | قیمت واحد: {{ item.price }} تومان</p>
+                        {% if item.player_uid %}<p>شناسهٔ بازیکن <bdi>{{ item.player_uid }}</bdi></p>{% endif %}
+                        {% if item.player_name %}<p>نام داخل بازی <bdi>{{ item.player_name }}</bdi></p>{% endif %}
+                        {% if item.supercell_email %}<p>ایمیل سوپرسل آیدی <bdi>{{ item.supercell_email }}</bdi></p>{% endif %}
+                        {% if item.pk in missing_recipient_ids and item.product.is_active %}
+                            <p>این بسته را حذف کن و از <a href="{% url 'Dstore:product_detail' item.product.slug %}">صفحهٔ بسته</a> با ایمیل سوپرسل آیدی دوباره اضافه کن.</p>
+                        {% endif %}
                     </div>
                     <div>
                         <p>جمع: {{ item.get_cost }} تومان</p>

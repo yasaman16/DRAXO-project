@@ -1,0 +1,18 @@
+<section class="info-panel" aria-labelledby="conversation-title" data-ticket-conversation
+         data-status="{{ ticket.status }}" data-revision="{{ ticket.updated_at|date:'U.u' }}">
+    <div class="ticket-actions">
+        <h2 id="conversation-title">گفت‌وگو</h2>
+        <span class="ticket-status" role="status">{{ ticket.get_status_display }}</span>
+    </div>
+    <ol class="ticket-messages">
+        {% for reply in ticket.replies.all %}
+            <li class="ticket-message ticket-message--{{ reply.kind }}">
+                <header class="ticket-actions">
+                    <strong>{{ reply.get_kind_display }}</strong>
+                    <time datetime="{{ reply.created_at|date:'c' }}">{{ reply.created_at|date:'Y/m/d H:i' }}</time>
+                </header>
+                <p>{{ reply.body|linebreaksbr }}</p>
+            </li>
+        {% endfor %}
+    </ol>
+</section>

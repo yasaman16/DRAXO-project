@@ -4,11 +4,30 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import escape
+from django.utils.text import slugify
 
+from .battle_royale_gear import GUIDES
 from .models import GameBuild, GameEvent
 
 
 class GameToolsTests(TestCase):
+    def test_battle_royale_catalog_renders_each_weapons_attachments(self):
+        for tool, guide in GUIDES.items():
+            url = reverse('Dpages:tool_catalog', args=[tool])
+            for name, _, category, gear in guide['weapons']:
+                with self.subTest(tool=tool, weapon=name):
+                    response = self.client.get(url, {'weapon': slugify(name), 'category': category})
+                    self.assertContains(response, f'<bdi>{escape(name)}</bdi>', html=True)
+                    self.assertContains(response, 'id="gear-attachments"')
+                    self.assertContains(response, 'class="codm-build gear-slot"', count=len(gear.split()))
+                    for token in gear.split():
+                        _, keys = token.split(':')
+                        for key in keys.split(','):
+                            part, description = guide['parts'][key]
+                            self.assertContains(response, f'<bdi lang="en">{escape(part)}</bdi>', html=True)
+                            self.assertContains(response, f'<p>{escape(description)}</p>', html=True)
+
     def test_tools_and_filtered_catalog(self):
         cod = reverse('Dpages:tool_catalog', args=['codm-loadouts'])
         clash = reverse('Dpages:tool_catalog', args=['clash-decks'])
@@ -59,7 +78,14 @@ class HomeMarketTests(TestCase):
                 self.assertContains(
                     home, f'<a class="market-cta" href="{url}">مشاهده بسته‌ها</a>', html=True,
                 )
-                self.assertTemplateUsed(self.client.get(url), 'Dstore/category_detail.html')
+                template = {
+                    'pubg-mobile': 'Dstore/pubg_store.html',
+                    'call-of-duty-mobile': 'Dstore/cod_store.html',
+                    'free-fire': 'Dstore/fire_store.html',
+                    'clash-royale': 'Dstore/royale_store.html',
+                    'clash-of-clans': 'Dstore/clans_store.html',
+                }.get(slug, 'Dstore/category_detail.html')
+                self.assertTemplateUsed(self.client.get(url), template)
         self.assertNotContains(home, '<a class="text-link" href="#packs">ماشین‌حساب خرید</a>', html=True)
 
 

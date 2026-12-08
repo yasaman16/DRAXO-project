@@ -68,6 +68,20 @@ class PlayerAvatar(models.TextChoices):
     PUBG_HELMET_SILVER = 'pubg-helmet-silver', 'کلاه نقره‌ای'
     PUBG_HELMET_JADE = 'pubg-helmet-jade', 'کلاه یشمی'
     PUBG_HELMET_GOLD = 'pubg-helmet-gold', 'کلاه طلایی'
+    DRAXO_ROYA = 'draxo-roya', 'رویا'
+    DRAXO_ARAD = 'draxo-arad', 'آراد'
+    DRAXO_NIKA = 'draxo-nika', 'نیکا'
+    DRAXO_SAM = 'draxo-sam', 'سام'
+
+
+class AvatarColor(models.TextChoices):
+    SKY = 'sky', 'آبی آسمانی'
+    LILAC = 'lilac', 'یاسی'
+    PERIWINKLE = 'periwinkle', 'آبی بنفش'
+    PINK = 'pink', 'صورتی'
+    PEACH = 'peach', 'هلویی'
+    MINT = 'mint', 'سبز نعنایی'
+    YELLOW = 'yellow', 'زرد لیمویی'
 
 
 DRAXO_RANKS = (
@@ -91,5 +105,36 @@ PLAYER_AVATARS = {
     PlayerGame.CODM: PlayerAvatar.choices[:4],
     PlayerGame.ROYALE: PlayerAvatar.choices[4:14],
     PlayerGame.FIRE: PlayerAvatar.choices[14:18],
-    PlayerGame.PUBG: PlayerAvatar.choices[18:],
+    PlayerGame.PUBG: PlayerAvatar.choices[18:22],
+}
+
+COMIC_AVATARS = {
+    PlayerGame.CODM: (
+        ('codm-comic-a', 'مأمور عینکی'), ('codm-comic-b', 'بی‌سیم‌چی خندان'),
+        ('codm-comic-c', 'پیشاهنگ قهقهه‌زن'), ('codm-comic-d', 'تعمیرکار بی‌حوصله'),
+        ('codm-comic-e', 'مأمور عینک‌کهربایی'), ('codm-comic-f', 'بی‌سیم‌چی ریش‌دار'),
+        ('codm-comic-g', 'اپراتور غافلگیر'), ('codm-comic-h', 'دیده‌بان زمستانی'),
+    ),
+    PlayerGame.ROYALE: (
+        ('royale-comic-a', 'پادشاه خوش‌خنده'), ('royale-comic-b', 'شوالیه دندان‌افتاده'),
+        ('royale-comic-c', 'جادوگر خندان'), ('royale-comic-d', 'کماندار بازیگوش'),
+        ('royale-comic-e', 'ملکهٔ خوش‌خنده'), ('royale-comic-f', 'دلقک سبیلو'),
+        ('royale-comic-g', 'آهنگر غافلگیر'), ('royale-comic-h', 'نگهبان خجالتی'),
+    ),
+    PlayerGame.FIRE: (
+        ('fire-comic-a', 'دی‌جی خندان'), ('fire-comic-b', 'رانندهٔ نئونی'),
+        ('fire-comic-c', 'اسکیت‌باز بازیگوش'), ('fire-comic-d', 'رقصندهٔ چشمک‌زن'),
+        ('fire-comic-e', 'نقاش خیابانی'), ('fire-comic-f', 'اسکیت‌باز لیمویی'),
+        ('fire-comic-g', 'بریک‌دنسر آبی'), ('fire-comic-h', 'رقصندهٔ نارنجی'),
+    ),
+    PlayerGame.PUBG: (
+        ('pubg-comic-a', 'ماجراجوی کلاه‌خودی'), ('pubg-comic-b', 'کاوشگر برفی'),
+        ('pubg-comic-c', 'رانندهٔ کویر'), ('pubg-comic-d', 'خلبان شگفت‌زده'),
+        ('pubg-comic-e', 'پسر کوهستان'), ('pubg-comic-f', 'پسر جنگل'),
+        ('pubg-comic-g', 'رانندهٔ ریش‌دار'), ('pubg-comic-h', 'خلبان اخمو'),
+    ),
+    PlayerGame.DRAXO: (
+        ('draxo-comic-e', 'کیان'), ('draxo-comic-f', 'آوا'),
+        ('draxo-comic-g', 'رادین'), ('draxo-comic-h', 'یلدا'),
+    ),
 }

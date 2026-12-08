@@ -1,0 +1,38 @@
+{% extends 'Dsupport/_ticket_base.html' %}
+{% block title %}تیکت‌های پشتیبانی | DRAXO SHOP{% endblock %}
+{% block content %}
+<section class="shell info-page" aria-labelledby="tickets-title">
+    <header class="info-intro">
+        <h1 id="tickets-title">پشتیبانی DRAXO</h1>
+        <p>سؤال یا مشکل خودت را ثبت کن. راهنمای خرید و پیگیری خودکار است و مواردی که نیاز به بررسی دارند به پشتیبان می‌رسند.</p>
+    </header>
+    <div class="info-contact">
+        <form class="info-panel info-form" method="post" aria-labelledby="new-ticket-title">
+            <h2 id="new-ticket-title">تیکت جدید</h2>
+            {% csrf_token %}
+            {{ form.as_div }}
+            <button type="submit" class="button button-primary">ثبت تیکت</button>
+        </form>
+        <section class="info-panel" aria-labelledby="my-tickets-title">
+            <h2 id="my-tickets-title">تیکت‌های من</h2>
+            <ul class="ticket-list">
+                {% for ticket in tickets %}
+                    <li>
+                        <a href="{% url 'Dsupport:ticket' ticket.pk %}" class="text-link">{{ ticket.subject }}</a>
+                        <small><bdi>#{{ ticket.pk }}</bdi> · {{ ticket.get_status_display }}</small>
+                    </li>
+                {% empty %}
+                    <li>هنوز تیکتی ثبت نکرده‌ای.</li>
+                {% endfor %}
+            </ul>
+            {% if tickets.has_other_pages %}
+                <nav class="ticket-actions" aria-label="صفحات تیکت‌ها">
+                    {% if tickets.has_previous %}<a class="text-link" href="?page={{ tickets.previous_page_number }}">قبلی</a>{% endif %}
+                    <span>{{ tickets.number }} از {{ tickets.paginator.num_pages }}</span>
+                    {% if tickets.has_next %}<a class="text-link" href="?page={{ tickets.next_page_number }}">بعدی</a>{% endif %}
+                </nav>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

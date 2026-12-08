@@ -1,4 +1,4 @@
-FIRE_ART = ('kelly', 'rin', 'nero')
+FIRE_SLUGS = ('free-fire', 'free-fire-mobile')
 
 FIRE_SECTIONS = (
     ('diamonds', 'بسته‌های جم فری فایر', tuple(
@@ -20,12 +20,18 @@ FIRE_SECTIONS = (
 )
 
 
-def fire_art(index):
-    return f'Dstore/art/fire-{FIRE_ART[index % len(FIRE_ART)]}.png'
+def diamond_art(tile):
+    return f'Dstore/art/fire-diamonds-{tile + 1}.webp'
 
 
 FIRE_PREVIEWS = {
-    slug: {'slug': slug, 'title': title, 'label': label, 'art': fire_art(index)}
-    for offset, (_, label, entries) in enumerate(FIRE_SECTIONS)
-    for index, (slug, title) in enumerate(entries, start=offset)
+    slug: {
+        'slug': slug, 'title': title, 'label': label,
+        'art': diamond_art(min(index // 4, 3) if group == 'diamonds' else offset),
+        'filter': group,
+        'units': slug.rsplit('-', 1)[-1] if group in ('diamonds', 'gift-codes') else '',
+        'gift_code': group == 'gift-codes',
+    }
+    for offset, (group, label, entries) in enumerate(FIRE_SECTIONS)
+    for index, (slug, title) in enumerate(entries)
 }

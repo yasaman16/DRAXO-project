@@ -26,11 +26,11 @@
     </div>
 </section>
 
-<section class="discovery-section discovery-{{ selected_game.style }}" id="packs" aria-labelledby="pack-title">
+<section class="discovery-section discovery-{{ selected_game.style }}" id="packs" aria-labelledby="pack-title" data-in-place-tabs>
     <div class="section-head"><h2 id="pack-title">ماشین‌حساب خرید</h2><a class="text-link" href="{% url 'Dstore:store_home' %}">فروشگاه</a></div>
     <nav class="discovery-links pack-game-links" aria-label="انتخاب بازی برای مقایسه">
         {% for entry in home_catalog %}
-            <a class="discovery-{{ entry.style }}" href="?game={{ entry.slug }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs"{% if entry.slug == selected_game.slug %} aria-current="true"{% endif %}>
+            <a class="discovery-{{ entry.style }}" href="?game={{ entry.slug }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if entry.slug == selected_game.slug %} aria-current="true"{% endif %}>
                 <span class="market-game-mark market-{{ entry.style }}" aria-hidden="true"></span>
                 <span>{{ entry.shop_name }}</span>
             </a>
@@ -57,8 +57,23 @@
                         <div><small>قیمت هر بسته</small><span>{{ selected_pack.price|intcomma }} تومان</span></div>
                     </div>
                     {% if user.is_authenticated %}
-                        <form id="market-cart" action="{% url 'Dorder:add_to_cart' selected_pack.pk %}" method="post">
+                        <form id="market-cart" action="{% if selected_game.slug == 'clash-of-clans' %}{% url 'Dorder:add_clans_to_cart' %}{% elif selected_game.slug == 'clash-royale' %}{% url 'Dorder:add_royale_to_cart' %}{% elif selected_game.slug == 'free-fire' %}{% url 'Dorder:add_fire_to_cart' %}{% else %}{% url 'Dorder:add_to_cart' selected_pack.pk %}{% endif %}" method="post">
                             {% csrf_token %}
+                            {% if selected_game.slug == 'clash-royale' or selected_game.slug == 'clash-of-clans' %}
+                                <input type="hidden" name="product_id" value="{{ selected_pack.pk }}">
+                                <div class="market-quantity">
+                                    <label for="market-supercell-email">ایمیل سوپرسل آیدی</label>
+                                    <input id="market-supercell-email" type="email" name="supercell_email" dir="ltr"
+                                           autocomplete="email" maxlength="254" required>
+                                </div>
+                            {% elif selected_game.slug == 'free-fire' %}
+                                <input type="hidden" name="product_id" value="{{ selected_pack.pk }}">
+                                <div class="market-quantity">
+                                    <label for="market-player-uid">شناسهٔ فری فایر (UID)</label>
+                                    <input id="market-player-uid" name="player_uid" inputmode="numeric" autocomplete="off"
+                                           pattern="[0-9۰-۹٠-٩]{1,24}" maxlength="24" required>
+                                </div>
+                            {% endif %}
                         </form>
                     {% endif %}
                     <div class="market-quantity">
@@ -89,7 +104,7 @@
                     <tbody>
                         {% for pack in selected_game.packs %}
                             <tr>
-                                <th scope="row"><a href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs"{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>{{ pack.title }}</a></th>
+                                <th scope="row"><a href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>{{ pack.title }}</a></th>
                                 <td>{{ pack.price|intcomma }}</td>
                             </tr>
                         {% endfor %}

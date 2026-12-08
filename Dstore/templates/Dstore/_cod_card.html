@@ -1,0 +1,28 @@
+{% load static humanize l10n %}
+{% if clans_catalog and entry.skin_slug %}
+    {% url 'Dstore:clans_skin' entry.skin_slug as detail_url %}
+{% elif clans_catalog and entry.amount %}
+    {% url 'Dstore:clans_gem' entry.amount as detail_url %}
+{% elif entry.product %}
+    {% url 'Dstore:product_detail' entry.slug as detail_url %}
+{% elif pubg_catalog %}
+    {% url 'Dstore:pubg_preview' entry.amount as detail_url %}
+{% elif fire_catalog %}
+    {% url 'Dstore:fire_preview' entry.slug as detail_url %}
+{% elif royale_catalog %}
+    {% url 'Dstore:royale_preview' entry.slug as detail_url %}
+{% elif clans_catalog %}
+    {% url 'Dstore:clans_offer' entry.slug as detail_url %}
+{% elif entry.group == 'standard' or entry.group == 'double' or entry.group == 'slow' %}
+    {% url 'Dstore:cod_pack' entry.group entry.amount as detail_url %}
+{% else %}
+    {% url 'Dstore:cod_reference_detail' entry.slug as detail_url %}
+{% endif %}
+{% if entry.product.image %}
+    {% with image_url=entry.product.image.url %}
+        {% include 'Dstore/_cod_card_content.html' %}
+    {% endwith %}
+{% else %}
+    {% static entry.art as image_url %}
+    {% include 'Dstore/_cod_card_content.html' %}
+{% endif %}

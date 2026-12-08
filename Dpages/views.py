@@ -118,7 +118,7 @@ def home_view(request):
     }
     catalog['clash-of-clans'] = {
         'slug': 'clash-of-clans', 'shop_name': 'کلش آف کلنز', 'label': 'جم کلش آف کلنز',
-        'services': 'جم و پوستهٔ قهرمان‌ها', 'style': 'clans', 'packs': [],
+        'services': 'جم، گلد پس و پوستهٔ قهرمان‌ها', 'style': 'clans', 'packs': [],
     }
     games_by_category.update({'clash-of-clans': 'clash-of-clans', 'coc': 'clash-of-clans'})
     categories = Category.objects.filter(slug__in=games_by_category).annotate(

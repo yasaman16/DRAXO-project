@@ -1,8 +1,9 @@
-{% extends 'Dpages/base.html' %}
+{% extends 'Dstore/_clans_base.html' %}
 {% load static humanize %}
 {% block title %}{{ skin.title }} | DRAXO{% endblock %}
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'Dstore/clans-skins.css' %}?v=9">
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'Dstore/clans-skins.css' %}?v=14">
 {% endblock %}
 {% block content %}
 <div class="shell shop-page clans-gallery">
@@ -15,16 +16,49 @@
             <p>{{ hero_name }}</p>
             <h1>{{ skin.title }}</h1>
             {% if skin.name %}<p class="clans-skin-name" lang="en" dir="ltr">{{ skin.name }}</p>{% endif %}
-            <section aria-label="دربارهٔ پوسته">
-                <h2>دربارهٔ پوسته</h2>
+            <section aria-labelledby="clans-skin-features">
+                <h2 id="clans-skin-features">ویژگی‌های پوسته</h2>
                 {% if skin.description %}<p>{{ skin.description }}</p>{% endif %}
-                <p>این پوسته برای {{ hero_name }} در کلش آف کلنز است. پوسته ظاهر قهرمان را تغییر می‌دهد و قدرت، جان و توانایی‌های او را تغییر نمی‌دهد.</p>
+                <dl class="clans-skin-facts">
+                    <div>
+                        <dt>قهرمان سازگار</dt>
+                        <dd>{{ hero_name }}</dd>
+                    </div>
+                    {% if skin.theme %}
+                        <div>
+                            <dt>سبک طراحی</dt>
+                            <dd>{{ skin.theme }}</dd>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <dt>تأثیر در بازی</dt>
+                        <dd>پوسته ظاهر قهرمان را عوض می‌کند. قدرت، جان و توانایی‌های او ثابت می‌ماند.</dd>
+                    </div>
+                    {% if product %}
+                        <div>
+                            <dt>ثبت سفارش و استفاده</dt>
+                            <dd>سفارش را با ایمیل متصل به سوپرسل آیدی دهکده‌ات ثبت کن. پس از فعال‌شدن پوسته، آن را در بخش تغییر پوستهٔ قهرمان در بازی انتخاب کن.</dd>
+                        </div>
+                    {% endif %}
+                </dl>
             </section>
             {% if product %}
                 {% if product.description %}<p class="shop-detail-description">{{ product.description|linebreaksbr }}</p>{% endif %}
                 <div class="shop-detail-checkout">
                     <p class="shop-price"><b>{{ product.price|intcomma }}</b> تومان</p>
-                    {% include 'Dstore/_product_purchase.html' with show_quantity=True %}
+                    {% if user.is_authenticated %}
+                        <form class="shop-purchase clans-skin-purchase" action="{% url 'Dorder:add_clans_to_cart' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="product_id" value="{{ product.pk }}">
+                            <label for="clans-skin-email">ایمیل سوپرسل آیدی</label>
+                            <input id="clans-skin-email" name="supercell_email" type="email" autocomplete="email" dir="ltr" maxlength="254" required>
+                            <label for="clans-skin-quantity">تعداد</label>
+                            <input id="clans-skin-quantity" name="quantity" type="number" dir="ltr" value="1" min="1" max="99" required>
+                            <button class="shop-buy" type="submit">افزودن به سبد خرید</button>
+                        </form>
+                    {% else %}
+                        <a class="shop-buy" href="{% url 'Daccount:login' %}?next={{ request.path|urlencode }}">ورود و افزودن به سبد خرید</a>
+                    {% endif %}
                 </div>
             {% else %}
                 <p class="clans-skin-status">قیمت و موجودی در DRAXO ثبت نشده است.</p>

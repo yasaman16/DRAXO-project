@@ -1,0 +1,22 @@
+{% extends 'Dstore/_gem_store.html' %}
+
+{% block gem_hero %}
+    <h1>خرید جم <span>کلش رویال</span></h1>
+    <p>بسته‌های جم، مینی پس، دیاموند پس و آفرهای کلش رویال</p>
+    <a class="cod-button cod-button-primary" href="#royale-products">مشاهدهٔ بسته‌ها <span aria-hidden="true"></span></a>
+{% endblock %}
+
+{% block gem_store_help %}
+{% if not compare_view %}
+    <section class="cod-shell royale-guide" aria-labelledby="royale-guide-title">
+        <div class="royale-guide-copy">
+            <h2 id="royale-guide-title">راهنمای سفارش کلش رویال</h2>
+            <ol>
+                <li>بستهٔ جم، پس یا آفر موردنظرت را انتخاب کن.</li>
+                <li>ایمیل متصل به سوپرسل آیدی و تعداد را وارد کن.</li>
+                <li>ایمیل مقصد و مبلغ را در سبد بررسی و سفارش را ثبت کن.</li>
+            </ol>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

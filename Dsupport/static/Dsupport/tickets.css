@@ -1,0 +1,14 @@
+.ticket-heading h1 { overflow-wrap: anywhere; }
+.ticket-list, .ticket-messages { display: grid; gap: .75rem; list-style: none; padding: 0; margin-block: .85rem 0; }
+.ticket-list li { display: grid; gap: .25rem; padding-block-end: .6rem; border-block-end: 1px solid var(--info-edge); }
+.ticket-list a { overflow-wrap: anywhere; }
+.ticket-list small, .ticket-message time { color: var(--info-muted); font-size: .8rem; }
+.ticket-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: space-between; }
+.ticket-list + .ticket-actions { margin-block-start: 1rem; }
+.ticket-thread { display: grid; gap: .85rem; max-inline-size: 58rem; margin-inline: auto; }
+.ticket-thread [hidden] { display: none; }
+.ticket-status { border: 1px solid var(--info-edge); border-radius: 2rem; padding: .2rem .65rem; color: var(--info-accent); font-size: .83rem; }
+.ticket-message { padding: .75rem 1rem; background: var(--info-input); border-radius: .65rem; border-inline-start: .2rem solid var(--info-accent); overflow-wrap: anywhere; }
+.ticket-message--customer { border-color: var(--info-edge); }
+.ticket-message p { margin-block-end: 0; }
+.ticket-handoff button { cursor: pointer; font-family: inherit; }

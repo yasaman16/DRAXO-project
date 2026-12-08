@@ -1,0 +1,53 @@
+{% extends 'Dstore/_cod_base.html' %}
+{% block title %}خرید سی‌پی کالاف | DRAXO SHOP{% endblock %}
+{% block content %}
+<div class="cod-store" data-cod-store data-mode="{% if compare_view %}compare{% else %}catalog{% endif %}"
+     data-login="{% url 'Daccount:login' %}" {% if user.is_authenticated %}data-authenticated{% endif %}>
+    <header class="cod-hero">
+        <div class="cod-shell cod-hero-inner">
+            <h1>خرید <span>سی‌پی</span> کالاف</h1>
+            <a class="cod-button cod-button-primary" href="#cod-products">مشاهدهٔ بسته‌ها <span aria-hidden="true"></span></a>
+        </div>
+    </header>
+    <div class="cod-breadcrumb">
+        <nav class="cod-shell" aria-label="مسیر صفحه">
+            <a href="{% url 'Dstore:store_home' %}">بازی‌ها</a>
+            <span aria-hidden="true">/</span>
+            <strong aria-current="page"><b dir="ltr" aria-hidden="true">M</b> کالاف دیوتی موبایل</strong>
+        </nav>
+    </div>
+    <section class="cod-shell cod-catalog" id="cod-products" aria-labelledby="cod-catalog-title">
+        <h2 class="cod-visually-hidden" id="cod-catalog-title">بسته‌ها و آفرهای کالاف دیوتی موبایل</h2>
+        <div class="cod-controls">
+            {% if compare_view %}<h1 class="cod-comparison-heading">مقایسهٔ بسته‌های سی‌پی کالاف</h1>{% endif %}
+            <form class="cod-search" role="search" data-cod-search>
+                <button aria-label="جست‌وجو" type="submit"><i aria-hidden="true"></i></button>
+                <input type="search" name="q" value="{{ query }}" placeholder="جست‌وجوی بسته‌ها…" aria-label="جست‌وجوی بسته‌ها">
+                {% if compare_view %}<input type="hidden" name="view" value="compare">{% endif %}
+            </form>
+            <div class="cod-filters" aria-label="فیلتر بسته‌ها" data-cod-filters hidden>
+                <button type="button" data-filter="all" aria-pressed="true">همه</button>
+                <button type="button" data-filter="cp" aria-pressed="false">بسته‌های سی‌پی</button>
+                <button type="button" data-filter="offers" aria-pressed="false">آفرها</button>
+            </div>
+            <a class="cod-button cod-mode-switch" href="{% if compare_view %}?q={{ query|urlencode }}#cod-products{% else %}?view=compare&amp;q={{ query|urlencode }}{% endif %}">
+                <span aria-hidden="true">⚖</span> {% if compare_view %}بازگشت به بسته‌ها{% else %}مقایسهٔ بسته‌ها{% endif %}
+            </a>
+        </div>
+        <div class="cod-catalog-layout">
+            <div>
+                <div class="cod-product-grid" data-cod-grid>
+                    {% for entry in catalogue %}
+                        {% include 'Dstore/_cod_card.html' %}
+                    {% endfor %}
+                </div>
+                <p class="cod-empty" role="status" data-cod-empty{% if has_matches %} hidden{% endif %}>بسته‌ای با این جست‌وجو پیدا نشد.</p>
+                <button class="cod-button cod-load-more" type="button" data-cod-more hidden>نمایش بسته‌های بیشتر</button>
+            </div>
+            {% include 'Dstore/_compare_panel.html' %}
+        </div>
+    </section>
+    {% include 'Dstore/_cod_order_drawer.html' %}
+    {{ opened_packages|json_script:"cod-opened-packages" }}
+</div>
+{% endblock %}

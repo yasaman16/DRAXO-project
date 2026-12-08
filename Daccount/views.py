@@ -4,6 +4,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from Dorder.models import Order
@@ -50,6 +51,7 @@ def edit_player_view(request):
     form = PlayerForm(request.POST, instance=request.user)
     if form.is_valid():
         player = form.save(commit=False)
+        player.player_avatar_color = form.cleaned_data['player_avatar_color']
         player.save(update_fields=PlayerForm.Meta.fields)
         return redirect('Daccount:profile')
     # ModelForm validation can change its instance even when the form is invalid.
@@ -60,12 +62,27 @@ def edit_player_view(request):
 @login_required
 def profile_view(request, player_form=None):
     orders = Order.objects.filter(user=request.user).exclude(status='cart').order_by('-created_at')
+    products_url = reverse('Dstore:store_home')
+    shop = request.GET.get('shop')
+    product_sections = {
+        'call-of-duty-mobile': 'cod-products',
+        'pubg-mobile': 'pubg-products',
+        'free-fire': 'fire-products',
+        'clash-royale': 'royale-products',
+    }
+    if shop in product_sections:
+        products_url = reverse(
+            'Dstore:category_detail', args=[shop], fragment=product_sections[shop],
+        )
     game = request.GET.get('game')
     choosing_game = game in PlayerGame.values
     if player_form is None:
         initial = {}
         if choosing_game and game != request.user.player_game:
-            initial = {'player_game': game, 'player_name': '', 'player_rank': '', 'player_avatar': ''}
+            initial = {
+                'player_game': game, 'player_name': '', 'player_rank': '',
+                'player_avatar': '', 'player_avatar_color': '',
+            }
         player_form = PlayerForm(instance=request.user, initial=initial)
     context = {
         'card_game': request.user.player_game,
@@ -73,6 +90,7 @@ def profile_view(request, player_form=None):
         'card_rank': request.user.display_rank,
         'card_rank_label': request.user.display_rank_label,
         'orders': orders,
+        'products_url': products_url,
         'player_form': player_form,
         'games': PlayerGame,
         'choosing_game': choosing_game,

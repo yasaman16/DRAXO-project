@@ -1,0 +1,44 @@
+<div class="draxo-avatar-picker" data-draxo-avatar-picker>
+    <div class="draxo-avatar-preview">
+        {% include 'Daccount/_player_avatar.html' with game=fields.player_game.value avatar=fields.preview_avatar color=fields.preview_color only %}
+        <button class="draxo-avatar-random" type="button" data-avatar-random hidden>آواتار تصادفی</button>
+    </div>
+    <div class="draxo-avatar-controls">
+        <fieldset>
+            <legend>{{ fields.player_avatar.label }}</legend>
+            {{ fields.player_avatar.errors }}
+            <div class="draxo-avatar-portraits">
+                {% for option in fields.player_avatar %}
+                    {% if option.data.value in fields.comic_avatar_values %}
+                        {% include 'Daccount/_avatar_option.html' with show_name=True %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% if fields.legacy_avatars %}
+                <details class="avatar-collection"{% if fields.preview_avatar not in fields.comic_avatar_values %} open{% endif %}>
+                    <summary>آواتارهای کلاسیک</summary>
+                    <div class="draxo-avatar-portraits">
+                        {% for option in fields.player_avatar %}
+                            {% if option.data.value and option.data.value not in fields.comic_avatar_values %}
+                                {% include 'Daccount/_avatar_option.html' %}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </details>
+            {% endif %}
+        </fieldset>
+        <fieldset>
+            <legend>{{ fields.player_avatar_color.label }}</legend>
+            {{ fields.player_avatar_color.errors }}
+            <div class="draxo-avatar-colors">
+                {% for option in fields.player_avatar_color %}
+                    <label class="draxo-avatar-option" data-avatar-color="{{ option.data.value }}" title="{{ option.choice_label }}">
+                        {{ option.tag }}
+                        <span class="draxo-color-swatch" aria-hidden="true"></span>
+                        <span class="draxo-hidden-label">{{ option.choice_label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+    </div>
+</div>

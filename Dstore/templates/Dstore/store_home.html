@@ -1,16 +1,12 @@
 {% extends 'Dpages/base.html' %}
-{% load static %}
 {% block title %}فروشگاه DRAXO{% endblock %}
 {% block content %}
-<section class="shell shop-page">
-    <header class="shop-heading shop-heading--storefront">
-        <img class="shop-storefront-art" src="{% static 'Dstore/art/draxo-store-banner.webp' %}" alt="" fetchpriority="high">
-        <div class="shop-hero-copy">
-            <h1>فروشگاه DRAXO</h1>
-            <p>بازی‌ات را انتخاب کن و بسته‌های موجود را ببین.</p>
-        </div>
+<section class="shell shop-page shop-storefront">
+    <header class="shop-storefront-heading">
+        <h1>فروشگاه DRAXO</h1>
+        <p>برای دیدن بسته‌ها، بازی‌ات را انتخاب کن.</p>
     </header>
-    {% include 'Dstore/_game_links.html' with featured=True %}
+    {% include 'Dstore/_game_links.html' %}
     {% if categories %}
         <h2 class="shop-section-title">دسته‌های دیگر</h2>
         <div class="shop-game-grid">

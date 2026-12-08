@@ -1,0 +1,64 @@
+{% extends store_base %}
+{% block title %}خرید جم {{ game_name }} | DRAXO SHOP{% endblock %}
+{% block content %}
+<div class="cod-store {{ store_class }}" data-cod-store data-currency="جم" {% if fire_order %}data-fire-store{% elif royale_order or clans_order %}data-supercell-store{% endif %}{% if clans_order %} data-page-size="8"{% endif %}
+     data-mode="{% if compare_view %}compare{% else %}catalog{% endif %}"
+     data-login="{% url 'Daccount:login' %}" {% if user.is_authenticated %}data-authenticated{% endif %}>
+    <header class="cod-hero">
+        <div class="cod-shell cod-hero-inner">
+            {% block gem_hero %}
+                <h1>خرید جم <span>{{ game_name }}</span></h1>
+                <a class="cod-button cod-button-primary" href="#{{ products_anchor }}">مشاهدهٔ بسته‌ها <span aria-hidden="true"></span></a>
+            {% endblock %}
+        </div>
+    </header>
+    <div class="cod-breadcrumb">
+        <nav class="cod-shell" aria-label="مسیر صفحه">
+            <a href="{% url 'Dstore:store_home' %}">بازی‌ها</a>
+            <span aria-hidden="true">/</span>
+            <strong aria-current="page">جم {{ game_name }}</strong>
+        </nav>
+    </div>
+    <section class="cod-shell cod-catalog" id="{{ products_anchor }}" aria-labelledby="gem-catalog-title">
+        <div class="cod-controls">
+            {% if compare_view %}
+                <h1 id="gem-catalog-title" class="cod-comparison-heading">مقایسهٔ بسته‌های {{ game_name }}</h1>
+            {% else %}
+                <h2 id="gem-catalog-title" class="cod-visually-hidden">بسته‌ها و آفرهای {{ game_name }}</h2>
+            {% endif %}
+            <form class="cod-search" role="search" data-cod-search>
+                <button aria-label="جست‌وجو" type="submit"><i aria-hidden="true"></i></button>
+                <input type="search" name="q" value="{{ query }}" placeholder="جست‌وجوی بسته‌های {{ game_name }}…" aria-label="جست‌وجوی بسته‌های {{ game_name }}">
+                {% if compare_view %}<input type="hidden" name="view" value="compare">{% endif %}
+            </form>
+            <div class="cod-filters" aria-label="فیلتر محصولات {{ game_name }}" data-cod-filters hidden>
+                <button type="button" data-filter="all" aria-pressed="true">همه</button>
+                {% for group, label in filters %}
+                    <button type="button" data-filter="{{ group }}" aria-pressed="false">{{ label }}</button>
+                {% endfor %}
+            </div>
+            <a class="cod-button cod-mode-switch" href="{% if compare_view %}?q={{ query|urlencode }}#{{ products_anchor }}{% else %}?view=compare&amp;q={{ query|urlencode }}{% endif %}">
+                <span aria-hidden="true">⚖</span> {% if compare_view %}بازگشت به بسته‌ها{% else %}مقایسهٔ بسته‌ها{% endif %}
+            </a>
+        </div>
+        <div class="cod-catalog-layout">
+            <div>
+                <div class="cod-product-grid" data-cod-grid>
+                    {% for entry in catalogue %}
+                        {% include 'Dstore/_cod_card.html' with fire_catalog=fire_order royale_catalog=royale_order clans_catalog=clans_order %}
+                    {% endfor %}
+                </div>
+                <p class="cod-empty" role="status" data-cod-empty{% if has_matches %} hidden{% endif %}>بسته‌ای با این جست‌وجو پیدا نشد.</p>
+                <button class="cod-button cod-load-more" type="button" data-cod-more hidden>نمایش بسته‌های بیشتر</button>
+                {% if clans_order and not compare_view %}
+                    <a class="cod-button cod-load-more" href="{% url 'Dstore:clans_skins' %}" data-skin-gallery-link>دیدن پوسته‌های بیشتر</a>
+                {% endif %}
+            </div>
+            {% include 'Dstore/_compare_panel.html' %}
+        </div>
+    </section>
+    {% block gem_store_help %}{% endblock %}
+    {% include 'Dstore/_cod_order_drawer.html' %}
+    {{ opened_packages|json_script:"cod-opened-packages" }}
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+.info-page {
+    --info-ink: #f5efff;
+    --info-muted: #c8bddb;
+    --info-surface: #191322;
+    --info-input: #100d18;
+    --info-edge: #5b4574;
+    --info-accent: #d3a6ff;
+    --info-error: #ff9aab;
+    color: var(--info-ink);
+    padding-block: clamp(1.25rem, 3vw, 2.5rem) 4rem;
+}
+
+[data-theme="light"] .info-page {
+    --info-ink: #211533;
+    --info-muted: #544764;
+    --info-surface: #fcf8ff;
+    --info-input: #fff;
+    --info-edge: #cdbce6;
+    --info-accent: #6225a4;
+    --info-error: #a71a37;
+}
+
+.info-intro, .info-panel {
+    border: 1px solid var(--info-edge);
+    border-radius: 1rem;
+    background: var(--info-surface);
+}
+
+.info-intro {
+    padding: clamp(1.35rem, 4vw, 3rem);
+    margin-block-end: 1rem;
+    background: radial-gradient(ellipse at 12% 0%, #823fde20, transparent 70%), var(--info-surface);
+}
+
+.info-intro h1 { font-size: clamp(1.8rem, 4vw, 3.25rem); }
+.info-intro p { max-inline-size: 41rem; }
+.info-page p { margin-block: .4rem .8rem; color: var(--info-muted); }
+.info-page .text-link { color: var(--info-accent); font-weight: 700; }
+.info-page :is(a, input, textarea, button):focus-visible {
+    outline: 2px solid var(--info-accent);
+    outline-offset: 3px;
+}
+
+.info-grid, .info-contact {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.info-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.info-grid .info-panel { height: 100%; }
+.info-contact { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.info-panel { padding: clamp(1rem, 3vw, 1.65rem); }
+.info-panel h2 { font-size: 1.18rem; }
+.info-form { display: grid; gap: .9rem; }
+.info-form label { display: block; margin-block-end: .3rem; font-weight: 700; }
+.info-form :is(input, textarea) {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: .5rem .7rem;
+    border: 1px solid var(--info-edge);
+    border-radius: .5rem;
+    background: var(--info-input);
+    color: inherit;
+    font: inherit;
+}
+.info-form textarea { resize: vertical; }
+.info-form .errorlist { color: var(--info-error); margin-block: .3rem; }
+.info-form button { justify-self: start; font-family: inherit; cursor: pointer; }
+
+@media (max-width: 46rem) {
+    .info-contact { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,42 @@
+{% load humanize %}
+<section class="cod-order-panel" aria-labelledby="cod-order-title">
+    <h1 id="cod-order-title"><i class="cod-icon-cart" aria-hidden="true"></i> {% if pubg_order %}خرید یوسی پابجی{% elif fire_order %}ثبت سفارش فری فایر{% elif royale_order %}ثبت سفارش کلش رویال{% elif currency %}ثبت سفارش سی‌پی{% else %}ثبت سفارش کالاف{% endif %}</h1>
+    <div class="cod-order-banner">
+        <img src="{{ image_url }}" alt="">
+        <h2>{{ package_title }}</h2>
+    </div>
+    {% if product.description %}<p class="cod-order-description">{{ product.description|linebreaksbr }}</p>{% endif %}
+    {% if product and user.is_authenticated %}
+        {% include 'Dstore/_cod_order_fields.html' with prefix='cod-order' can_order=True %}
+    {% else %}
+        {% include 'Dstore/_cod_order_fields.html' with prefix='cod-order' %}
+    {% endif %}
+</section>
+<aside class="cod-order-summary" aria-labelledby="cod-summary-title">
+    <div class="cod-order-panel">
+        <h2 id="cod-summary-title"><i class="cod-icon-cart" aria-hidden="true"></i> خلاصهٔ سفارش</h2>
+        <dl class="cod-summary-lines">
+            <div class="cod-summary-product">
+                <img src="{{ image_url }}" alt="">
+                <div><dt>{% if pubg_order %}یوسی پابجی{% elif fire_order %}فری فایر{% elif royale_order %}کلش رویال{% else %}کالاف دیوتی موبایل{% endif %}</dt><dd>{{ package_title }}</dd></div>
+            </div>
+            <div><dt>تعداد</dt><dd data-cod-summary-quantity>۱</dd></div>
+            <div><dt>روش تحویل</dt><dd>{% if royale_order %}سوپرسل آیدی{% elif gift_code %}کد گیفت{% else %}درون بازی{% endif %}</dd></div>
+            <div class="cod-summary-total"><dt>مبلغ قابل پرداخت</dt><dd><output for="cod-order-quantity" data-cod-total>{% if product %}{{ product.price|intcomma }}{% else %}—{% endif %} تومان</output></dd></div>
+        </dl>
+        {% if product %}
+            {% if user.is_authenticated %}
+                <button class="cod-button cod-button-primary cod-drawer-submit" type="submit">افزودن به سبد خرید</button>
+            {% else %}
+                <a class="cod-button cod-button-primary cod-drawer-submit" href="{% url 'Daccount:login' %}?next={{ request.path|urlencode }}">ورود و ادامهٔ خرید</a>
+            {% endif %}
+        {% else %}
+            <p class="cod-drawer-status">{% if unavailable %}این بسته فعلاً ناموجود است.{% else %}قیمت و موجودی این بسته هنوز ثبت نشده است.{% endif %}</p>
+            <button class="cod-button cod-button-primary cod-drawer-submit" type="button" disabled>ادامهٔ خرید</button>
+        {% endif %}
+    </div>
+    <details class="cod-order-help">
+        <summary>راهنمای سفارش</summary>
+        <p>{% if gift_code %}پس از دریافت کد، آن را در سامانهٔ رسمی فری فایر فعال کن.{% elif royale_order %}ایمیل متصل به سوپرسل آیدی و تعداد را وارد کن. در سبد خرید می‌توانی ایمیل مقصد و مبلغ نهایی را بازبینی کنی.{% else %}بسته و تعداد را بررسی کن و شناسهٔ عددی بازیکن را از پروفایل داخل بازی وارد کن.{% endif %}</p>
+    </details>
+</aside>

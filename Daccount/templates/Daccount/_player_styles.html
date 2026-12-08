@@ -174,66 +174,12 @@
     --panel-edge: color-mix(in srgb, var(--rank-glow) 42%, #262333);
     --panel-glow: color-mix(in srgb, var(--rank-glow) 20%, transparent);
 }
-.profile-page .player-dashboard .card {
-    position: relative;
-    color: #f6f0fa;
-    background:
-        radial-gradient(ellipse at top right, var(--panel-glow), transparent 66%),
-        linear-gradient(145deg, #1a1723, #101017 75%);
-    border: 1px solid var(--panel-edge);
-    box-shadow: inset 0 0 24px var(--panel-glow), 0 8px 26px #0007;
-}
-.player-dashboard .card::before {
-    content: '';
-    position: absolute;
-    inset-block-start: -1px;
-    inset-inline-start: 22px;
-    width: min(42%, 235px);
-    height: 2px;
-    background: linear-gradient(to left, var(--rank-color), transparent);
-    box-shadow: 0 0 12px var(--rank-glow);
-    pointer-events: none;
-}
-.profile-page .player-dashboard .card-title,
-.profile-page .player-dashboard .player-settings summary {
-    color: var(--rank-color);
-    text-shadow: 0 0 14px var(--panel-glow);
-}
-.profile-page .player-dashboard .card-title {
-    border-color: var(--panel-edge);
-}
-.player-dashboard .card-title::before {
-    content: '◆';
-    margin-inline-end: .65em;
-    font-size: .65em;
-    vertical-align: middle;
-    text-shadow: 0 0 12px var(--rank-glow);
-}
-.profile-page .player-dashboard .info-item {
-    background: #0c0b12a6;
-    border: 1px solid var(--panel-edge);
-    border-radius: 8px;
-    padding: 10px 14px;
-    color: #ded8e8;
-    overflow-wrap: anywhere;
-}
-.profile-page .player-dashboard .info-value,
-.profile-page .player-dashboard .empty-state { color: #f6f0fa; }
-.profile-page .player-dashboard .orders-table th { color: var(--rank-color); }
-.player-dashboard .orders-table th,
-.player-dashboard .orders-table td { border-color: var(--panel-edge); }
 .player-dashboard .player-form legend { color: var(--rank-color); }
 .player-dashboard .player-submit { background: var(--rank-color); color: #17131d; }
 .player-dashboard .orders-scroll { overflow-x: auto; }
 
 @media (max-width: 650px) {
     .player-signup .player-form { grid-template-columns: minmax(0, 1fr); }
-    .profile-page .player-dashboard .user-info-grid { grid-template-columns: minmax(0, 1fr); }
-    .profile-page .navbar { flex-wrap: wrap; gap: .75rem; padding-inline: 1rem; }
-    .profile-page .nav-actions { flex-wrap: wrap; min-inline-size: 0; gap: .6rem; }
-    .profile-page .nav-actions > span { overflow-wrap: anywhere; }
-    .profile-page .main-container { margin-block: 1.5rem; padding-inline: .75rem; }
-    .profile-page .card { padding: clamp(.85rem, 4vw, 1.5rem); }
 }
 @media (max-width: 450px) {
     .player-card-framed { min-height: 150px; padding: 49px 9% 25px; }

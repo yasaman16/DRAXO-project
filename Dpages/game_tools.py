@@ -3,6 +3,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 from django.utils.text import slugify
 
+from .battle_royale_gear import GUIDES, gear_directory
 from .codm_roster import ROSTER
 from .models import GameBuild
 from .royale_decks import ANALYSIS_CARDS, deck_catalog, deck_data
@@ -12,14 +13,32 @@ TOOLS = {
     'codm-loadouts': {
         'name': 'اتچمنت کالاف موبایل', 'game': 'CALL OF DUTY MOBILE',
         'art': 'Dpages/art/codm-gunsmith-skins.webp',
+        'tile_art': 'Dpages/art/spotlight-cod.webp',
+        'accent': 'cod',
         'description': 'لودات‌های مولتی‌پلیر و بتل رویال را پیدا کن و قطعه‌ها را به ترتیب گان‌اسمیت ببین.',
         'modes': (GameBuild.Mode.MULTIPLAYER, GameBuild.Mode.BATTLE_ROYALE),
     },
     'clash-decks': {
         'name': 'ترکیب‌های کلش رویال', 'game': 'CLASH ROYALE',
         'art': 'Dpages/art/clash-decks-poster.webp',
+        'tile_art': 'Dpages/art/spotlight-clash.webp',
+        'accent': 'clash',
         'description': 'دک‌ها را براساس کارت اصلی یا سبک بازی پیدا کن و نقش هر کارت را ببین.',
         'modes': (GameBuild.Mode.DECK,),
+    },
+    'pubg-attachments': {
+        'name': 'اتچمنت‌های پابجی موبایل', 'game': 'PUBG MOBILE',
+        'art': 'Dpages/art/pubg-banner.webp',
+        'tile_art': 'Dpages/art/spotlight-pubg.webp',
+        'accent': 'pubg',
+        'description': 'سلاح را انتخاب کن و قطعه‌های پیشنهادی را جایگاه‌به‌جایگاه ببین.',
+    },
+    'free-fire-attachments': {
+        'name': 'راهنمای تجهیزات فری فایر', 'game': 'FREE FIRE',
+        'art': 'Dpages/art/fire-anniversary.webp',
+        'tile_art': 'Dpages/art/spotlight-fire.webp',
+        'accent': 'fire',
+        'description': 'قطعه‌های رایج فری فایر و کاربردشان را برای سلاح‌های منتخب بررسی کن.',
     },
 }
 
@@ -90,6 +109,10 @@ def catalog(request, tool, slug=None):
     if tool not in TOOLS:
         raise Http404
     config = TOOLS[tool]
+    if tool in GUIDES:
+        if slug is not None:
+            raise Http404
+        return gear_directory(request, tool, config)
     if tool == 'codm-loadouts' and slug is None and not request.GET.get('mode'):
         return codm_directory(request)
     published = GameBuild.objects.filter(published=True, mode__in=config['modes'])

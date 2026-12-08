@@ -1,0 +1,32 @@
+{% extends 'Dsupport/_ticket_base.html' %}
+{% load static %}
+{% block title %}{{ ticket.subject }} | پشتیبانی DRAXO{% endblock %}
+{% block styles %}
+    {{ block.super }}
+    <script defer src="{% static 'Dsupport/tickets.js' %}?v=1"></script>
+{% endblock %}
+{% block content %}
+<section class="shell info-page" aria-labelledby="ticket-title">
+    <header class="info-intro ticket-heading">
+        <a href="{% url 'Dsupport:tickets' %}" class="text-link">بازگشت به تیکت‌های من</a>
+        <p>تیکت <bdi>#{{ ticket.pk }}</bdi></p>
+        <h1 id="ticket-title">{{ ticket.subject }}</h1>
+    </header>
+    <div class="ticket-thread" data-ticket-thread>
+        {% include 'Dsupport/_conversation.html' %}
+        {% if ticket.status != 'closed' %}
+            <form method="post" class="info-panel info-form" aria-label="ارسال پیام" data-ticket-reply>
+                {% csrf_token %}
+                {{ form.as_div }}
+                <button type="submit" class="button button-primary">ارسال به پشتیبان</button>
+            </form>
+            {% if ticket.status != 'waiting' %}
+                <form method="post" class="ticket-handoff" data-ticket-handoff>
+                    {% csrf_token %}
+                    <button class="button" type="submit" name="action" value="staff">درخواست پشتیبان انسانی</button>
+                </form>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

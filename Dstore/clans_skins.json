@@ -1,72 +1,83 @@
 [
   {
+    "slug": "wolf-king",
+    "hero": "king",
+    "title": "شاه گرگ",
+    "name": "Wolf King",
+    "art": "Dstore/art/clans-skin-renders/wolf-king.webp",
+    "art_source": "https://gamogift.com/coc-skins/assets/img/show-winterhunt-bk.webp?v=7",
+    "description": "شاه گرگ با تاج طلایی، چشمان زرد درخشان و پنجه‌های استخوانی، پادشاه بربر را به گرگی یخ‌زده تبدیل می‌کند."
+  },
+  {
     "slug": "titan-king",
     "hero": "king",
     "title": "شاه تایتان",
     "name": "Titan King",
-    "art": "Dstore/art/clans-gallery/titan-king.webp",
-    "art_wide": true,
-    "description": "زره مکانیکی طلایی با شانه‌های سرخ و چکش بزرگ، ظاهر شاه تایتان را شکل می‌دهد."
+    "art": "Dstore/art/clans-skin-renders/titan-king-clear.webp",
+    "description": "زره مکانیکی طلایی با شانه‌های سرخ و چکش بزرگ، ظاهر شاه تایتان را شکل می‌دهد.",
+    "theme": "زره مکانیکی تایتان"
   },
   {
     "slug": "berserker-king",
     "hero": "king",
     "title": "شاه برزرکر",
     "name": "Berserker King",
-    "art": "Dstore/art/clans-gallery/berserker-king.webp",
-    "art_wide": true,
-    "description": "شاه برزرکر با کلاه‌خود آهنی، شال قرمز و شمشیر بزرگ شعله‌ور نمایش داده می‌شود."
+    "art": "Dstore/art/clans-skin-renders/berserker-king.webp",
+    "description": "شاه برزرکر با کلاه‌خود آهنی، شال قرمز و شمشیر بزرگ شعله‌ور نمایش داده می‌شود.",
+    "art_source": "https://www.clashmetic.com/images/skins/king/Skin_BK_Berserker.webp"
   },
   {
     "slug": "cody-rhodes",
     "hero": "king",
     "title": "کودی رودز",
     "name": "Cody Rhodes",
-    "art": "Dstore/art/clans-gallery/cody-rhodes.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/cody-rhodes-clear.webp",
+    "description": "این پوسته از کودی رودز، کشتی‌گیر WWE، الهام گرفته است. کت بلند سفید با سرشانه‌های طلایی و شلوار آبی تیره از جزئیات شاخص آن هستند.",
+    "theme": "همکاری کلش آف کلنز با WWE"
   },
   {
     "slug": "titan-queen",
     "hero": "queen",
     "title": "ملکه تایتان",
     "name": "Titan Queen",
-    "art": "Dstore/art/clans-gallery/titan-queen.webp",
-    "art_wide": true,
-    "description": "ملکهٔ تایتان کلاه‌خود طلایی و زره مکانیکی سبز تیره دارد."
+    "art": "Dstore/art/clans-skin-renders/titan-queen-clear.webp",
+    "description": "ملکهٔ تایتان کلاه‌خود طلایی و زره مکانیکی سبز تیره دارد.",
+    "theme": "زره مکانیکی تایتان"
   },
   {
     "slug": "titan-prince",
     "hero": "prince",
     "title": "شاهزاده تایتان",
     "name": "Titan Prince",
-    "art": "Dstore/art/clans-gallery/titan-prince.webp",
-    "art_wide": true,
-    "description": "شاهزادهٔ تایتان با زره آبی و بنفش و مشت‌های مکانیکی بزرگ دیده می‌شود."
+    "art": "Dstore/art/clans-skin-renders/titan-prince-clear.webp",
+    "description": "شاهزادهٔ تایتان با زره آبی و بنفش و مشت‌های مکانیکی بزرگ دیده می‌شود.",
+    "theme": "زره مکانیکی تایتان"
   },
   {
     "slug": "titan-duke",
     "hero": "duke",
     "title": "دوک تایتان",
     "name": "Titan Duke",
-    "art": "Dstore/art/clans-gallery/titan-duke.webp",
-    "art_wide": true,
-    "description": "دوک تایتان با بدنهٔ مکانیکی سرخ، بال‌های تیغه‌دار و پنجهٔ درخشان نمایش داده می‌شود."
+    "art": "Dstore/art/clans-skin-renders/titan-duke-clear.webp",
+    "description": "دوک تایتان با بدنهٔ مکانیکی سرخ، بال‌های تیغه‌دار و پنجهٔ درخشان نمایش داده می‌شود.",
+    "theme": "زره مکانیکی تایتان"
   },
   {
     "slug": "awakened-king",
     "hero": "king",
     "title": "پادشاه هوشیار",
     "name": "Awakened King",
-    "art": "Dstore/art/clans-gallery/awakened-king.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/awakened-king.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/king/Skin_BK_Awakened.webp",
+    "description": "زره خزدار، شاخ‌های بزرگ و شمشیر آبی درخشان به پادشاه هوشیار حال‌وهوای جنگجویان سرزمین‌های یخ‌زده می‌دهند."
   },
   {
     "slug": "savage-king",
     "hero": "king",
     "title": "شاه وحشی",
     "name": "Savage King",
-    "art": "Dstore/art/clans-gallery/savage-king.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/savage-king-clear.webp",
+    "description": "یال سرخ، شاخ‌های بلند و شکاف‌های گداخته روی بازو و تیغه، ظاهر آتشین شاه وحشی را می‌سازند."
   },
   {
     "slug": "elven-archer",
@@ -74,106 +85,112 @@
     "title": "کماندار الفی",
     "name": "Elven Archer",
     "art": "Dstore/art/clans-gallery/elven-archer.webp",
-    "art_wide": true
+    "art_wide": true,
+    "description": "این پوستهٔ ملکه کماندار زره سبز با نقش‌ونگار طلایی، گوش‌های نوک‌تیز و کمان بلند جنگلی دارد."
   },
   {
     "slug": "medusa-queen",
     "hero": "queen",
     "title": "ملکه مدوسا",
     "name": "Medusa Queen",
-    "art": "Dstore/art/clans-gallery/medusa-queen.webp",
-    "art_wide": true,
-    "description": "این نسخه از ملکه با موهای مارمانند و طراحی سبز و بنفش از مدوسا الهام گرفته است."
+    "art": "Dstore/art/clans-skin-renders/medusa-queen.webp",
+    "description": "این نسخه از ملکه با موهای مارمانند و طراحی سبز و بنفش از مدوسا الهام گرفته است.",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Medusa.webp"
   },
   {
     "slug": "blizzard-queen",
     "hero": "queen",
     "title": "ملکه کولاک",
     "name": "Blizzard Queen",
-    "art": "Dstore/art/clans-gallery/blizzard-queen.webp",
-    "art_wide": true,
-    "description": "ملکهٔ کولاک با تاج یخی، لباس آبی‌وسفید و کمان یخ‌زده نمایش داده می‌شود."
+    "art": "Dstore/art/clans-skin-renders/blizzard-queen.webp",
+    "description": "ملکهٔ کولاک با تاج یخی، لباس آبی‌وسفید و کمان یخ‌زده نمایش داده می‌شود.",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Blizzard.webp"
   },
   {
     "slug": "eternal-warden",
     "hero": "warden",
     "title": "نگهبان ابدی",
     "name": "Eternal Warden",
-    "art": "Dstore/art/clans-gallery/eternal-warden.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/eternal-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Eternal.webp",
+    "description": "صورت استخوانی، ردای بنفش و حلقهٔ خاردار دور سر، نگهبان ابدی را از دیگر پوسته‌های نگهبان بزرگ متمایز می‌کنند."
   },
   {
     "slug": "spider-warden",
     "hero": "warden",
     "title": "نگهبان عنکبوتی",
     "name": "Spider Warden",
-    "art": "Dstore/art/clans-gallery/spider-warden.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/spider-warden-clear.webp",
+    "description": "پاهای بندبند، چند چشم نارنجی و عصایی با گوی درخشان، ظاهر عنکبوتی نگهبان بزرگ را می‌سازند."
   },
   {
     "slug": "titan-champion",
     "hero": "champion",
     "title": "قهرمان تایتان",
     "name": "Titan Champion",
-    "art": "Dstore/art/clans-gallery/titan-champion.webp",
-    "art_wide": true,
-    "description": "قهرمان تایتان زره مکانیکی نارنجی و آبی، سپر گرد و تیغهٔ بلند دارد."
+    "art": "Dstore/art/clans-skin-renders/titan-champion-clear.webp",
+    "description": "قهرمان تایتان زره مکانیکی نارنجی و آبی، سپر گرد و تیغهٔ بلند دارد.",
+    "theme": "زره مکانیکی تایتان"
   },
   {
     "slug": "cursed-champion",
     "hero": "champion",
     "title": "قهرمان نفرین‌شده",
     "name": "Cursed Champion",
-    "art": "Dstore/art/clans-gallery/cursed-champion.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/cursed-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Cursed.webp",
+    "description": "قهرمان نفرین‌شده با چهرهٔ طیفی، ردای تیره و سپری نورانی با جلوهٔ سبزآبی دیده می‌شود."
   },
   {
     "slug": "nightmare-prince",
     "hero": "prince",
     "title": "شاهزاده کابوس",
     "name": "Nightmare Prince",
-    "art": "Dstore/art/clans-gallery/nightmare-prince.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/nightmare-prince.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_Nightmare.webp",
+    "description": "بال‌های کشیده با غشای طلایی، شاخ‌های تیره و نور آبی صورت و پنجه‌ها به شاهزاده ظاهری اژدهاگونه می‌دهند."
   },
   {
     "slug": "behemoth-duke",
     "hero": "duke",
     "title": "دوک بهیموث",
     "name": "Behemoth Duke",
-    "art": "Dstore/art/clans-gallery/behemoth-duke.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/behemoth-duke-clear.webp",
+    "description": "بال‌های سرخ، شاخ‌های خمیده و پنجه‌های گداخته ظاهر آتشفشانی دوک بهیموث را شکل می‌دهند."
   },
   {
     "slug": "undertaker-warden",
     "hero": "warden",
     "title": "نگهبان آندرتیکر",
     "name": "Undertaker Warden",
-    "art": "Dstore/art/clans-gallery/undertaker-warden.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/undertaker-warden-clear.webp",
+    "description": "این پوسته با دستمال سر قرمز، جلیقهٔ مشکی و عصای استخوانی از کشتی‌گیر WWE، آندرتیکر، الهام گرفته است.",
+    "theme": "همکاری کلش آف کلنز با WWE"
   },
   {
     "slug": "grand-mage",
     "hero": "warden",
     "title": "ساحر بزرگ",
     "name": "Grand Mage",
-    "art": "Dstore/art/clans-gallery/grand-mage.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/grand-mage-clear.webp",
+    "description": "چشمان بنفش زیر کلاه، ردای بلند با حاشیهٔ طلایی، کتاب و عصای بلورین، نگهبان را به شکل یک جادوگر نشان می‌دهند."
   },
   {
     "slug": "poseidon-warden",
     "hero": "warden",
     "title": "نگهبان پوسایدن",
     "name": "Poseidon Warden",
-    "art": "Dstore/art/clans-gallery/poseidon-warden.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/poseidon-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Poseidon.webp",
+    "description": "این پوسته از پوسایدن، ایزد دریای اساطیر یونان، الهام گرفته است. سه‌شاخهٔ طلایی و ردای بنفش از جزئیات شاخص آن هستند."
   },
   {
     "slug": "terror-champion",
     "hero": "champion",
     "title": "قهرمان وحشت",
     "name": "Terror Champion",
-    "art": "Dstore/art/clans-gallery/terror-champion.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/terror-champion-clear.webp",
+    "description": "قهرمان وحشت با چهرهٔ سبزآبی، شنل سیاه و جمجمه‌ای با چشمان گداخته ظاهر می‌شود."
   },
   {
     "slug": "iyo-sky-champion",
@@ -181,69 +198,78 @@
     "title": "قهرمان اسکای",
     "name": "IYO SKY Champion",
     "art": "Dstore/art/clans-gallery/iyo-sky-champion.webp",
-    "art_wide": true
+    "art_wide": true,
+    "description": "این پوسته از آیو اسکای، کشتی‌گیر WWE، الهام گرفته است. لباس سرخ‌ومشکی، سپر مستطیلی و نیزهٔ بلند ظاهر آن را کامل می‌کنند.",
+    "theme": "همکاری کلش آف کلنز با WWE"
   },
   {
     "slug": "hades-champion",
     "hero": "champion",
     "title": "قهرمان هاداس",
     "name": "Hades Champion",
-    "art": "Dstore/art/clans-gallery/hades-champion.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/hades-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Hades.webp",
+    "description": "قهرمان هاداس با ردای تیره و شعله‌های سبز طراحی شده و از فرمانروای جهان زیرین در اساطیر یونان الهام می‌گیرد."
   },
   {
     "slug": "amber-half-time-champion",
     "hero": "champion",
     "title": "قهرمان کهربایی بین دو نیمه",
     "name": "Amber Half Time Champion",
-    "art": "Dstore/art/clans-gallery/amber-half-time-champion.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/amber-half-time-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/Hero_Icon.webp",
+    "description": "قهرمان کهربایی در کنار پیکره‌ای طلایی با طراحی ورزشی و کلاه‌خود دیده می‌شود."
   },
   {
     "slug": "nasty-prince",
     "hero": "prince",
     "title": "شاهزاده بدجنس",
     "name": "Nasty Prince",
-    "art": "Dstore/art/clans-gallery/nasty-prince.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/nasty-prince-clear.webp",
+    "description": "بال‌های سوراخ‌دار، چشم‌های نارنجی درخشان و فانوس زنجیردار به شاهزاده بدجنس ظاهر هالووینی می‌دهند."
   },
   {
     "slug": "midas-prince",
     "hero": "prince",
     "title": "شاهزاده میداس",
     "name": "Midas Prince",
-    "art": "Dstore/art/clans-gallery/midas-prince.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/midas-prince.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_Midas.webp",
+    "description": "زره تیره، بال‌های طلایی و تزئینات براق ظاهر شاهزاده میداس را شکل می‌دهند."
   },
   {
     "slug": "duke-kane",
     "hero": "duke",
     "title": "دوک کین",
     "name": "Duke Kane",
-    "art": "Dstore/art/clans-gallery/duke-kane.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/duke-kane-clear.webp",
+    "description": "ماسک سرخ‌ومشکی، بال‌های خفاشی و زنجیر طلایی این پوسته از کین، کشتی‌گیر WWE، الهام گرفته‌اند.",
+    "theme": "همکاری کلش آف کلنز با WWE"
   },
   {
     "slug": "hydra-duke",
     "hero": "duke",
     "title": "دوک هایدرا",
     "name": "Hydra Duke",
-    "art": "Dstore/art/clans-gallery/hydra-duke.webp",
-    "art_wide": true
+    "art": "Dstore/art/clans-skin-renders/hydra-duke.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/duke/Skin_DD_Hydra.webp",
+    "description": "سه سر اژدهایی، بال‌های تیره و زره فلزی طرح دوک هایدرا را از هیولای چندسر اساطیر یونان می‌گیرند."
   },
   {
     "slug": "king-141596",
     "hero": "king",
     "title": "Clash-A-Rama King",
     "name": "Clash A Rama King",
-    "art": "Dstore/art/clans-renders/king-141596.webp"
+    "art": "Dstore/art/clans-renders/king-141596.webp",
+    "description": "تاج و سپر پادشاه با خطوط ضخیم و رنگ‌های تخت به سبک کارتونی Clash-A-Rama طراحی شده‌اند."
   },
   {
     "slug": "king-137257",
     "hero": "king",
     "title": "قصاب بربر",
     "name": "Barbarian Butcher",
-    "art": "Dstore/art/clans-renders/king-137257.webp"
+    "art": "Dstore/art/clans-renders/king-137257.webp",
+    "description": "کت‌وشلوار خاکستری، کلاه لبه‌دار و ساطور بزرگ جای زره و شمشیر همیشگی را در ظاهر قصاب بربر می‌گیرند."
   },
   {
     "slug": "king-111228",
@@ -251,7 +277,8 @@
     "title": "شاه شطرنج",
     "name": "Chess King",
     "art": "Dstore/art/clans-renders/king-111228.webp",
-    "preview_art": "Dstore/art/clans-gallery/chess-king-preview.webp"
+    "preview_art": "Dstore/art/clans-gallery/chess-king-preview.webp",
+    "description": "تاج طلایی، شنل تیره و پایهٔ گرد، ظاهر این پادشاه را شبیه مهرهٔ شاه شطرنج می‌کنند."
   },
   {
     "slug": "king-111229",
@@ -259,56 +286,64 @@
     "title": "شاه شبح",
     "name": "Ghost King",
     "art": "Dstore/art/clans-renders/king-111229.webp",
-    "preview_art": "Dstore/art/clans-gallery/ghost-king-preview.webp"
+    "preview_art": "Dstore/art/clans-gallery/ghost-king-preview.webp",
+    "description": "زره تیره همراه با شعله و مه آبی، ظاهر شبح‌مانند پادشاه را می‌سازد."
   },
   {
     "slug": "king-90148",
     "hero": "king",
     "title": "پادشاه نقاش",
     "name": "Painter King",
-    "art": "Dstore/art/clans-renders/king-90148.webp"
+    "art": "Dstore/art/clans-renders/king-90148.webp",
+    "description": "کلاه و لباس لکه‌دار و قلم‌موی پهن، ظاهر پادشاه نقاش را شکل می‌دهند."
   },
   {
     "slug": "king-90149",
     "hero": "king",
     "title": "پادشاه آینده",
     "name": "Future King",
-    "art": "Dstore/art/clans-renders/king-90149.webp"
+    "art": "Dstore/art/clans-renders/king-90149.webp",
+    "description": "زره حجیم و قطعات نورانی آبی و سرخ، طرح علمی‌تخیلی پادشاه آینده را برجسته می‌کنند."
   },
   {
     "slug": "king-19688",
     "hero": "king",
     "title": "پادشاه تابستان",
     "name": "Summer King",
-    "art": "Dstore/art/clans-renders/king-19688.webp"
+    "art": "Dstore/art/clans-renders/king-19688.webp",
+    "description": "تختهٔ نارنجی موج‌سواری و پوشش ساحلی به پادشاه حال‌وهوای تابستانی می‌دهند."
   },
   {
     "slug": "king-19689",
     "hero": "king",
     "title": "پادشاه جادویی",
     "name": "Magic King",
-    "art": "Dstore/art/clans-renders/king-19689.webp"
+    "art": "Dstore/art/clans-renders/king-19689.webp",
+    "description": "شمشیر آبی درخشان و پوشش سبز و طلایی، ظاهر جادویی پادشاه را شکل می‌دهند."
   },
   {
     "slug": "king-19690",
     "hero": "king",
     "title": "پادشاه جنگجو",
     "name": "Warrior King",
-    "art": "Dstore/art/clans-renders/king-19690.webp"
+    "art": "Dstore/art/clans-renders/king-19690.webp",
+    "description": "شمشیر بلند، شنل سرخ و زره با جزئیات طلایی ظاهر کلاسیک یک جنگجو را به پادشاه می‌دهند."
   },
   {
     "slug": "king-19691",
     "hero": "king",
     "title": "پادشاه ضرب آهنگ",
     "name": "Beat King",
-    "art": "Dstore/art/clans-renders/king-19691.webp"
+    "art": "Dstore/art/clans-renders/king-19691.webp",
+    "description": "گیتار نورانی و پوشش بنفش و آبی، طرح موسیقی‌محور این پادشاه را می‌سازند."
   },
   {
     "slug": "king-19692",
     "hero": "king",
     "title": "پادشاه قهرمان",
     "name": "Champion King",
-    "art": "Dstore/art/clans-renders/king-19692.webp"
+    "art": "Dstore/art/clans-renders/king-19692.webp",
+    "description": "پادشاه در زره تیره با قطعات طلایی و سلاحی با نوک درخشان نمایش داده می‌شود."
   },
   {
     "slug": "king-19693",
@@ -330,252 +365,390 @@
     "slug": "king-146553",
     "hero": "king",
     "title": "پادشاه افسانه ای",
-    "name": "Legendary King"
+    "name": "Legendary King",
+    "art": "Dstore/art/clans-skin-renders/king-146553.webp",
+    "art_source": "https://gamogift.com/wp-content/uploads/2025/10/پوسته-پادشاه-افسانه-ای.jpg",
+    "art_opaque": true,
+    "description": "این پوسته پادشاه را با کلاه‌خود فلزی، شال قرمز و شمشیری بزرگ به شکل یک جنگجوی زره‌پوش نشان می‌دهد."
   },
   {
     "slug": "king-137256",
-    "hero": "king",
+    "hero": "prince",
     "title": "پلیس مینیون",
-    "name": "Minion Cop"
+    "name": "Minion Cop",
+    "art": "Dstore/art/clans-skin-renders/king-137256.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_Cop.webp",
+    "description": "لباس پلیس، کلاه‌خود تیره و بال‌های خفاشی، طراحی پلیس مینیون را شکل می‌دهند."
   },
   {
     "slug": "king-127167",
-    "hero": "king",
+    "hero": "prince",
     "title": "ژنرال مینیون",
-    "name": "Minion General"
+    "name": "Minion General",
+    "art": "Dstore/art/clans-skin-renders/king-127167.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_General.webp",
+    "description": "این پوسته مینیون را با لباس نظامی، شنل بنفش و رنگ‌های سبزآبی نشان می‌دهد."
   },
   {
     "slug": "king-119078",
     "hero": "king",
     "title": "کینگ آتش",
-    "name": "Fire King"
+    "name": "Fire King",
+    "art": "Dstore/art/clans-skin-renders/king-119078.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/king/Skin_BK_Fire.webp",
+    "description": "شعله‌های نارنجی در دست و روی زره تیره، ظاهر گداختهٔ این پادشاه را برجسته می‌کنند."
   },
   {
     "slug": "king-113988",
     "hero": "king",
     "title": "پادشاه ربات",
-    "name": "Robo King"
+    "name": "Robo King",
+    "art": "Dstore/art/clans-skin-renders/king-113988.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/king/Skin_BK_Robo.webp",
+    "description": "بدنهٔ چهارگوش نارنجی، قطعات فلزی و نمایشگر صورت، ظاهر پادشاه ربات را می‌سازند."
   },
   {
     "slug": "warden-146555",
     "hero": "warden",
     "title": "نگهبان افسانه ای",
-    "name": "Legendary Warden"
+    "name": "Legendary Warden",
+    "art": "Dstore/art/clans-skin-renders/warden-146555.webp",
+    "art_source": "https://gamogift.com/wp-content/uploads/2025/10/پوسته-نگهبان-افسانه-ای.jpg",
+    "art_opaque": true,
+    "description": "این نگهبان با نقاب استخوانی، ردای بنفش بلند و حلقه‌ای از استخوان‌های خاردار دیده می‌شود."
   },
   {
     "slug": "champion-148170",
-    "hero": "champion",
+    "hero": "queen",
     "title": "fury queen",
-    "name": "Fury Queen"
+    "name": "Fury Queen",
+    "art": "Dstore/art/clans-skin-renders/champion-148170.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Fury.webp",
+    "description": "کمان، زره چوبی و پارچه‌های سرخ، ظاهر جنگلی ملکهٔ خشم را می‌سازند."
   },
   {
     "slug": "champion-148171",
-    "hero": "champion",
+    "hero": "prince",
     "title": "armored prince",
-    "name": "Armored Prince"
+    "name": "Armored Prince",
+    "art": "Dstore/art/clans-skin-renders/champion-148171.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_Armored.webp",
+    "description": "زره فلزی حجیم با قطعات سبزآبی، ظاهر شاهزاده را شبیه شوالیه‌ای پرنده می‌کند."
   },
   {
     "slug": "champion-146557",
-    "hero": "champion",
+    "hero": "prince",
     "title": "قهرمان افسانه ای",
-    "name": "Cosmic Prince"
+    "name": "Cosmic Prince",
+    "art": "Dstore/art/clans-skin-renders/champion-146557.webp",
+    "art_source": "https://gamogift.com/wp-content/uploads/2025/10/1404-07-19-13.32.03.jpg",
+    "art_opaque": true,
+    "description": "چشمان بنفش، شاخ‌های آبی تیره و بال‌های اژدهایی، ظاهر شاهزادهٔ کیهانی را می‌سازند."
   },
   {
     "slug": "heart-hunter-queen",
     "hero": "queen",
     "title": "ملکه شکارچی قلب",
-    "name": "Heart Hunter Queen"
+    "name": "Heart Hunter Queen",
+    "art": "Dstore/art/clans-skin-renders/heart-hunter-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_HeartHunter.webp",
+    "description": "لباس صورتی و قرمز و سلاحی با نقش قلب ظاهر ملکه شکارچی قلب را می‌سازند."
   },
   {
     "slug": "fire-queen",
     "hero": "queen",
     "title": "ملکه آتش",
-    "name": "Fire Queen"
+    "name": "Fire Queen",
+    "art": "Dstore/art/clans-skin-renders/fire-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Fire.webp",
+    "description": "پوشش تیره و سلاحی با بخش‌های گداختهٔ زرد و نارنجی شاخصه‌های ملکه آتش‌اند."
   },
   {
     "slug": "justice-queen",
     "hero": "queen",
     "title": "ملکه عدالت",
-    "name": "Justice Queen"
+    "name": "Justice Queen",
+    "art": "Dstore/art/clans-skin-renders/justice-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Justice.webp",
+    "description": "تاج طلایی، شنل بلند و زره تیره ظاهر تشریفاتی ملکه عدالت را شکل می‌دهند."
   },
   {
     "slug": "queen-fatale",
     "hero": "queen",
     "title": "ملکه مرگبار",
-    "name": "Queen Fatale"
+    "name": "Queen Fatale",
+    "art": "Dstore/art/clans-skin-renders/queen-fatale.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Fatale.webp",
+    "description": "لباس بلند تیره و طراحی سیاه‌وسفید، ظاهر سینمایی کلاسیک این ملکه را می‌سازند."
   },
   {
     "slug": "p-e-q-q-a-queen",
     "hero": "queen",
     "title": "ملکه P.E.Q.Q.A",
-    "name": "P.E.Q.Q.A Queen"
+    "name": "P.E.Q.Q.A Queen",
+    "art": "Dstore/art/clans-skin-renders/p-e-q-q-a-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Peqqa.png",
+    "description": "کلاه‌خود شاخ‌دار و زره پوشیدهٔ بنفش، طراحی ملکه را به سبک پکا تغییر می‌دهند."
   },
   {
     "slug": "clash-a-rama-queen",
     "hero": "queen",
     "title": "Clash-A-Rama ملکه",
-    "name": "Clash-A-Rama Queen"
+    "name": "Clash-A-Rama Queen",
+    "art": "Dstore/art/clans-skin-renders/clash-a-rama-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_ClashARama.webp",
+    "description": "تاج طلایی و کمان ملکه با خطوط تخت و حالت کارتونی سری Clash-A-Rama به تصویر کشیده شده‌اند."
   },
   {
     "slug": "future-queen",
     "hero": "queen",
     "title": "ملکه آینده",
-    "name": "Future Queen"
+    "name": "Future Queen",
+    "art": "Dstore/art/clans-skin-renders/future-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Future.webp",
+    "description": "عینک و قطعات صورتی درخشان کنار زره تیره و سلاح پیشرفته، ظاهر آینده‌نگر ملکه را می‌سازند."
   },
   {
     "slug": "dark-ages-queen",
     "hero": "queen",
     "title": "ملکه دوران تاریک",
-    "name": "Dark Ages Queen"
+    "name": "Dark Ages Queen",
+    "art": "Dstore/art/clans-skin-renders/dark-ages-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_DarkAges.webp",
+    "description": "شنل آبی، تاج فلزی و سلاح چوبی و فلزی، ظاهر قرون‌وسطایی ملکه را شکل می‌دهند."
   },
   {
     "slug": "painter-queen",
     "hero": "queen",
     "title": "ملکه نقاش",
-    "name": "Painter Queen"
+    "name": "Painter Queen",
+    "art": "Dstore/art/clans-skin-renders/painter-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Painter.webp",
+    "description": "رنگ‌های سبز و نارنجی و رد رنگ روی سلاح، طرح ملکه نقاش را کامل می‌کنند."
   },
   {
     "slug": "pixel-queen",
     "hero": "queen",
     "title": "ملکه پیکسلی",
-    "name": "Pixel Queen"
+    "name": "Pixel Queen",
+    "art": "Dstore/art/clans-skin-renders/pixel-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Pixel.webp",
+    "description": "تاج زرد، شنل سرخ و کمان با شکل‌های مکعبی، یادآور بازی‌های پیکسلی هستند."
   },
   {
     "slug": "magic-queen",
     "hero": "queen",
     "title": "ملکه جادویی",
-    "name": "Magic Queen"
+    "name": "Magic Queen",
+    "art": "Dstore/art/clans-skin-renders/magic-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Magic.webp",
+    "description": "تاج بلند روشن و کمانی با نور آبی از جزئیات ظاهر جادویی این ملکه‌اند."
   },
   {
     "slug": "champion-queen",
     "hero": "queen",
     "title": "ملکه قهرمان",
-    "name": "Champion Queen"
+    "name": "Champion Queen",
+    "art": "Dstore/art/clans-skin-renders/champion-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Champion.webp",
+    "description": "تاج نوک‌تیز، زره طلایی و کمان دارای جزئیات بنفش به ملکه ظاهر قهرمانی می‌دهند."
   },
   {
     "slug": "warrior-queen",
     "hero": "queen",
     "title": "ملکه مبارز",
-    "name": "Warrior Queen"
+    "name": "Warrior Queen",
+    "art": "Dstore/art/clans-skin-renders/warrior-queen.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/queen/Skin_AQ_Warrior.webp",
+    "description": "زره طلایی و سرخ و کمان بلند ظاهر جنگجوی ملکه را می‌سازند."
   },
   {
     "slug": "jetpack-warden",
     "hero": "warden",
     "title": "نگهبان جت پک",
-    "name": "Jetpack Warden"
+    "name": "Jetpack Warden",
+    "art": "Dstore/art/clans-skin-renders/jetpack-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Jetpack.webp",
+    "description": "قطعات مکانیکی و رنگ‌های بنفش و فیروزه‌ای، طرح فضایی نگهبان جت‌پک را شکل می‌دهند."
   },
   {
     "slug": "snake-prince",
-    "hero": "warden",
+    "hero": "prince",
     "title": "شاهزاده مار",
-    "name": "Snake Prince"
+    "name": "Snake Prince",
+    "art": "Dstore/art/clans-skin-renders/snake-prince.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_Snake.webp",
+    "description": "نقاب روشن و عصایی با جزئیات سبز به این شاهزاده ظاهری الهام‌گرفته از مار می‌دهند."
   },
   {
     "slug": "shadow-warden",
     "hero": "warden",
     "title": "نگهبان سایه",
-    "name": "Shadow Warden"
+    "name": "Shadow Warden",
+    "art": "Dstore/art/clans-skin-renders/shadow-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Shadow.webp",
+    "description": "ردای تیره، جزئیات طلایی و نور بنفش عصا از نشانه‌های نگهبان سایه‌اند."
   },
   {
     "slug": "ghost-warden",
     "hero": "warden",
     "title": "نگهبان شبح",
-    "name": "Ghost Warden"
+    "name": "Ghost Warden",
+    "art": "Dstore/art/clans-skin-renders/ghost-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Ghost.webp",
+    "description": "بدن نیمه‌شفاف آبی، عصای روشن و مه اطراف پاها، ظاهر شبح‌مانند نگهبان را نشان می‌دهند."
   },
   {
     "slug": "goblin-warden",
     "hero": "warden",
     "title": "نگهبان گابلین",
-    "name": "Goblin Warden"
+    "name": "Goblin Warden",
+    "art": "Dstore/art/clans-skin-renders/goblin-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Goblin.webp",
+    "description": "چهرهٔ سبز، کلاه صورتی و عصای انشعابی، نگهبان را در قالب یک گابلین نشان می‌دهند."
   },
   {
     "slug": "painter-warden",
     "hero": "warden",
     "title": "نگهبان نقاش",
-    "name": "Painter Warden"
+    "name": "Painter Warden",
+    "art": "Dstore/art/clans-skin-renders/painter-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Painter.webp",
+    "description": "عینک و پوشش بنفش همراه با رنگ صورتی پررنگ، طراحی نگهبان نقاش را شکل می‌دهند."
   },
   {
     "slug": "pixel-warden",
     "hero": "warden",
     "title": "نگهبان پیکسلی",
-    "name": "Pixel Warden"
+    "name": "Pixel Warden",
+    "art": "Dstore/art/clans-skin-renders/pixel-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Pixel.webp",
+    "description": "ردای مکعبی بنفش و صورت زاویه‌دار، این نگهبان را به سبک پیکسلی درمی‌آورند."
   },
   {
     "slug": "magic-warden",
     "hero": "warden",
     "title": "نگهبان جادویی",
-    "name": "Magic Warden"
+    "name": "Magic Warden",
+    "art": "Dstore/art/clans-skin-renders/magic-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Magic.webp",
+    "description": "نورهای آبی دو طرف نگهبان و جامهٔ تیره، ظاهر جادوگری این پوسته را می‌سازند."
   },
   {
     "slug": "champion-warden",
     "hero": "warden",
     "title": "نگهبان قهرمان",
-    "name": "Champion Warden"
+    "name": "Champion Warden",
+    "art": "Dstore/art/clans-skin-renders/champion-warden.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/warden/Skin_GW_Champion.webp",
+    "description": "ردای تیره با تزئینات طلایی و گوی بنفش درخشان، طراحی نگهبان قهرمان را برجسته می‌کنند."
   },
   {
     "slug": "prince-of-nightmares",
-    "hero": "champion",
+    "hero": "prince",
     "title": "شاهزاده کابوس ها",
-    "name": "Prince of Nightmares"
+    "name": "Prince of Nightmares",
+    "art": "Dstore/art/clans-skin-renders/prince-of-nightmares.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/prince/Skin_MP_Nightmare.webp",
+    "description": "بال‌های اژدهایی و جزئیات درخشان آبی، ظاهر تیرهٔ شاهزاده کابوس‌ها را شکل می‌دهند."
   },
   {
     "slug": "sniper-champion",
     "hero": "champion",
     "title": "قهرمان تک تیرانداز",
-    "name": "Sniper Champion"
+    "name": "Sniper Champion",
+    "art": "Dstore/art/clans-skin-renders/sniper-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Sniper.webp",
+    "description": "لباس فیروزه‌ای، جزئیات سرخ و سپر کوچک، ظاهر قهرمان تک‌تیرانداز را می‌سازند."
   },
   {
     "slug": "snake-champion",
     "hero": "champion",
     "title": "قهرمان مار",
-    "name": "Snake Champion"
+    "name": "Snake Champion",
+    "art": "Dstore/art/clans-skin-renders/snake-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Snake.webp",
+    "description": "کلاه پهن و جزئیات نارنجی الهام‌گرفته از مار، طراحی قهرمان مار را از سایر پوسته‌ها متمایز می‌کنند."
   },
   {
     "slug": "primal-champion",
     "hero": "champion",
     "title": "قهرمان نخستین",
-    "name": "Primal Champion"
+    "name": "Primal Champion",
+    "art": "Dstore/art/clans-skin-renders/primal-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Primal.webp",
+    "description": "نیزهٔ سنگی، سپر کوچک و لباس الهام‌گرفته از دوران نخستین، ظاهر این قهرمان را شکل می‌دهند."
   },
   {
     "slug": "magic-champion",
     "hero": "champion",
     "title": "قهرمان جادویی",
-    "name": "Magic Champion"
+    "name": "Magic Champion",
+    "art": "Dstore/art/clans-skin-renders/magic-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Magic.webp",
+    "description": "زره آبی و سلاح نوک‌تیز روشن به قهرمان سلطنتی ظاهر یک جنگجوی جادویی می‌دهند."
   },
   {
     "slug": "pixel-champion",
     "hero": "champion",
     "title": "قهرمان پیکسلی",
-    "name": "Pixel Champion"
+    "name": "Pixel Champion",
+    "art": "Dstore/art/clans-skin-renders/pixel-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Pixel.webp",
+    "description": "سپر چندضلعی، سلاح مکعبی و سر زاویه‌دار برای ایجاد ظاهر پیکسلی این پوسته طراحی شده‌اند."
   },
   {
     "slug": "jolly-champion",
     "hero": "champion",
     "title": "قهرمان شاد",
-    "name": "Jolly Champion"
+    "name": "Jolly Champion",
+    "art": "Dstore/art/clans-skin-renders/jolly-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Jolly.webp",
+    "description": "کلاه راه‌راه، لباس سبز و عصای آب‌نباتی، ظاهر جشن‌های زمستانی را به قهرمان می‌دهند."
   },
   {
     "slug": "painter-champion",
     "hero": "champion",
     "title": "قهرمان نقاش",
-    "name": "Painter Champion"
+    "name": "Painter Champion",
+    "art": "Dstore/art/clans-skin-renders/painter-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Painter.webp",
+    "description": "کلاه آبی و ابزارهای رنگ‌آلود، ظاهر قهرمان نقاش را می‌سازند."
   },
   {
     "slug": "goblin-champion",
     "hero": "champion",
     "title": "قهرمان گابلین",
-    "name": "Goblin Champion"
+    "name": "Goblin Champion",
+    "art": "Dstore/art/clans-skin-renders/goblin-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Goblin.webp",
+    "description": "پوست سبز و زره آبی با جزئیات زرد، قهرمان سلطنتی را در قالب گابلین نشان می‌دهند."
   },
   {
     "slug": "dark-ages-champion",
     "hero": "champion",
     "title": "قهرمان دوران تاریک",
-    "name": "Dark Ages Champion"
+    "name": "Dark Ages Champion",
+    "art": "Dstore/art/clans-skin-renders/dark-ages-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_DarkAges.webp",
+    "description": "کلاه‌خود، سپر و تیغهٔ بلند، ظاهر قهرمان سلطنتی را به یک جنگجوی قرون‌وسطایی نزدیک می‌کنند."
   },
   {
     "slug": "future-champion",
     "hero": "champion",
     "title": "قهرمان آینده",
-    "name": "Future Champion"
+    "name": "Future Champion",
+    "art": "Dstore/art/clans-skin-renders/future-champion.webp",
+    "art_source": "https://www.clashmetic.com/images/skins/champion/Skin_RC_Future.webp",
+    "description": "تجهیزات فیروزه‌ای درخشان و خطوط فلزی لباس، ظاهر علمی‌تخیلی قهرمان آینده را شکل می‌دهند."
+  },
+  {
+    "slug": "jingle-prince",
+    "hero": "prince",
+    "title": "??????? ?????",
+    "name": "Jingle Prince",
+    "art": "Dstore/art/clans-skin-renders/jingle-prince-clear.webp",
+    "art_source": "https://gamogift.com/wp-content/uploads/2026/12/jingle-prince-clash-of-clans-gamogift.webp",
+    "description": "بال‌های آبی، کلاه زمستانی و آدم‌برفی آویزان از زنجیر، حال‌وهوای زمستانی این شاهزاده را می‌سازند."
   }
 ]

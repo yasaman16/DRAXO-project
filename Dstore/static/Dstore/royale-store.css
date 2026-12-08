@@ -1,0 +1,146 @@
+.site-header.masthead-dragon.masthead-royale {
+    --masthead-ink: #f2f6ff;
+    --masthead-bg: #0a1635;
+    --masthead-outline: #8aa8ed;
+    --masthead-accent: #ffd78b;
+    --masthead-control-bg: #111f46;
+    --masthead-strip: #111e40ee;
+    --masthead-strip-edge: #bb9253;
+    --masthead-dragon-brightness: .68;
+    --masthead-dragon-opacity: .94;
+}
+
+[data-theme="light"] .site-header.masthead-dragon.masthead-royale {
+    --masthead-ink: #14274d;
+    --masthead-bg: #f4f7ff;
+    --masthead-outline: #657fba;
+    --masthead-accent: #714913;
+    --masthead-control-bg: #f3f6ffed;
+    --masthead-strip: #e9efffeb;
+    --masthead-strip-edge: #c69b58;
+    --masthead-dragon-brightness: .83;
+}
+
+.site-header.masthead-dragon.masthead-royale::before {
+    filter: grayscale(1) brightness(var(--masthead-dragon-brightness)) sepia(1) saturate(4) hue-rotate(177deg);
+}
+.masthead-royale .masthead-shortcuts a[aria-current="page"] { color: var(--masthead-accent); }
+.masthead-royale .masthead-cart-count { background: #25458f; }
+
+.royale-store {
+    --cod-bg: #091331;
+    --cod-ink: #f6f7ff;
+    --cod-muted: #c8d5f2;
+    --cod-lilac: #ffda8b;
+    --royale-panel: #111f46;
+    --royale-edge: #b28a52;
+    background: radial-gradient(ellipse at 42% 26rem, #172c5d, var(--cod-bg) 65rem);
+}
+.royale-store .cod-hero {
+    min-block-size: var(--supercell-hero-height);
+    border-color: var(--royale-edge);
+    background: linear-gradient(to left, #071641 8%, #07164152 47%, transparent 64%),
+                #071641 url("art/royale-dragon-banner.webp") left top / cover no-repeat;
+}
+.royale-store .cod-hero h1 { margin-block-end: .75rem; }
+.royale-store .cod-hero h1 span { color: var(--cod-lilac); text-shadow: 0 0 1.4rem #efb75c55; }
+.royale-store .cod-hero h1::after { background: var(--cod-lilac); box-shadow: 0 0 .75rem #e9ad5490; }
+.royale-store .cod-hero p { margin-block-end: 1.15rem; color: var(--cod-muted); }
+.royale-store .cod-breadcrumb { background: #111e40; border-color: #465e91; }
+.royale-store .cod-breadcrumb strong { background: var(--royale-panel); border-color: var(--royale-edge); box-shadow: none; }
+
+.royale-store :is(a, button, input, summary):focus-visible { outline-color: #ffdd90; }
+.royale-store :is(.cod-search, .cod-button, .cod-filters button) { background: #15264e; border-color: #637caf; }
+.royale-store .cod-button:hover { background: #20396f; border-color: #b0c3e8; }
+.royale-store :is(.cod-button-primary, .cod-card-select[aria-pressed="true"], .cod-filters button[aria-pressed="true"]) {
+    background: linear-gradient(#f7c96d, #d89c42);
+    border-color: #ffe2a3;
+    color: #20150c;
+    box-shadow: inset 0 1px 0 #fff0bf85;
+}
+.royale-store .cod-button-primary:hover { background: #ffda84; border-color: #fff0ba; }
+.royale-store :is(.cod-search:focus-within, .cod-filters button:hover) { border-color: #ffd78b; }
+.royale-store .cod-filters { flex-wrap: wrap; }
+.royale-store .cod-filters::before, .royale-store .cod-filters::after {
+    background: linear-gradient(to right, #1d2c50, #af8d56, #1d2c50);
+}
+
+.royale-store .cod-card { background: linear-gradient(135deg, #f8cf82, #677eae 35%, #4d6297 68%, #dcaf68); }
+.royale-store .cod-card::before { background: linear-gradient(145deg, #1b2b55, #101b3a 75%); }
+.royale-store .cod-card::after {
+    background:
+        linear-gradient(135deg, transparent 16px, #ffdb8d 17px 19px, transparent 20px) top left / 2rem 2rem no-repeat,
+        linear-gradient(315deg, transparent 16px, #d7a659 17px 19px, transparent 20px) bottom right / 2rem 2rem no-repeat;
+}
+.royale-store .cod-card:focus-within::before { box-shadow: inset 0 0 0 2px #ffd78b; }
+.royale-store .cod-card-figure { inline-size: 100%; background: none; }
+.royale-store .cod-card[data-kind="gems"] .cod-card-figure img {
+    mask-image: radial-gradient(ellipse closest-side, #000 77%, transparent 100%);
+}
+.royale-store .cod-card:is([data-kind="passes"], [data-kind="offers"]) .cod-card-figure {
+    background: url("art/royale-product-frame.webp") center / auto 100% no-repeat;
+}
+.royale-store .cod-card:is([data-kind="passes"], [data-kind="offers"]) .cod-card-figure img { padding-block: 12%; }
+.royale-store .cod-card-actions { border-block-start-color: #a7bbe346; }
+.royale-store .cod-card-buy { white-space: normal; }
+.royale-store[data-mode="compare"] {
+    --comparison-base: #091331;
+    --comparison-surface: #142346;
+    --comparison-accent: #ffdb94;
+}
+:root[data-theme="light"] .royale-store[data-mode="compare"] { --comparison-accent: #795019; }
+
+.royale-store.cod-order-page {
+    background: linear-gradient(to bottom, #0b153a50, var(--cod-bg) 23rem),
+                url("art/royale-king-banner.webp") left top / auto 23rem no-repeat, var(--cod-bg);
+}
+.royale-store :is(.cod-order-panel, .cod-order-help, .cod-drawer) {
+    border-color: var(--royale-edge);
+    background: linear-gradient(145deg, #192e5a, #101c3a 74%);
+}
+.royale-store :is(.cod-order-banner, .cod-drawer-banner, .cod-drawer-row input, .cod-stepper button,
+                  .cod-delivery, .cod-summary-product img) {
+    background: var(--royale-panel);
+    border-color: #6179ac;
+}
+.royale-store :is(.cod-drawer-total output, .cod-summary-total output, .cod-order-panel h1 i,
+                  .cod-order-summary h2 i, .cod-drawer-detail, .cod-drawer-player summary) { color: var(--cod-lilac); }
+.royale-options { max-inline-size: 46rem; margin-inline: auto; }
+.royale-options .cod-order-banner h1 { margin: 0; padding: 0; border: 0; }
+.royale-options h2 { margin-block: .85rem; font-size: 1.1rem; }
+.royale-options ul { padding: 0; list-style: none; }
+.royale-options li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding-block: .6rem;
+    border-block-start: 1px solid #718abe55;
+}
+.royale-options small { color: var(--cod-muted); text-align: end; }
+
+.royale-guide {
+    margin-block-end: 3rem;
+    padding: clamp(1.25rem, 3.5vw, 3rem);
+    border: 1px solid var(--royale-edge);
+    border-radius: .85rem;
+    background: linear-gradient(to left, #091736 34%, #09173699 62%, transparent 86%),
+                #091736 url("art/royale-king-banner.webp") left center / cover no-repeat;
+}
+.royale-store:has(.royale-guide) { padding-block-end: 1px; }
+.royale-guide h2 { margin-block-end: .6rem; color: var(--cod-lilac); font-size: clamp(1.2rem, 2.5vw, 1.85rem); }
+.royale-guide ol { padding-inline-start: 1.3rem; line-height: 1.9; }
+
+@media (max-width: 42rem) {
+    .royale-store .cod-hero {
+        align-items: end;
+        background: linear-gradient(to top, #071641 10%, #071641d9 35%, transparent 77%),
+                    #071641 url("art/royale-dragon-banner.webp") 15% top / auto 100% no-repeat;
+    }
+    .royale-store .cod-hero p { font-size: .9rem; }
+    .royale-guide {
+        padding-block-start: 7rem;
+        background: linear-gradient(to top, #091736 47%, #09173696 68%, transparent),
+                    #091736 url("art/royale-king-banner.webp") left top / auto 13rem no-repeat;
+    }
+}

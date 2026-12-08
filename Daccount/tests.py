@@ -11,7 +11,7 @@ from Dorder.models import Order, OrderItem
 from Dstore.models import Category, Product
 
 from .middleware import SessionIdleTimeoutMiddleware
-from .player import PLAYER_AVATARS, PLAYER_RANKS, PlayerGame
+from .player import COMIC_AVATARS, PLAYER_AVATARS, PLAYER_RANKS, PlayerGame
 
 
 class AccountFlowTests(TestCase):
@@ -42,6 +42,25 @@ class AccountFlowTests(TestCase):
             'password': self.password,
         })
         self.assertRedirects(response, reverse('Dpages:home'))
+
+    def test_cod_orders_keeps_products_link_after_sign_in(self):
+        catalog_url = reverse('Dstore:category_detail', args=['call-of-duty-mobile'])
+        profile_url = f"{reverse('Daccount:profile')}?shop=call-of-duty-mobile"
+        self.assertContains(self.client.get(catalog_url), f'href="{profile_url}">سفارش‌ها</a>')
+
+        sign_in = self.client.get(profile_url, follow=True)
+        self.assertEqual(sign_in.context['next'], profile_url)
+        dashboard = self.client.post(reverse('Daccount:login'), {
+            'username': self.user.username,
+            'password': self.password,
+            'next': sign_in.context['next'],
+        }, follow=True)
+        self.assertRedirects(dashboard, profile_url)
+        self.assertContains(dashboard, f'href="{catalog_url}#cod-products">صفحه محصولات</a>')
+        self.assertContains(self.client.get(catalog_url), 'id="cod-products"')
+
+        dashboard = self.client.get(reverse('Daccount:profile'), {'shop': 'https://other.example/'})
+        self.assertContains(dashboard, f'href="{reverse("Dstore:store_home")}">صفحه محصولات</a>')
 
     def test_login_ignores_external_destination(self):
         response = self.client.post(reverse('Daccount:login'), {
@@ -79,12 +98,13 @@ class AccountFlowTests(TestCase):
         dashboard = self.client.get(reverse('Daccount:profile'))
         self.assertContains(dashboard, 'Night Pilot')
         self.assertContains(dashboard, 'data-rank="pro"')
-        self.assertContains(dashboard, '/static/Daccount/codm/ranks/pro.png')
+        self.assertContains(dashboard, 'player-card player-card-arena')
+        self.assertNotContains(dashboard, '/static/Daccount/codm/ranks/pro.png')
         self.assertContains(dashboard, '/static/Daccount/codm/avatars/diamond.png')
         self.assertEqual(account.player_avatar, 'diamond')
         home = self.client.get(reverse('Dpages:home'))
         self.assertContains(home, '/static/Daccount/codm/avatars/diamond.png')
-        self.assertContains(home, '/static/Daccount/codm/ranks/pro.png')
+        self.assertNotContains(home, '/static/Daccount/codm/ranks/pro.png')
         self.assertContains(home, 'aria-label="حساب من، Call of Duty: Mobile، Pro"')
 
         self.client.logout()
@@ -141,11 +161,11 @@ class AccountFlowTests(TestCase):
         })
         self.assertRedirects(response, profile_url)
         dashboard = self.client.get(profile_url)
-        self.assertContains(dashboard, '/static/Daccount/royale/ranks/ultimate-champion.png')
+        self.assertContains(dashboard, 'data-rank="ultimate-champion"')
         self.assertContains(dashboard, '/static/Dpages/art/royale-cards/princess.png')
         home = self.client.get(reverse('Dpages:home'))
         self.assertContains(home, '/static/Dpages/art/royale-cards/princess.png')
-        self.assertContains(home, '/static/Daccount/royale/ranks/ultimate-champion.png')
+        self.assertNotContains(home, '/static/Daccount/royale/ranks/ultimate-champion.png')
         self.assertContains(home, 'aria-label="حساب من، Clash Royale، Ultimate Champion"')
 
     def test_fire_signup_and_rank_theme(self):
@@ -172,10 +192,10 @@ class AccountFlowTests(TestCase):
         for url in (profile, reverse('Dpages:home')):
             page = self.client.get(url)
             self.assertContains(page, 'data-rank="fire-heroic"')
-            self.assertContains(page, '/static/Daccount/fire/ranks/fire-heroic.png')
             self.assertContains(page, '/static/Daccount/fire/avatars/moco.png')
+            self.assertNotContains(page, '/static/Daccount/fire/ranks/fire-heroic.png')
 
-    def test_pubg_profile_uses_uploaded_rank_frames_and_helmet_avatars(self):
+    def test_pubg_rank_and_helmet_avatar_remain_visible(self):
         self.client.force_login(self.user)
         profile = reverse('Daccount:profile')
         picker = self.client.get(profile, {'game': 'pubg'})
@@ -194,8 +214,9 @@ class AccountFlowTests(TestCase):
         }), profile)
         for url in (profile, reverse('Dpages:home')):
             page = self.client.get(url)
-            self.assertContains(page, 'Daccount/pubg/ranks/pubg-ace-master.png')
+            self.assertContains(page, 'data-rank="pubg-ace-master"')
             self.assertContains(page, 'Daccount/pubg/avatars/pubg-helmet-jade.png')
+            self.assertNotContains(page, 'Daccount/pubg/ranks/pubg-ace-master.png')
 
     def test_game_switch_rejects_rank_and_avatar_from_another_game(self):
         self.user.player_game = 'codm'
@@ -225,6 +246,54 @@ class AccountFlowTests(TestCase):
         self.assertEqual((self.user.player_game, self.user.player_rank, self.user.player_avatar),
                          ('royale', 'master-3', 'knight'))
 
+    def test_draxo_avatar_and_color_are_saved_and_only_available_for_draxo(self):
+        signup = reverse('Daccount:signup')
+        self.assertContains(self.client.get(signup, {'game': 'draxo'}), 'data-draxo-avatar-picker')
+        data = {
+            'username': 'draxo-avatar', 'player_game': 'draxo', 'player_name': 'آراد',
+            'player_avatar': 'draxo-arad', 'player_avatar_color': 'lilac',
+            'password1': self.password, 'password2': self.password,
+        }
+        profile = reverse('Daccount:profile')
+        self.assertRedirects(self.client.post(signup, data), profile)
+        avatar = 'data-avatar="draxo-arad" data-avatar-color="lilac"'
+        self.assertContains(self.client.get(profile), avatar)
+        self.assertContains(self.client.get(reverse('Dpages:home')), avatar)
+        self.assertIsNotNone(finders.find('Daccount/draxo/avatars/portraits.png'))
+
+        edit = reverse('Daccount:edit_player')
+        self.assertRedirects(self.client.post(edit, {
+            **data, 'player_avatar': 'draxo-nika', 'player_avatar_color': 'mint',
+        }), profile)
+        account = get_user_model().objects.get(username=data['username'])
+        self.assertEqual((account.player_avatar, account.player_avatar_color), ('draxo-nika', 'mint'))
+        invalid = self.client.post(edit, {**data, 'player_game': 'royale'})
+        self.assertIn('player_avatar', invalid.context['player_form'].errors)
+        self.assertNotIn('player_avatar_color', invalid.context['player_form'].errors)
+        self.assertRedirects(self.client.post(edit, {
+            'player_game': 'royale', 'player_avatar': 'knight',
+        }), profile)
+        account.refresh_from_db()
+        self.assertEqual(account.player_avatar_color, '')
+
+    def test_comic_avatars_appear_and_save_for_each_game(self):
+        self.client.force_login(self.user)
+        profile = reverse('Daccount:profile')
+        for game, portraits in COMIC_AVATARS.items():
+            with self.subTest(game=game):
+                picker = self.client.get(profile, {'game': game})
+                self.assertIsNotNone(finders.find(f'Daccount/{game}/avatars/portraits-extra.webp'))
+                for avatar, _ in portraits:
+                    self.assertContains(picker, f'value="{avatar}"')
+                avatar = portraits[-1][0]
+                self.assertRedirects(self.client.post(reverse('Daccount:edit_player'), {
+                    'player_game': game, 'player_avatar': avatar, 'player_avatar_color': 'mint',
+                }), profile)
+                self.user.refresh_from_db()
+                self.assertEqual(self.user.player_avatar, avatar)
+                self.assertContains(self.client.get(profile), f'data-avatar="{avatar}" data-avatar-color="mint"')
+                self.assertContains(self.client.get(reverse('Dpages:home')), f'data-avatar="{avatar}" data-avatar-color="mint"')
+
     def test_staff_without_a_player_game_can_preview_draxo_frames(self):
         staff = get_user_model().objects.create_user(username='frame-staff', is_staff=True)
         self.client.force_login(staff)
@@ -236,7 +305,8 @@ class AccountFlowTests(TestCase):
 
         response = self.client.get(profile, {'preview_rank': 'draxo-gold'})
         self.assertContains(response, 'data-rank="draxo-gold" data-game="draxo"')
-        self.assertContains(response, 'Daccount/draxo/avatars/dragon.webp')
+        self.assertContains(response, 'data-avatar="draxo-roya"')
+        self.assertNotContains(response, 'Daccount/draxo/avatars/dragon.webp')
         staff.refresh_from_db()
         self.assertEqual(staff.player_game, '')
 

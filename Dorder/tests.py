@@ -19,7 +19,7 @@ class CartTests(TestCase):
     def setUpTestData(cls):
         cls.user = get_user_model().objects.create_user(username='shopper')
         cls.other_user = get_user_model().objects.create_user(username='other-shopper')
-        cls.category = Category.objects.create(name='Free Fire', slug='free-fire')
+        cls.category = Category.objects.create(name='Shop category', slug='shop-category')
         cls.product = Product.objects.create(
             category=cls.category, title='Diamonds', slug='diamonds',
             product_type='currency', price=120,
@@ -51,14 +51,28 @@ class CartTests(TestCase):
         self.assertEqual(self.client.post(self.add_url).status_code, 404)
         self.assertFalse(Order.objects.filter(user=self.user).exists())
 
-    def test_home_calculator_submits_selected_quantity(self):
-        response = self.client.get('/', {'game': 'free-fire', 'pack': self.product.pk})
-        self.assertContains(response, 'data-unit-price="120"')
-        self.assertContains(response, f'action="{self.add_url}"')
-        self.assertRedirects(self.client.post(self.add_url, {'quantity': 3}), self.cart_url)
-        self.assertRedirects(self.client.post(self.add_url, {'quantity': 2}), self.cart_url)
-        self.assertEqual(self.client.post(self.add_url, {'quantity': 100}).status_code, 400)
-        self.assertEqual(OrderItem.objects.get().quantity, 5)
+    def test_clans_home_calculator_submits_selected_quantity_and_recipient(self):
+        product = Product.objects.get(slug='clans-gems-80')
+        response = self.client.get('/', {'game': 'clash-of-clans', 'pack': product.pk})
+        add_url = reverse('Dorder:add_clans_to_cart')
+        self.assertContains(response, f'data-unit-price="{product.price}"')
+        self.assertContains(response, f'action="{add_url}"')
+        self.assertContains(response, 'name="supercell_email"')
+        data = {'product_id': product.pk, 'supercell_email': 'player@EXAMPLE.COM'}
+        self.assertRedirects(self.client.post(add_url, {**data, 'quantity': 3}), self.cart_url)
+        self.assertRedirects(self.client.post(add_url, {**data, 'quantity': 2}), self.cart_url)
+        self.assertEqual(self.client.post(add_url, {**data, 'quantity': 100}).status_code, 400)
+        self.assertEqual(self.client.post(add_url, {'product_id': product.pk}).status_code, 400)
+        self.assertRedirects(
+            self.client.post(reverse('Dorder:add_to_cart', args=[product.pk])),
+            reverse('Dstore:product_detail', args=[product.slug]),
+        )
+        item = OrderItem.objects.get()
+        self.assertEqual(item.quantity, 5)
+        self.assertEqual(item.supercell_email, 'player@example.com')
+        review = self.client.get(reverse('Dorder:checkout', args=[item.order_id]))
+        self.assertTrue(review.context['can_submit'])
+        self.assertContains(review, 'player@example.com')
 
     def test_remove_only_from_current_users_open_cart(self):
         own_item = self.make_item(self.user)

@@ -1,7 +1,7 @@
-<div class="shop-game-grid{% if featured %} shop-game-grid--featured{% endif %}">
-    {% include 'Dstore/_game_link.html' with slug='call-of-duty-mobile' name='کالاف دیوتی موبایل' art='Dstore/art/operator-1.webp' tone='gold' %}
-    {% include 'Dstore/_game_link.html' with slug='pubg-mobile' name='پابجی موبایل' art='Dpages/art/pubg-banner.webp' tone='blue' %}
-    {% include 'Dstore/_game_link.html' with slug='free-fire' name='فری فایر' art='Dpages/art/fire-banner.webp' tone='pink' %}
-    {% include 'Dstore/_game_link.html' with slug='clash-royale' name='کلش رویال' art='Dpages/art/clash-banner.webp' tone='violet' %}
-    {% include 'Dstore/_game_link.html' with slug='clash-of-clans' name='کلش آف کلنز' art='Dpages/art/market-clans.webp' tone='green' %}
-</div>
+<nav class="shop-storefront-games" aria-label="فروشگاه بازی‌ها">
+    {% include 'Dstore/_game_link.html' with slug='call-of-duty-mobile' name='کالاف دیوتی موبایل' products='سی‌پی و آفرها' art='Dstore/art/operator-1.webp' tone='gold' %}
+    {% include 'Dstore/_game_link.html' with slug='pubg-mobile' name='پابجی موبایل' products='بسته‌های یوسی' art='Dpages/art/pubg-banner.webp' tone='blue' %}
+    {% include 'Dstore/_game_link.html' with slug='free-fire' name='فری فایر' products='بسته‌های الماس' art='Dpages/art/fire-banner.webp' tone='pink' %}
+    {% include 'Dstore/_game_link.html' with slug='clash-royale' name='کلش رویال' products='جم و پس رویال' art='Dpages/art/clash-banner.webp' tone='violet' %}
+    {% include 'Dstore/_game_link.html' with slug='clash-of-clans' name='کلش آف کلنز' products='جم، گلد پس و پوسته‌ها' art='Dstore/art/clans-catalog-hero.webp' tone='green' %}
+</nav>

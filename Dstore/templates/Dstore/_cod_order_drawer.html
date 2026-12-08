@@ -1,0 +1,41 @@
+{% load static %}
+<dialog class="cod-drawer" aria-labelledby="cod-drawer-title" data-cod-drawer>
+    {% if pubg_order %}
+        {% url 'Dorder:add_pubg_to_cart' as order_url %}
+        {% static 'Dstore/art/pubg-ice-uc-1.webp' as drawer_art %}
+    {% elif fire_order %}
+        {% url 'Dorder:add_fire_to_cart' as order_url %}
+        {% static 'Dstore/art/fire-diamonds-1.webp' as drawer_art %}
+    {% elif royale_order %}
+        {% url 'Dorder:add_royale_to_cart' as order_url %}
+        {% static 'Dstore/art/royale-gems-1.webp' as drawer_art %}
+    {% elif clans_order %}
+        {% url 'Dorder:add_clans_to_cart' as order_url %}
+        {% static 'Dstore/art/clans-chest.webp' as drawer_art %}
+    {% else %}
+        {% url 'Dorder:add_cod_to_cart' as order_url %}
+        {% static 'Dstore/art/cod-product-gold-coin.webp' as drawer_art %}
+    {% endif %}
+    <div class="cod-drawer-inner">
+        <header class="cod-drawer-header">
+            <h2 id="cod-drawer-title"><i class="cod-icon-cart" aria-hidden="true"></i> افزودن به سبد</h2>
+            <button type="button" class="cod-icon-button" data-cod-close aria-label="بستن پنل خرید">×</button>
+        </header>
+        <div class="cod-drawer-banner">
+            <b data-cod-drawer-name></b>
+            <img src="{{ drawer_art }}" alt="" width="95" height="95">
+        </div>
+        <form action="{{ order_url }}" method="post" class="cod-drawer-form" data-cod-order>
+            {% csrf_token %}
+            <div data-cod-order-products hidden></div>
+            {% include 'Dstore/_cod_order_fields.html' with prefix='cod-drawer' %}
+            <div class="cod-drawer-row cod-drawer-total"><span>مبلغ کل</span><output for="cod-drawer-quantity" data-cod-total>— تومان</output></div>
+            <p class="cod-drawer-status" data-cod-order-status role="status" hidden></p>
+            <button type="submit" class="cod-button cod-button-primary cod-drawer-submit" data-cod-submit>
+                <i class="cod-icon-cart" aria-hidden="true"></i> افزودن به سبد خرید
+            </button>
+            <a class="cod-button cod-button-primary cod-drawer-submit" href="{% url 'Daccount:login' %}" data-cod-sign-in hidden>ورود و ادامهٔ خرید</a>
+            <a class="cod-drawer-detail" href="#{{ products_anchor|default:'cod-products' }}" data-cod-detail>جزئیات بسته</a>
+        </form>
+    </div>
+</dialog>

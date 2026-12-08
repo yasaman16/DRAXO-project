@@ -9,87 +9,19 @@
     <title>{% block title %}DRAXO SHOP{% endblock %}</title>
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
     <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=4">
-    <script defer src="{% static 'Dpages/site.js' %}?v=6"></script>
+    <script defer src="{% static 'Dpages/site.js' %}?v=7"></script>
     <link rel="stylesheet" href="{% static 'Dpages/season-hub.css' %}?v=5">
     {% block styles %}{% endblock %}
     {% include 'Dpages/_responsive_styles.html' %}
-    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=4">
-    <link rel="stylesheet" href="{% static 'Dpages/header.css' %}?v=9">
-    <link rel="stylesheet" href="{% static 'Dstore/shop.css' %}?v=15">
-    <script defer src="{% static 'Dstore/shop-menu.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'Dstore/shop.css' %}?v=18">
+    <link rel="stylesheet" href="{% static 'Dpages/header.css' %}?v=18">
 </head>
 <body>
     <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
-    <header class="site-header">
-        <div class="shell header-inner">
-            <a class="wordmark" href="{% url 'Dpages:home' %}" dir="ltr"><img class="brand-emblem" src="{% static 'Dpages/logo.png' %}" alt="">DRAXO <span>SHOP</span></a>
-            <nav class="shop-quick-links" aria-label="خرید سریع">
-                <a href="{% url 'Dstore:category_detail' 'call-of-duty-mobile' %}"><b>CP</b> سی‌پی کالاف</a>
-                <a href="{% url 'Dstore:category_detail' 'pubg-mobile' %}"><b>UC</b> یوسی پابجی</a>
-                <a href="{% url 'Dstore:category_detail' 'free-fire' %}"><b>◆</b> الماس فری فایر</a>
-                <a href="{% url 'Dstore:category_detail' 'clash-royale' %}"><b>✦</b> کلش رویال</a>
-            </nav>
-            <div class="utility-nav">
-                <button type="button" id="theme-toggle" aria-pressed="false">حالت روز</button>
-                {% include 'Dpages/_music_player.html' %}
-            </div>
-            <div class="account-nav">
-                <a class="header-cart" href="{% url 'Dorder:cart_detail' %}">سبد خرید</a>
-                {% if user.is_authenticated %}
-                    <a class="account-link header-player-link" href="{% url 'Daccount:profile' %}"
-                       data-game="{{ user.player_game }}" data-rank="{{ user.display_rank }}"
-                       aria-label="حساب من{% if user.player_game %}، {{ user.get_player_game_display }}{% endif %}{% if user.display_rank %}، {{ user.display_rank_label }}{% endif %}">
-                        <span class="header-player-frame">
-                            {% include 'Daccount/_player_avatar.html' with avatar=user.player_avatar game=user.player_game only %}
-                            {% if user.player_game and user.display_rank %}
-                                {% static 'Daccount/'|add:user.player_game|add:'/ranks/'|add:user.display_rank|add:'.png' as frame_url %}
-                                <span class="header-player-crest" aria-hidden="true">
-                                    <img src="{{ frame_url }}?v=2" alt="">
-                                </span>
-                            {% endif %}
-                        </span>
-                    </a>
-                    <form action="{% url 'Daccount:logout' %}" method="post">
-                        {% csrf_token %}
-                        <button type="submit" class="logout-button">خروج</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'Daccount:login' %}">ورود</a>
-                    <a class="account-link" href="{% url 'Daccount:signup' %}">ثبت‌نام</a>
-                {% endif %}
-            </div>
-        </div>
-        <div class="shell header-inner header-navigation">
-            <nav class="site-nav" aria-label="منوی اصلی">
-                <details class="shop-menu" id="shop-menu">
-                    <summary class="shop-menu-trigger">فروشگاه <span aria-hidden="true">⌄</span></summary>
-                    <div class="shop-menu-panel">
-                        <div class="shop-menu-heading"><strong>بازی‌های موبایلی</strong></div>
-                        {% include 'Dstore/_game_links.html' %}
-                    </div>
-                </details>
-                <a href="{% url 'Dpages:home' %}">صفحه اصلی</a>
-                <a href="{% url 'Dpages:home' %}#games">بازی‌ها</a>
-                <a href="{% url 'Dpages:home' %}#events">رویدادها</a>
-                <a class="golden-list-link" href="{% url 'Dpages:tools' %}">فهرست طلایی</a>
-                <details class="game-dropdown">
-                    <summary>تقویم بازی‌ها</summary>
-                    <div>
-                        <a href="{% url 'Dpages:game_calendar' %}">همه بازی‌ها</a>
-                        <a href="{% url 'Dpages:game_detail' 'call-of-duty-mobile' %}">کالاف دیوتی موبایل</a>
-                        <a href="{% url 'Dpages:game_detail' 'pubg-mobile' %}">پابجی موبایل</a>
-                        <a href="{% url 'Dpages:game_detail' 'free-fire' %}">فری فایر</a>
-                        <a href="{% url 'Dpages:game_detail' 'clash-royale' %}">کلش رویال</a>
-                    </div>
-                </details>
-                <a href="{% url 'Dblog:post_list' %}">مقالات</a>
-            </nav>
-            <form class="header-search" role="search" action="{% url 'Dpages:home' %}#popular">
-                <input type="search" name="q" aria-label="جست‌وجوی ارز بازی" placeholder="جست‌وجو در DRAXO SHOP…" value="{{ currency_query }}">
-                <button type="submit" aria-label="جست‌وجو">⌕</button>
-            </form>
-        </div>
-    </header>
+    {% block site_header %}
+        {% include 'Dpages/_site_header.html' %}
+    {% endblock %}
     {% if messages %}
         <ul class="shell messages" aria-live="polite">
             {% for message in messages %}<li>{{ message }}</li>{% endfor %}
@@ -102,6 +34,14 @@
             <a href="{% url 'Dstore:store_home' %}">فروشگاه</a>
             <a href="{% url 'Dblog:post_list' %}">وبلاگ</a>
             <a href="{% url 'Dpages:music' %}">موسیقی گیمینگ</a>
+            <a href="{% url 'Dpages:about' %}">درباره ما</a>
+            <a href="{% url 'Dsupport:contact' %}">ارتباط با ما</a>
+            {% if user.is_authenticated %}
+                <form action="{% url 'Daccount:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button class="footer-logout" type="submit">خروج از حساب</button>
+                </form>
+            {% endif %}
         </div>
     </footer>
     {% if request.resolver_match.url_name == 'home' and request.resolver_match.namespace == 'Dpages' %}

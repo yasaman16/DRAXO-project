@@ -125,7 +125,7 @@
     margin-block: .8rem;
 }
 .market-stepper { display: flex; gap: .3rem; direction: ltr; }
-.market-stepper :is(input, button) {
+.market-stepper :is(input, button), .market-quantity > input {
     min-height: 2.6rem;
     border: 1px solid var(--border);
     border-radius: .55rem;
@@ -135,6 +135,12 @@
     font: inherit;
 }
 .market-stepper input { width: 3.9rem; }
+.market-quantity > input {
+    min-width: 0;
+    width: min(58%, 13rem);
+    padding-inline: .5rem;
+    direction: ltr;
+}
 .market-stepper button { width: 2.6rem; cursor: pointer; }
 .market-stepper button:disabled { opacity: .5; cursor: default; }
 .market-total span { color: var(--accent); font-weight: 800; }

@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from os import getenv
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -138,3 +139,6 @@ MAILERS = {
 
 AUTH_USER_MODEL = 'Daccount.CustomUser'
 LOGIN_URL = 'Daccount:login'
+
+SUPPORT_OPENAI_API_KEY = getenv('OPENAI_API_KEY', '')
+SUPPORT_OPENAI_MODEL = getenv('SUPPORT_OPENAI_MODEL', 'gpt-4.1-mini')

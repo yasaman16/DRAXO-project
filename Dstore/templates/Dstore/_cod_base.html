@@ -1,0 +1,9 @@
+{% extends 'Dpages/base.html' %}
+{% load static %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'Dstore/cod-store.css' %}?v=4">
+    <script defer src="{% static 'Dstore/cod-store.js' %}?v=8"></script>
+{% endblock %}
+{% block site_header %}
+    {% include 'Dpages/_site_header.html' with masthead_shop='call-of-duty-mobile' masthead_theme='violet' %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'Dstore/_cod_base.html' %}
+{% load static humanize l10n %}
+{% block title %}{{ package_title }} | DRAXO SHOP{% endblock %}
+{% block content %}
+<div class="cod-store cod-order-page">
+    <div class="cod-shell">
+        <a class="cod-order-back" href="{% url 'Dstore:category_detail' 'call-of-duty-mobile' %}#cod-products">→ بازگشت به بسته‌ها</a>
+        <form class="cod-order-layout" method="post" action="{% url 'Dorder:add_cod_to_cart' %}" data-cod-detail-form
+              data-price="{% if product %}{{ product.price|unlocalize }}{% endif %}">
+            {% csrf_token %}
+            {% if product %}<input type="hidden" name="product_id" value="{{ product.pk }}">{% endif %}
+            {% if product.image %}{% with image_url=product.image.url %}
+                {% include 'Dstore/_cod_detail_panels.html' %}
+            {% endwith %}{% else %}
+                {% static catalog_art as image_url %}
+                {% include 'Dstore/_cod_detail_panels.html' %}
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import music, views
 from . import game_tools
@@ -14,6 +15,7 @@ urlpatterns = [
     path('tools/<slug:tool>/', game_tools.catalog, name='tool_catalog'),
     path('tools/<slug:tool>/<slug:slug>/', game_tools.catalog, name='tool_build'),
     path('', views.home_view, name='home'),
+    path('about/', TemplateView.as_view(template_name='Dpages/about.html'), name='about'),
     path('game-calendar/', views.game_calendar_view, name='game_calendar'),
     path('events/', views.game_events_view, name='events'),
     path('events/<slug:game_slug>/', views.game_events_view, name='game_events'),

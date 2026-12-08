@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.utils.functional import cached_property
-from .player import DRAXO_RANKS, PlayerAvatar, PlayerGame, PlayerRank
+from .player import COMIC_AVATARS, DRAXO_RANKS, AvatarColor, PlayerAvatar, PlayerGame, PlayerRank
 
 class CustomUser(AbstractUser):
     @cached_property
@@ -21,7 +21,11 @@ class CustomUser(AbstractUser):
     player_game = models.CharField(max_length=20, choices=PlayerGame.choices, blank=True, default='')
     player_name = models.CharField(max_length=40, blank=True, default='')
     player_rank = models.CharField(max_length=20, choices=PlayerRank.choices, blank=True, default='')
-    player_avatar = models.CharField(max_length=20, choices=PlayerAvatar.choices, blank=True, default='')
+    player_avatar = models.CharField(
+        max_length=20, choices=PlayerAvatar.choices + [choice for pack in COMIC_AVATARS.values() for choice in pack],
+        blank=True, default='',
+    )
+    player_avatar_color = models.CharField(max_length=12, choices=AvatarColor.choices, blank=True, default='')
     
     USER_TYPES = (
         ('customer', 'مشتری'),

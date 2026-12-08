@@ -1,0 +1,42 @@
+{% load humanize l10n %}
+<article class="cod-card{% if entry.units and entry.filter == 'cp' %} cod-card-cp{% endif %}" data-cod-card
+         data-slug="{{ entry.slug }}" data-kind="{{ entry.filter }}" data-title="{{ entry.title }}"
+         data-units="{{ entry.units }}" data-label="{{ entry.label }}" data-operator="{{ entry.operator }}"
+         {% if entry.subtitle %}data-subtitle="{{ entry.subtitle }}"{% endif %}
+         {% if entry.choices %}data-choices="{{ entry.choices.values|join:' ' }}"{% endif %}
+         data-price="{% if entry.product %}{{ entry.product.price|unlocalize }}{% endif %}"
+         {% if entry.starting_price and not entry.product %}data-starting-price="{{ entry.starting_price|unlocalize }}"{% endif %}
+         data-product="{{ entry.product.pk }}" {% if entry.gift_code %}data-gift-code{% endif %}{% if entry.unavailable %} data-unavailable{% endif %}{% if not entry.search_match %} hidden{% endif %}>
+    <a class="cod-card-visual" href="{{ detail_url }}" aria-label="{{ entry.title }}">
+        <div class="cod-card-figure">
+            <img src="{{ image_url }}" alt="" {% if pubg_catalog and not entry.product.image %}class="pubg-coin-art" {% elif clans_catalog and entry.soft_art or clans_catalog and entry.product.image %}class="clans-soft-art" {% endif %}{% if forloop.counter > 6 %}loading="lazy"{% endif %} decoding="async">
+        </div>
+        {% if entry.units and entry.filter == 'cp' or entry.units and pubg_catalog %}
+            <h3 class="cod-card-amount" dir="ltr"><span>{{ entry.units }}</span> <small lang="en">{% if pubg_catalog %}UC{% else %}CP{% endif %}</small></h3>
+            {% if entry.variant %}<span class="cod-card-variant">{{ entry.variant }}</span>{% endif %}
+        {% elif entry.subtitle %}
+            <div class="clans-card-copy">
+                <h3 class="cod-card-title"><bdi>{{ entry.title }}</bdi></h3>
+                <small class="clans-card-subtitle" lang="en" dir="ltr">{{ entry.subtitle }}</small>
+            </div>
+        {% else %}
+            <h3 class="cod-card-title"><bdi>{{ entry.title }}</bdi></h3>
+        {% endif %}
+    </a>
+    <div class="cod-card-actions">
+        <p class="cod-card-price">
+            {% if entry.product %}<bdi><b>{{ entry.product.price|intcomma }}</b></bdi> تومان
+            {% elif entry.starting_price %}از <bdi><b>{{ entry.starting_price|intcomma }}</b></bdi> تومان
+            {% elif entry.unavailable %}ناموجود
+            {% elif pubg_catalog or fire_catalog or royale_catalog or clans_catalog or compare_view %}قیمت ثبت نشده
+            {% else %}<span aria-hidden="true">— تومان</span><span class="cod-visually-hidden">قیمت ثبت نشده</span>{% endif %}
+        </p>
+        <a class="cod-button cod-button-primary cod-card-buy" href="{{ detail_url }}" data-cod-buy>
+            <i class="cod-icon-cart" aria-hidden="true"></i>
+            <span>{% if entry.product %}افزودن به سبد{% elif entry.choices %}مشاهدهٔ گزینه‌ها{% else %}مشاهدهٔ بسته{% endif %}</span>
+        </a>
+        <button class="cod-button cod-card-select" type="button" data-cod-select aria-pressed="false" aria-label="انتخاب {{ entry.title }} برای مقایسه" hidden>
+            <span aria-hidden="true"></span> انتخاب بسته
+        </button>
+    </div>
+</article>

@@ -1,0 +1,70 @@
+﻿.game-tools .gear-page {
+    --tool-bg: #07131d;
+    --tool-panel: #102533;
+    --tool-line: #294d60;
+    --tool-key: #78ebf2;
+    --tool-text: #f0fbff;
+    --tool-muted: #b6d2de;
+    --codm-light: var(--tool-key);
+    --codm-glow: #249deb35;
+    padding-block-start: clamp(1rem, 3vw, 2rem);
+    color: var(--tool-text);
+    color-scheme: dark;
+    background: radial-gradient(ellipse at 86% 30%, var(--codm-glow), transparent 54%), var(--tool-bg);
+}
+
+.game-tools .gear-page--free-fire-attachments {
+    --tool-bg: #170f18;
+    --tool-panel: #2b1824;
+    --tool-line: #74434c;
+    --tool-key: #ffbe88;
+    --tool-muted: #e7c7c7;
+    --codm-glow: #ee527b35;
+}
+
+.gear-page .codm-cover {
+    border-color: var(--tool-line);
+    background: radial-gradient(ellipse at 100% 0, var(--codm-glow), transparent 70%), var(--tool-panel);
+    box-shadow: 0 1rem 2.6rem -1.6rem var(--codm-glow);
+}
+.gear-page .codm-cover > img { aspect-ratio: auto; }
+.gear-page .codm-heading > a { display: block; margin-block-end: .7rem; }
+.gear-page .codm-cover .tool-game,
+.gear-page .codm-stats strong { color: var(--tool-key); }
+.gear-page .codm-cover .codm-heading > p:not(.tool-game) { color: var(--tool-muted); }
+.gear-page .codm-actions a:not(.tool-button) {
+    color: var(--tool-key);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.game-tools .gear-page .tool-button { color: var(--tool-bg); border-radius: .7rem; }
+
+.gear-page :is(#gear-directory, #gear-roster, #gear-equipment, #gear-preview) {
+    scroll-margin-block-start: 8rem;
+}
+.gear-page .codm-group a[aria-current] { border-color: var(--tool-key); color: var(--tool-key); }
+.gear-slot-hint, .gear-source, .gear-empty { color: var(--tool-muted); }
+.gear-slot-hint { margin-block: .9rem; }
+.gear-attachments { margin-block-start: 1rem; }
+.gear-attachments h3 { margin: 0 0 .75rem; font-size: 1.05rem; }
+.gear-slot ul { margin-block: .45rem 0; padding: 0; list-style: none; }
+.gear-slot li { display: block; }
+.gear-slot li:last-child { padding-block-end: 0; border-block-end: 0; }
+.gear-equipment dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: .75rem;
+    margin: 0;
+}
+.gear-equipment dl > div { margin: 0; }
+.gear-equipment dt, .gear-source a, .gear-empty a { color: var(--tool-key); }
+.gear-equipment dd { margin: .25rem 0 0; color: var(--tool-muted); }
+.gear-source { margin-block-start: 1.5rem; }
+.gear-source h2 { font-size: 1.1rem; }
+.gear-source a, .gear-empty a { text-decoration: underline; }
+
+@media (max-width: 760px) {
+    .gear-page .codm-cover { grid-template-columns: minmax(0, 1fr); }
+    .gear-page .codm-cover > img { grid-area: 1 / 1; }
+    .gear-page .codm-cover .codm-heading { grid-area: 2 / 1; padding-block-start: 1.35rem; }
+}

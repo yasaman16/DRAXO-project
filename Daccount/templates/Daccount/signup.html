@@ -8,7 +8,8 @@
     <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
     {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
     {% include 'Daccount/_player_styles.html' %}
-    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=9">
+    {% if form.game_label %}<script defer src="{% static 'Daccount/draxo-avatar-picker.js' %}?v=3"></script>{% endif %}
 </head>
 <body class="player-signup">
     <main class="player-shell">
@@ -27,6 +28,12 @@
                 {{ form.player_game }}
                 {{ form.player_game.errors }}
                 {{ form.non_field_errors }}
+                {% if form.is_draxo %}
+                    <fieldset>
+                        <legend>کارت بازیکن</legend>
+                        {% include 'Daccount/_player_fields.html' with fields=form %}
+                    </fieldset>
+                {% endif %}
                 <fieldset>
                     <legend>اطلاعات حساب DRAXO</legend>
                     {% for field in form %}
@@ -35,10 +42,12 @@
                         {% endif %}
                     {% endfor %}
                 </fieldset>
-                <fieldset>
-                    <legend>کارت بازیکن</legend>
-                    {% include 'Daccount/_player_fields.html' with fields=form %}
-                </fieldset>
+                {% if not form.is_draxo %}
+                    <fieldset>
+                        <legend>کارت بازیکن</legend>
+                        {% include 'Daccount/_player_fields.html' with fields=form %}
+                    </fieldset>
+                {% endif %}
                 <button class="player-submit" type="submit">ساخت حساب و ورود به داشبورد</button>
             </form>
         {% else %}

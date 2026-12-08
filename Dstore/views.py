@@ -1,10 +1,16 @@
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .clans_catalog import CLANS_GEMS, CLANS_HEROES, CLANS_SKINS, clans_gem_preview
-from .fire_catalog import FIRE_PREVIEWS, FIRE_SECTIONS, fire_art
+from .clans_catalog import (
+    CLANS_CHEST_ART, CLANS_FEATURED_SKINS, CLANS_FILTERS, CLANS_GEMS, CLANS_HEROES, CLANS_OFFERS,
+    CLANS_OPTIONS, CLANS_PRODUCT_TYPES, CLANS_SKINS, CLANS_SLUGS, clans_gem_preview,
+)
+from .cod_catalog import COD_SLUGS, CP_ART, OFFER_ART, cod_reference_catalog
+from .fire_catalog import FIRE_PREVIEWS, FIRE_SECTIONS, FIRE_SLUGS, diamond_art
 from .models import Category, Product
+from .pubg_catalog import PUBG_COIN_ART, PUBG_LABEL, PUBG_PACKS, PUBG_SLUGS, PUBG_UNAVAILABLE_PACKS, pubg_preview
+from .royale_catalog import ROYALE_ART, ROYALE_CATALOGUE, ROYALE_FILTERS, ROYALE_OPTIONS, ROYALE_SLUGS
 
 
 GAMES = {
@@ -14,24 +20,6 @@ GAMES = {
     'clash-royale': ('کلش رویال', 'clash', ('clash-royale-mobile',)),
     'clash-of-clans': ('کلش آف کلنز', 'clans', ('coc',)),
 }
-ROYALE_SLUGS = ('clash-royale', *GAMES['clash-royale'][2])
-PUBG_SLUGS = ('pubg-mobile', *GAMES['pubg-mobile'][2])
-FIRE_SLUGS = ('free-fire', *GAMES['free-fire'][2])
-CLANS_SLUGS = ('clash-of-clans', *GAMES['clash-of-clans'][2])
-PUBG_PACKS = (60, 120, 180, 325, 660, 1800, 3850, 8100)
-PUBG_UNAVAILABLE_PACKS = (30, 40, 10800, 10920)
-
-
-def pubg_preview(amount):
-    art = (
-        'Dpages/art/spotlight-pubg.webp' if amount == 1800
-        else f'Dstore/art/pubg-uc-{amount}.webp'
-    )
-    return {
-        'amount': amount, 'title': f'{amount:,} یوسی', 'label': 'پابجی موبایل',
-        'art': art,
-        'unavailable': amount in PUBG_UNAVAILABLE_PACKS,
-    }
 
 
 def pubg_preview_view(request, amount):
@@ -44,43 +32,10 @@ def pubg_preview_view(request, amount):
     if product:
         return redirect('Dstore:product_detail', product.slug)
     preview = pubg_preview(amount)
-    return render(request, 'Dstore/product_detail.html', {
-        'offer': preview, 'catalog_art': preview['art'], 'category_slug': PUBG_SLUGS[0],
-        'pubg_products': True,
-    })
-
-ROYALE_PRODUCTS = {
-    'gems': ('بسته‌های جم', {
-        f'royale-gems-{amount}': (f'{amount:,} جم', card)
-        for amount, card in zip(
-            (80, 240, 500, 1200, 1700, 2500, 6500, 14000),
-            ('knight-ev1', 'magic-archer', 'inferno-dragon', 'phoenix', 'mega-knight',
-             'mighty-miner', 'archer-queen', 'skeleton-king'),
-            strict=True,
-        )
-    }),
-    'royale-offers': ('آفرهای کلش رویال', {
-        'royale-hero-launch': ('آفر شروع قهرمان', 'golden-knight'),
-        'royale-special-offer': ('آفر کلش رویال', 'royal-ghost'),
-    }),
-    'royale-pass': ('پس رویال', {
-        'royale-diamond-pass': ('رویال بلیط (دیاموند پس)', 'monk'),
-    }),
-}
-
-
-def royale_preview(slug):
-    for label, products in ROYALE_PRODUCTS.values():
-        if slug in products:
-            title, card = products[slug]
-            return {
-                'slug': slug, 'title': title, 'label': label,
-                'art': f'Dpages/art/royale-cards/{card}.png',
-            }
-
+    return render_pubg_detail(request, preview['title'], preview['art'], unavailable=preview['unavailable'])
 
 def royale_preview_view(request, slug):
-    preview = royale_preview(slug)
+    preview = ROYALE_CATALOGUE.get(slug) or ROYALE_OPTIONS.get(slug)
     if preview is None:
         raise Http404
     product = Product.objects.filter(
@@ -89,10 +44,7 @@ def royale_preview_view(request, slug):
     ).first()
     if product:
         return redirect('Dstore:product_detail', product.slug)
-    return render(request, 'Dstore/product_detail.html', {
-        'offer': preview, 'catalog_art': preview['art'], 'category_slug': ROYALE_SLUGS[0],
-        'royale_products': True,
-    })
+    return render_royale_detail(request, slug, preview)
 
 PRODUCT_SECTIONS = {
     'currency': 'ارز بازی',
@@ -105,7 +57,6 @@ COD_PACKS = {
     'double': ('سی‌پی دوبرابر', (80, 400, 800, 2000, 4000, 8000)),
 }
 OPERATOR_COUNT = 4
-COD_SLUGS = ('call-of-duty-mobile', *GAMES['call-of-duty-mobile'][2])
 COD_OFFERS = {
     'rebate-upgrade-card': ('ریبیت آپگرید کارت', 'Rebate Upgrade Card'),
     'vault': ('آفر والت', 'Vault'),
@@ -144,17 +95,20 @@ def offer_preview(slug):
 def product_art(product):
     if product.category.slug in FIRE_SLUGS:
         preview = FIRE_PREVIEWS.get(product.slug)
-        return preview['art'] if preview else fire_art(product.pk)
+        return preview['art'] if preview else diamond_art(0)
     if product.category.slug in PUBG_SLUGS and not product.image:
         return next((
             pubg_preview(amount)['art'] for amount in (*PUBG_PACKS, *PUBG_UNAVAILABLE_PACKS)
             if product.slug == f'pubg-uc-{amount}'
-        ), 'Dpages/art/spotlight-pubg.webp')
+        ), PUBG_COIN_ART)
     if product.category.slug in ROYALE_SLUGS and not product.image:
-        preview = royale_preview(product.slug)
-        return preview['art'] if preview else 'Dpages/art/royale-cards/knight.png'
+        preview = ROYALE_CATALOGUE.get(product.slug) or ROYALE_OPTIONS.get(product.slug)
+        return preview['art'] if preview else ROYALE_ART
     if product.category.slug not in COD_SLUGS or product.image:
         return None
+    entry = cod_reference_catalog().get(product.slug)
+    if entry:
+        return entry['art']
     if product.slug in COD_OFFERS:
         return offer_preview(product.slug)['art']
     for group, (_, amounts) in COD_PACKS.items():
@@ -172,18 +126,30 @@ def product_detail_view(request, product_slug):
         return redirect('Dstore:clans_skin', skin_slug)
     product = get_object_or_404(
         Product.objects.select_related('category'),
-        Q(product_type__in=PRODUCT_SECTIONS) | Q(category__slug__in=FIRE_SLUGS, product_type='gift_card'),
+        Q(product_type__in=PRODUCT_SECTIONS) | Q(category__slug__in=FIRE_SLUGS, product_type='gift_card')
+        | Q(category__slug__in=CLANS_SLUGS, product_type='skin'),
         slug=product_slug, is_active=True,
     )
+    if product.category.slug in COD_SLUGS:
+        return render_cod_detail(
+            request, product.title, product_art(product), product=product,
+            currency=product.product_type == 'currency',
+        )
+    if product.category.slug in PUBG_SLUGS and product.product_type == 'currency':
+        return render_pubg_detail(request, product.title, product_art(product), product=product)
+    if product.category.slug in FIRE_SLUGS:
+        return render_fire_detail(request, FIRE_PREVIEWS.get(product.slug), product=product)
+    if product.category.slug in ROYALE_SLUGS:
+        preview = ROYALE_CATALOGUE.get(product.slug) or ROYALE_OPTIONS.get(product.slug, {})
+        return render_royale_detail(request, product.slug, preview, product=product)
+    if product.category.slug in CLANS_SLUGS:
+        preview = clans_catalogue().get(product.slug) or CLANS_OPTIONS.get(product.slug, {})
+        return render_clans_detail(request, product.slug, preview, product=product)
     return render(request, 'Dstore/product_detail.html', {
         'product': product,
         'catalog_art': product_art(product),
-        'cod_products': product.category.slug in COD_SLUGS,
-        'royale_products': product.category.slug in ROYALE_SLUGS,
         'pubg_products': product.category.slug in PUBG_SLUGS,
-        'fire_products': product.category.slug in FIRE_SLUGS,
         'category_slug': product.category.slug,
-        'clans_products': product.category.slug in CLANS_SLUGS and product.product_type == 'currency',
     })
 
 
@@ -196,13 +162,67 @@ def fire_preview_view(request, slug):
         product_type__in=(*PRODUCT_SECTIONS, 'gift_card'),
     ).exists():
         return redirect('Dstore:product_detail', slug)
-    return render(request, 'Dstore/product_detail.html', {
-        'offer': preview, 'catalog_art': preview['art'], 'category_slug': FIRE_SLUGS[0],
-        'fire_products': True,
+    return render_fire_detail(request, preview)
+
+
+def render_fire_detail(request, preview, *, product=None):
+    title = product.title if product else preview['title']
+    return render(request, 'Dstore/fire_detail.html', {
+        'package_title': title.translate(COD_DIGITS),
+        'product': product,
+        'catalog_art': preview['art'] if preview else diamond_art(0),
+        'gift_code': product.product_type == 'gift_card' if product else preview['filter'] == 'gift-codes',
+        'cart_count': cart_item_count(request.user),
+    })
+
+
+def render_royale_detail(request, slug, preview, *, product=None):
+    return render_supercell_detail(
+        request, slug, preview, ROYALE_SLUGS, ('special_offer',), product=product,
+        template='Dstore/royale_detail.html', store_base='Dstore/_royale_base.html',
+        store_class='royale-store', royale_order=True, game_name='کلش رویال',
+        products_anchor='royale-products', default_art=ROYALE_ART,
+    )
+
+
+def render_clans_detail(request, slug, preview, *, product=None):
+    return render_supercell_detail(
+        request, slug, preview, CLANS_SLUGS, CLANS_PRODUCT_TYPES, product=product,
+        template='Dstore/clans_detail.html', store_base='Dstore/_clans_base.html',
+        store_class='clans-store', clans_order=True, game_name='کلش آف کلنز',
+        products_anchor='shop-clans-gems', default_art=CLANS_CHEST_ART,
+    )
+
+
+def render_supercell_detail(request, slug, preview, category_slugs, option_types, *,
+                            product, template, default_art, **page):
+    choices = preview.get('choices', {})
+    options = [
+        {'slug': f'{slug}-{option}', 'title': title.translate(COD_DIGITS)}
+        for option, title in choices.items()
+    ]
+    option_products = Product.objects.filter(
+        slug__in=[option['slug'] for option in options], category__slug__in=category_slugs,
+        product_type__in=option_types, is_active=True,
+    ).in_bulk(field_name='slug') if options else {}
+    for option in options:
+        option['product'] = option_products.get(option['slug'])
+    return render(request, template, {
+        **page,
+        'game_slug': category_slugs[0],
+        'package_title': (product.title if product else preview['title']).translate(COD_DIGITS),
+        'product': product,
+        'catalog_art': preview.get('art', default_art),
+        'options': options,
+        'parent_offer': preview.get('parent'),
+        'cart_count': cart_item_count(request.user),
     })
 
 
 def cod_preview_view(request, amount, group='standard'):
+    slug = f'cp-{group}-{amount}'
+    if slug in cod_reference_catalog():
+        return cod_reference_detail_view(request, slug)
     if group not in COD_PACKS or amount not in COD_PACKS[group][1]:
         raise Http404
     pack = pack_preview(group, amount)
@@ -212,12 +232,7 @@ def cod_preview_view(request, amount, group='standard'):
     ).first()
     if product:
         return redirect('Dstore:product_detail', product.slug)
-    return render(request, 'Dstore/product_detail.html', {
-        'offer': pack,
-        'catalog_art': pack['art'],
-        'cod_products': True,
-        'category_slug': COD_SLUGS[0],
-    })
+    return render_cod_detail(request, pack['title'], pack['art'])
 
 
 def cod_offer_view(request, offer_slug):
@@ -230,9 +245,184 @@ def cod_offer_view(request, offer_slug):
     if product:
         return redirect('Dstore:product_detail', product.slug)
     offer = offer_preview(offer_slug)
-    return render(request, 'Dstore/product_detail.html', {
-        'offer': offer, 'catalog_art': offer['art'], 'category_slug': COD_SLUGS[0],
-        'cod_products': True,
+    return render_cod_detail(request, offer['title'], offer['art'], currency=False)
+
+
+def cod_reference_detail_view(request, slug):
+    preview = cod_reference_catalog().get(slug)
+    if preview is None:
+        raise Http404
+    if Product.objects.filter(
+        slug=slug, is_active=True, category__slug__in=COD_SLUGS,
+        product_type__in=PRODUCT_SECTIONS,
+    ).exists():
+        return redirect('Dstore:product_detail', slug)
+    return render_cod_detail(
+        request, preview['title'], preview['art'],
+        currency=preview['filter'] == 'cp', unavailable=preview.get('unavailable', False),
+    )
+
+
+COD_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+COD_SEARCH = str.maketrans('۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩يك', '01234567890123456789یک', ',٬\u200c')
+
+
+def cart_item_count(user):
+    if not user.is_authenticated:
+        return 0
+    return user.orders.filter(status='cart').aggregate(count=Sum('items__quantity', default=0))['count']
+
+
+def render_cod_detail(request, title, art, *, product=None, currency=True, unavailable=False):
+    return render(request, 'Dstore/cod_detail.html', {
+        'package_title': title.translate(COD_DIGITS),
+        'catalog_art': art,
+        'product': product,
+        'currency': currency,
+        'unavailable': unavailable,
+        'cart_count': cart_item_count(request.user),
+    })
+
+
+def cod_store(request):
+    catalogue = cod_reference_catalog()
+    products = Product.objects.filter(
+        category__slug__in=COD_SLUGS, is_active=True, product_type__in=PRODUCT_SECTIONS,
+    ).order_by('price', 'pk').select_related('category')
+    for product in products:
+        entry = catalogue.setdefault(product.slug, {
+            'slug': product.slug, 'filter': 'cp' if product.product_type == 'currency' else 'offers',
+            'group': 'standard' if product.product_type == 'currency' else 'offers',
+            'label': PRODUCT_SECTIONS[product.product_type],
+        })
+        entry.update(
+            product=product, title=product.title, unavailable=False,
+            art=product_art(product) or (CP_ART if entry['filter'] == 'cp' else OFFER_ART),
+        )
+    query = request.GET.get('q', '').strip()
+    terms = query.lower().translate(COD_SEARCH).split()
+    for index, entry in enumerate(catalogue.values()):
+        entry['title'] = entry['title'].translate(COD_DIGITS)
+        entry['units'] = entry.get('units', '').translate(COD_DIGITS)
+        entry['operator'] = (2, 1, 4, 3)[index % 4]
+        search_text = ' '.join((entry['title'], entry['units'], entry['label'], entry['slug']))
+        entry['search_match'] = all(term in search_text.lower().translate(COD_SEARCH) for term in terms)
+    return render(request, 'Dstore/cod_store.html', {
+        'catalogue': catalogue.values(),
+        'query': query,
+        'has_matches': any(entry['search_match'] for entry in catalogue.values()),
+        'compare_view': request.GET.get('view') == 'compare',
+        'opened_packages': [slug for slug in request.GET.getlist('package')[:2] if slug in catalogue],
+        'cart_count': cart_item_count(request.user),
+    })
+
+
+def render_pubg_detail(request, title, art, *, product=None, unavailable=False):
+    return render(request, 'Dstore/pubg_detail.html', {
+        'package_title': title.translate(COD_DIGITS),
+        'catalog_art': art,
+        'product': product,
+        'unavailable': unavailable,
+        'cart_count': cart_item_count(request.user),
+    })
+
+
+def pubg_store(request):
+    catalogue = {}
+    for amount in (*PUBG_PACKS, *PUBG_UNAVAILABLE_PACKS):
+        entry = pubg_preview(amount)
+        catalogue[entry['slug']] = entry
+    products = Product.objects.filter(
+        category__slug__in=PUBG_SLUGS, product_type='currency', is_active=True,
+    ).order_by('price', 'pk')
+    for product in products:
+        entry = catalogue.setdefault(product.slug, {
+            'slug': product.slug, 'filter': 'uc', 'label': PUBG_LABEL, 'art': PUBG_COIN_ART,
+        })
+        entry.update(product=product, title=product.title, unavailable=False)
+
+    query = request.GET.get('q', '').strip()[:100]
+    terms = query.lower().translate(COD_SEARCH).split()
+    for index, entry in enumerate(catalogue.values()):
+        entry['operator'] = index % 4 + 1
+        entry['title'] = entry['title'].translate(COD_DIGITS)
+        entry['units'] = entry.get('units', '').translate(COD_DIGITS)
+        search_text = ' '.join((entry['title'], entry['units'], entry['label'], entry['slug']))
+        entry['search_match'] = all(term in search_text.lower().translate(COD_SEARCH) for term in terms)
+
+    return render(request, 'Dstore/pubg_store.html', {
+        'catalogue': catalogue.values(),
+        'query': query,
+        'has_matches': any(entry['search_match'] for entry in catalogue.values()),
+        'compare_view': request.GET.get('view') == 'compare',
+        'opened_packages': [slug for slug in request.GET.getlist('package')[:2] if slug in catalogue],
+        'cart_count': cart_item_count(request.user),
+    })
+
+
+def fire_store(request):
+    catalogue = {slug: entry.copy() for slug, entry in FIRE_PREVIEWS.items()}
+    products = Product.objects.filter(
+        slug__in=catalogue, category__slug__in=FIRE_SLUGS, is_active=True,
+        product_type__in=(*PRODUCT_SECTIONS, 'gift_card'),
+    )
+    for product in products:
+        catalogue[product.slug].update(product=product, title=product.title, gift_code=product.product_type == 'gift_card')
+
+    return render_gem_catalogue(
+        request, 'Dstore/fire_store.html', catalogue, [(group, label) for group, label, _ in FIRE_SECTIONS],
+        store_base='Dstore/_fire_base.html', game_name='فری فایر',
+        products_anchor='fire-products', store_class='fire-store', fire_order=True,
+    )
+
+
+def royale_store(request):
+    labels = dict(ROYALE_FILTERS)
+    filters_by_type = {'currency': 'gems', 'battle_pass': 'passes', 'special_offer': 'offers'}
+    catalogue = {
+        slug: dict(entry, slug=slug, label=labels[entry['filter']])
+        for slug, entry in ROYALE_CATALOGUE.items()
+    }
+    products = Product.objects.filter(
+        category__slug__in=ROYALE_SLUGS, is_active=True, product_type__in=PRODUCT_SECTIONS,
+    ).order_by('price', 'pk')
+    for product in products:
+        option = ROYALE_OPTIONS.get(product.slug)
+        if option:
+            if product.product_type == 'special_offer':
+                catalogue[option['parent']].setdefault('starting_price', product.price)
+            continue
+        group = filters_by_type[product.product_type]
+        entry = catalogue.setdefault(product.slug, {
+            'slug': product.slug, 'filter': group, 'label': labels[group], 'art': ROYALE_ART,
+        })
+        entry.update(product=product, title=product.title)
+    return render_gem_catalogue(
+        request, 'Dstore/royale_store.html', catalogue, ROYALE_FILTERS,
+        store_base='Dstore/_royale_base.html', game_name='کلش رویال',
+        products_anchor='royale-products', store_class='royale-store', royale_order=True,
+    )
+
+
+def render_gem_catalogue(request, template, catalogue, filters, **page):
+    query = request.GET.get('q', '').strip()[:100]
+    terms = query.lower().translate(COD_SEARCH).split()
+    for entry in catalogue.values():
+        entry['title'] = entry['title'].translate(COD_DIGITS)
+        entry['units'] = entry.get('units', '').translate(COD_DIGITS)
+        search_text = ' '.join((entry['title'], entry['units'], entry['label'], entry['slug'], entry.get('subtitle', ''),
+                                ' '.join(entry.get('choices', {}).values())))
+        entry['search_match'] = all(term in search_text.lower().translate(COD_SEARCH) for term in terms)
+
+    return render(request, template, {
+        **page,
+        'catalogue': catalogue.values(),
+        'filters': filters,
+        'query': query,
+        'has_matches': any(entry['search_match'] for entry in catalogue.values()),
+        'compare_view': request.GET.get('view') == 'compare',
+        'opened_packages': [slug for slug in dict.fromkeys(request.GET.getlist('package')[:2]) if slug in catalogue],
+        'cart_count': cart_item_count(request.user),
     })
 
 
@@ -263,7 +453,14 @@ def clans_skin_groups():
 
 
 def clans_skins_view(request):
-    return render(request, 'Dstore/clans_skins.html', {'skin_groups': clans_skin_groups()})
+    skin_groups = clans_skin_groups()
+    return render(request, 'Dstore/clans_skins.html', {
+        'skin_groups': skin_groups,
+        'skin_count': sum(len(skins) for _, _, skins in skin_groups),
+        'showcase_skins': [CLANS_SKINS[slug] for slug in (
+            'wolf-king', 'eternal-warden', 'hydra-duke',
+        )],
+    })
 
 
 def clans_skin_view(request, slug):
@@ -288,96 +485,94 @@ def clans_gem_view(request, amount):
         is_active=True, product_type='currency',
     ).exists():
         return redirect('Dstore:product_detail', preview['slug'])
-    return render(request, 'Dstore/product_detail.html', {
-        'offer': preview, 'clans_products': True, 'category_slug': CLANS_SLUGS[0],
-    })
+    return render_clans_detail(request, preview['slug'], preview)
+
+
+def clans_offer_view(request, slug):
+    preview = CLANS_OFFERS.get(slug) or CLANS_OPTIONS.get(slug)
+    if preview is None:
+        raise Http404
+    if Product.objects.filter(
+        category__slug__in=CLANS_SLUGS, slug=slug,
+        is_active=True, product_type__in=PRODUCT_SECTIONS,
+    ).exists():
+        return redirect('Dstore:product_detail', slug)
+    return render_clans_detail(request, slug, preview)
+
+
+def clans_catalogue():
+    entries = [clans_gem_preview(amount) for amount in CLANS_GEMS]
+    entries.extend(dict(entry, slug=slug) for slug, entry in CLANS_OFFERS.items())
+    for slug in CLANS_FEATURED_SKINS:
+        skin = CLANS_SKINS[slug]
+        entries.append({
+            'slug': f'clans-skin-{slug}', 'skin_slug': slug, 'filter': 'skins',
+            'title': skin['title'], 'subtitle': skin['name'],
+            'art': skin.get('art', 'Dstore/art/clans-guardian.webp'),
+            'soft_art': skin.get('art_opaque') or skin.get('art_wide'),
+        })
+    labels = dict(CLANS_FILTERS)
+    return {entry['slug']: dict(entry, label=labels[entry['filter']]) for entry in entries}
+
+
+def clans_store(request):
+    if request.GET.get('tab') == 'skins':
+        return redirect('Dstore:clans_skins')
+    catalogue = clans_catalogue()
+    labels = dict(CLANS_FILTERS)
+    filters_by_type = {'currency': 'gems', 'battle_pass': 'passes', 'special_offer': 'offers', 'skin': 'skins'}
+    products = Product.objects.filter(
+        category__slug__in=CLANS_SLUGS, is_active=True, product_type__in=CLANS_PRODUCT_TYPES,
+    ).order_by('price', 'pk')
+    for product in products:
+        option = CLANS_OPTIONS.get(product.slug)
+        if option:
+            if product.product_type in PRODUCT_SECTIONS:
+                catalogue[option['parent']].setdefault('starting_price', product.price)
+            continue
+        group = filters_by_type[product.product_type]
+        skin = CLANS_SKINS.get(product.slug.removeprefix('clans-skin-')) if group == 'skins' else None
+        entry = catalogue.setdefault(product.slug, {
+            'slug': product.slug, 'filter': group, 'label': labels[group],
+            'art': skin.get('art', CLANS_CHEST_ART) if skin else CLANS_CHEST_ART,
+        })
+        if skin:
+            entry.update(skin_slug=skin['slug'], subtitle=skin['name'],
+                         soft_art=skin.get('art_opaque') or skin.get('art_wide'))
+        entry.update(product=product, title=product.title)
+    return render_gem_catalogue(
+        request, 'Dstore/clans_store.html', catalogue, CLANS_FILTERS,
+        store_base='Dstore/_clans_base.html', game_name='کلش آف کلنز',
+        products_anchor='shop-clans-gems', store_class='clans-store', clans_order=True,
+    )
 
 
 def category_detail_view(request, category_slug):
-    game_slug = next(
-        (slug for slug, (_, _, aliases) in GAMES.items() if category_slug in (slug, *aliases)),
-        None,
-    )
-    art = None
-    if game_slug:
-        name, art, aliases = GAMES[game_slug]
-        categories = Category.objects.filter(slug__in=(game_slug, *aliases))
-    else:
-        category = get_object_or_404(Category, slug=category_slug)
-        name = category.name
-        categories = Category.objects.filter(pk=category.pk)
+    if category_slug in COD_SLUGS:
+        return cod_store(request)
+    if category_slug in PUBG_SLUGS:
+        return pubg_store(request)
+    if category_slug in FIRE_SLUGS:
+        return fire_store(request)
+    if category_slug in ROYALE_SLUGS:
+        return royale_store(request)
+    if category_slug in CLANS_SLUGS:
+        return clans_store(request)
+    category = get_object_or_404(Category, slug=category_slug)
 
-    sections = PRODUCT_SECTIONS.copy()
-    if art == 'cod':
-        sections['currency'] = 'بسته‌های سی‌پی'
-    if art == 'fire':
-        sections['currency'] = 'بسته‌های جم موجود'
-        sections['gift_card'] = 'کدهای گیفت موجود'
-    if art == 'clans':
-        sections = {'currency': 'بسته‌های جم موجود'}
-        if request.GET.get('tab') == 'skins':
-            return redirect('Dstore:clans_skins')
-    products_by_type = {kind: [] for kind in sections}
+    products_by_type = {kind: [] for kind in PRODUCT_SECTIONS}
 
     products = Product.objects.filter(
-        category__in=categories, is_active=True, product_type__in=sections,
+        category=category, is_active=True, product_type__in=PRODUCT_SECTIONS,
     ).select_related('category').order_by('price', 'pk')
-    active_slugs = set()
     for product in products:
         products_by_type[product.product_type].append((product, product_art(product)))
-        active_slugs.add(product.slug)
 
     return render(request, 'Dstore/category_detail.html', {
-        'category_name': name,
-        'banner_art': f'Dstore/art/{art}-store-hero.webp' if art else None,
-        'banner_frame': (
-            'Dstore/art/cod-store-frame.png' if art == 'cod'
-            else f'Dstore/art/{art}-store-frame.webp' if art else None
-        ),
+        'category_name': category.name,
         'product_sections': [
             (kind, title, products_by_type[kind])
-            for kind, title in sections.items()
+            for kind, title in PRODUCT_SECTIONS.items()
             if products_by_type[kind]
         ],
-        'cod_products': art == 'cod',
-        'royale_products': art == 'clash',
-        'pubg_products': art == 'pubg',
-        'fire_products': art == 'fire',
-        'clans_products': art == 'clans',
-        'featured_clans_skins': [
-            CLANS_SKINS[slug] for slug in ('titan-king', 'titan-queen', 'titan-champion')
-        ] if art == 'clans' else [],
-        'clans_sections': [
-            ('clans-gems', 'بسته‌های جم کلش آف کلنز', [
-                clans_gem_preview(amount) for amount in CLANS_GEMS
-                if f'clans-gems-{amount}' not in active_slugs
-            ]),
-        ] if art == 'clans' else [],
-        'fire_sections': [
-            (group, title, [FIRE_PREVIEWS[slug] for slug, _ in entries if slug not in active_slugs])
-            for group, title, entries in FIRE_SECTIONS
-        ] if art == 'fire' else [],
-        'pubg_sections': [
-            (group, title, [
-                pubg_preview(amount) for amount in amounts
-                if f'pubg-uc-{amount}' not in active_slugs
-            ])
-            for group, title, amounts in (
-                ('uc', 'بسته‌های یوسی', PUBG_PACKS),
-                ('uc-unavailable', 'بسته‌های ناموجود', PUBG_UNAVAILABLE_PACKS),
-            )
-        ] if art == 'pubg' else [],
-        'royale_sections': [
-            (group, title, [royale_preview(slug) for slug in entries if slug not in active_slugs])
-            for group, (title, entries) in ROYALE_PRODUCTS.items()
-        ] if art == 'clash' else [],
-        'preview_packs': [
-            (group, title, [
-                pack_preview(group, amount) for amount in amounts
-                if f'cp-{group}-{amount}' not in active_slugs
-            ]) for group, (title, amounts) in COD_PACKS.items()
-        ] if art == 'cod' else [],
-        'preview_offers': [
-            offer_preview(slug) for slug in COD_OFFERS if slug not in active_slugs
-        ] if art == 'cod' else (),
     })

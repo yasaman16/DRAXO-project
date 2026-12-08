@@ -70,10 +70,7 @@
         linear-gradient(160deg, #191d26, #0b0c10);
 }
 .player-card[data-game="draxo"] .player-avatar-draxo {
-    background: radial-gradient(ellipse at 50% 24%, var(--panel-glow), #10141d 78%);
-    border-color: var(--rank-color);
     box-shadow: inset 0 0 12px var(--panel-glow), 0 0 16px var(--panel-glow);
-    overflow: hidden;
 }
 .draxo-card-ornament {
     display: grid;
@@ -114,4 +111,111 @@
     display: block;
     width: 100%;
     height: auto;
+}
+
+[data-avatar-color="sky"] { --draxo-avatar-bg: #b4e6f4; }
+[data-avatar-color="lilac"] { --draxo-avatar-bg: #c8b3ee; }
+[data-avatar-color="periwinkle"] { --draxo-avatar-bg: #ccd0fa; }
+[data-avatar-color="pink"] { --draxo-avatar-bg: #ffd1de; }
+[data-avatar-color="peach"] { --draxo-avatar-bg: #ffddbc; }
+[data-avatar-color="mint"] { --draxo-avatar-bg: #afeaa9; }
+[data-avatar-color="yellow"] { --draxo-avatar-bg: #ffeb9c; }
+
+.player-avatar:is(.player-avatar-draxo, .player-avatar-comic),
+.header-player-link .player-avatar:is(.player-avatar-draxo, .player-avatar-comic) {
+    overflow: hidden;
+    background-color: var(--draxo-avatar-bg, #b4e6f4);
+    border-color: color-mix(in srgb, var(--draxo-avatar-bg, #b4e6f4) 75%, #161829);
+    background-image: var(--avatar-sheet);
+    background-size: 200% 200%;
+    background-position: var(--portrait-position, left top);
+    background-repeat: no-repeat;
+}
+.player-avatar-draxo { --avatar-sheet: url("draxo/avatars/portraits.png"); }
+.player-avatar-comic[data-avatar-game="codm"] { --avatar-sheet: url("codm/avatars/portraits.webp"); }
+.player-avatar-comic[data-avatar-game="royale"] { --avatar-sheet: url("royale/avatars/portraits.webp"); }
+.player-avatar-comic[data-avatar-game="fire"] { --avatar-sheet: url("fire/avatars/portraits.webp"); }
+.player-avatar-comic[data-avatar-game="pubg"] { --avatar-sheet: url("pubg/avatars/portraits.webp"); }
+.player-avatar-comic[data-avatar-game="codm"] { --extra-avatar-sheet: url("codm/avatars/portraits-extra.webp"); }
+.player-avatar-comic[data-avatar-game="royale"] { --extra-avatar-sheet: url("royale/avatars/portraits-extra.webp"); }
+.player-avatar-comic[data-avatar-game="fire"] { --extra-avatar-sheet: url("fire/avatars/portraits-extra.webp"); }
+.player-avatar-comic[data-avatar-game="pubg"] { --extra-avatar-sheet: url("pubg/avatars/portraits-extra.webp"); }
+.player-avatar-comic[data-avatar-game="draxo"] { --extra-avatar-sheet: url("draxo/avatars/portraits-extra.webp"); }
+.player-avatar-comic:is([data-avatar$="-e"], [data-avatar$="-f"], [data-avatar$="-g"], [data-avatar$="-h"]) {
+    --avatar-sheet: var(--extra-avatar-sheet);
+}
+.player-avatar-comic[data-avatar$="-f"],
+.player-avatar-comic[data-avatar$="-b"],
+.player-avatar-draxo[data-avatar="draxo-arad"] { --portrait-position: right top; }
+.player-avatar-comic[data-avatar$="-g"],
+.player-avatar-comic[data-avatar$="-c"],
+.player-avatar-draxo[data-avatar="draxo-nika"] { --portrait-position: left bottom; }
+.player-avatar-comic[data-avatar$="-h"],
+.player-avatar-comic[data-avatar$="-d"],
+.player-avatar-draxo[data-avatar="draxo-sam"] { --portrait-position: right bottom; }
+
+.draxo-avatar-picker {
+    display: grid;
+    grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.85rem, 3vw, 2rem);
+    padding: clamp(.75rem, 2.4vw, 1.4rem);
+    margin-block: .5rem;
+    border: 1px solid #525578;
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 86% 20%, #5e6db23a, transparent 60%), #141421;
+    color: #f5f2ff;
+}
+.draxo-avatar-preview { display: grid; justify-items: center; gap: .75rem; }
+.draxo-avatar-preview .player-avatar {
+    inline-size: min(100%, 9.5rem);
+    border-radius: .9rem;
+    box-shadow: 0 10px 24px #12101c, 0 0 22px color-mix(in srgb, var(--draxo-avatar-bg) 26%, transparent);
+}
+.draxo-avatar-controls { display: grid; gap: .85rem; }
+.draxo-avatar-picker .draxo-avatar-controls legend { color: #eeebff; font-size: .85rem; margin-block-end: .4rem; }
+.draxo-avatar-colors, .draxo-avatar-portraits { display: flex; flex-wrap: wrap; gap: .55rem; }
+.draxo-avatar-option { position: relative; display: grid; place-items: center; cursor: pointer; min-inline-size: 2rem; min-block-size: 2rem; }
+.draxo-avatar-portraits:has(.avatar-option-name) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-inline-size: 28rem;
+}
+.draxo-avatar-option:has(.avatar-option-name) { gap: .32rem; align-content: start; min-inline-size: 0; }
+.avatar-option-name { font-size: .72rem; color: #e3dff1; text-align: center; line-height: 1.45; }
+.draxo-hidden-label, .draxo-avatar-option input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.draxo-color-swatch { inline-size: 1.45rem; aspect-ratio: 1; background: var(--draxo-avatar-bg); border-radius: 50%; }
+.draxo-avatar-option :is(.draxo-color-swatch, .player-avatar) { border: 1px solid #f6f2ff44; }
+.draxo-avatar-portraits .player-avatar { inline-size: 2.45rem; }
+.draxo-avatar-option:has(.avatar-option-name) .player-avatar { inline-size: min(100%, 4.25rem); }
+.draxo-avatar-option input:checked + span { outline: 2px solid #80e3fa; outline-offset: 2px; }
+.draxo-avatar-option input:focus-visible + span { outline: 2px dashed #fff; outline-offset: 3px; }
+.draxo-avatar-random {
+    padding: .38rem .55rem;
+    border: 1px solid #7778a2;
+    border-radius: .55rem;
+    background: #23253b;
+    color: #efeaff;
+    font: inherit;
+    font-size: .75rem;
+    cursor: pointer;
+}
+.draxo-avatar-random:hover { background: #34365a; }
+.avatar-collection { margin-block-start: .55rem; }
+.avatar-collection summary { width: fit-content; color: #c9c4db; font-size: .8rem; cursor: pointer; }
+.avatar-collection .draxo-avatar-portraits { margin-block: .5rem; }
+.player-form:has(.draxo-avatar-picker) .player-submit { background: linear-gradient(110deg, #b8a6ff, #87dcf1); color: #121320; }
+@media (max-width: 540px), (min-width: 651px) and (max-width: 850px) {
+    .player-signup .draxo-avatar-picker { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .player-signup .draxo-avatar-preview { grid-template-columns: 5.5rem minmax(0, 1fr); justify-items: start; align-items: center; }
+}
+@media (max-width: 540px) {
+    .draxo-avatar-picker { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .draxo-avatar-preview { grid-template-columns: 5.5rem minmax(0, 1fr); justify-items: start; align-items: center; }
 }

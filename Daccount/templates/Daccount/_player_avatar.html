@@ -1,7 +1,13 @@
 {% load static %}
-<span class="player-avatar{% if game == 'royale' %} player-avatar-royale{% elif game == 'fire' %} player-avatar-fire{% elif game == 'draxo' %} player-avatar-draxo{% endif %}" aria-hidden="true">
-    {% if game == 'draxo' %}
-        <img src="{% static 'Daccount/draxo/avatars/dragon.webp' %}" alt="" width="256" height="256">
+{% if game == 'draxo' %}
+    {% firstof avatar 'draxo-roya' as avatar %}
+{% elif game %}
+    {% firstof avatar game|add:'-comic-a' as avatar %}
+{% endif %}
+<span class="player-avatar{% if avatar and '-comic-' in avatar %} player-avatar-comic{% elif game == 'royale' %} player-avatar-royale{% elif game == 'fire' %} player-avatar-fire{% elif game == 'draxo' %} player-avatar-draxo{% endif %}"
+      data-avatar="{{ avatar|default:'' }}"{% if color or game == 'draxo' or avatar and '-comic-' in avatar %} data-avatar-color="{{ color|default:'sky' }}"{% endif %}
+      data-avatar-game="{{ game }}" aria-hidden="true">
+    {% if game == 'draxo' or '-comic-' in avatar %}
     {% elif game == 'royale' and avatar %}
         {% static 'Dpages/art/royale-cards/'|add:avatar|add:'.png' as avatar_url %}
         <img src="{{ avatar_url }}" alt="" width="256" height="256">

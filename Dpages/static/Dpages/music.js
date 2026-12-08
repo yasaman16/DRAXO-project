@@ -1,13 +1,43 @@
 ﻿(() => {
-    document.querySelectorAll('[data-music-close]').forEach(button => {
-        const playlist = button.closest('details');
-        const summary = playlist.querySelector('summary');
-        button.hidden = false;
-        button.addEventListener('click', () => {
-            playlist.open = false;
-            summary.focus();
+    const library = document.querySelector('[data-music-library]');
+    if (library) {
+        const collections = [...library.querySelectorAll('[data-music-collection]')];
+        const playlists = library.querySelectorAll('[data-music-playlist]');
+
+        function showPlaylist(collection) {
+            const active = library.querySelector(collection.hash);
+            collections.forEach(link => {
+                if (link === collection) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+            playlists.forEach(playlist => {
+                playlist.hidden = playlist !== active;
+                playlist.toggleAttribute('data-music-active', playlist === active);
+            });
+            return active;
+        }
+
+        function selectFromHash() {
+            const match = collections.find(link => link.hash === window.location.hash);
+            showPlaylist(match || collections[0]);
+        }
+
+        collections.forEach(collection => {
+            collection.addEventListener('click', event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                const playlist = showPlaylist(collection);
+                window.history.replaceState(window.history.state, '', collection.hash);
+                if (event.detail === 0) playlist.querySelector('h2').focus({preventScroll: true});
+                const bounds = playlist.getBoundingClientRect();
+                if (bounds.top < 0 || bounds.top + Math.min(bounds.height, 180) > window.innerHeight) {
+                    playlist.scrollIntoView({block: 'start'});
+                }
+            });
         });
-    });
+        window.addEventListener('hashchange', selectFromHash);
+        selectFromHash();
+    }
 
     const audio = document.querySelector('#site-music');
     const toggle = document.querySelector('#music-toggle');
@@ -46,7 +76,7 @@
         previews.forEach(button => {
             const active = playing && preview === button.dataset.musicPreview;
             button.setAttribute('aria-pressed', String(active));
-            button.textContent = active ? 'توقف' : 'پخش';
+            button.title = active ? 'توقف' : 'پخش';
         });
     }
 

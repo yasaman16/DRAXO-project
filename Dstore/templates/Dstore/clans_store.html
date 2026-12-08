@@ -1,0 +1,27 @@
+{% extends 'Dstore/_gem_store.html' %}
+{% load static %}
+
+{% block gem_hero %}
+    <h1>فروشگاه <span>کلش آف کلنز</span></h1>
+    <p>جم، گلد پس، آفر و پوسته‌های قهرمانان</p>
+    <div class="clans-hero-actions">
+        <a class="cod-button cod-button-primary" href="#{{ products_anchor }}">دیدن محصولات</a>
+        <a class="cod-button" href="{% url 'Dstore:clans_skins' %}">دیدن پوسته‌های بیشتر</a>
+    </div>
+{% endblock %}
+
+{% block gem_store_help %}
+{% if not compare_view %}
+    <section class="cod-shell clans-guide" aria-labelledby="clans-guide-title">
+        <div>
+            <h2 id="clans-guide-title">راهنمای ثبت سفارش</h2>
+            <ol>
+                <li>بستهٔ جم، پاس، آفر یا پوستهٔ موردنظرت را انتخاب کن.</li>
+                <li>ایمیل متصل به سوپرسل آیدی و تعداد را وارد کن.</li>
+                <li>ایمیل مقصد و مبلغ را در سبد خرید بررسی و سفارش را ثبت کن.</li>
+            </ol>
+        </div>
+        <img src="{% static 'Dstore/art/clans-explorer.webp' %}" width="520" height="760" alt="" loading="lazy" decoding="async">
+    </section>
+{% endif %}
+{% endblock %}

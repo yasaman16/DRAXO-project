@@ -34,12 +34,16 @@ class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product, on_delete=models.PROTECT)
     quantity = models.PositiveIntegerField(default=1)
+    player_uid = models.CharField(max_length=24, blank=True, default='')
+    player_name = models.CharField(max_length=80, blank=True, default='')
+    supercell_email = models.EmailField(blank=True, default='')
     price = models.DecimalField(max_digits=12, decimal_places=0) # قیمت لحظه خرید
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['order', 'product'], name='dorder_one_line_per_product',
+                fields=['order', 'product', 'player_uid', 'supercell_email'],
+                name='dorder_one_line_per_recipient_product',
             ),
         ]
 

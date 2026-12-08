@@ -41,6 +41,7 @@ urlpatterns = [
     path('', include('Dpages.urls')), 
     path('Dorder/', include('Dorder.urls')),
     path('blog/', include('Dblog.urls')),
+    path('contact/', include('Dsupport.urls')),
 ]
 
 if settings.DEBUG:

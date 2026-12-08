@@ -8,7 +8,9 @@ function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     if (!themeButton) return;
     themeButton.setAttribute('aria-pressed', String(theme === 'light'));
-    themeButton.textContent = theme === 'light' ? 'حالت شب' : 'حالت روز';
+    const label = theme === 'light' ? 'حالت شب' : 'حالت روز';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
 }
 function syncTheme() {
     applyTheme(readTheme() === 'light' ? 'light' : 'dark');

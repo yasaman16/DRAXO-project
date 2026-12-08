@@ -1,17 +1,25 @@
 {% load static %}
-<section class="player-card{% if card_rank %} player-card-framed{% endif %}" aria-labelledby="player-heading" data-rank="{{ card_rank }}" data-game="{{ card_game }}">
-    {% if card_rank %}
+<section class="player-card{% if arena_card and not preview_rank %} player-card-arena{% elif card_rank %} player-card-framed{% endif %}" aria-labelledby="player-heading" data-rank="{{ card_rank }}" data-game="{{ card_game }}">
+    {% if card_rank and not arena_card or card_rank and preview_rank %}
         {% static 'Daccount/'|add:card_game|add:'/ranks/'|add:card_rank|add:'.png' as frame_url %}
         <img class="player-rank-frame" src="{{ frame_url }}?v=2" alt="" width="2172" height="724">
     {% endif %}
     <div class="player-identity">
-        {% include 'Daccount/_player_avatar.html' with avatar=user.player_avatar game=card_game only %}
+        {% if preview_rank and user.player_game != 'draxo' %}
+            {% include 'Daccount/_player_avatar.html' with game=card_game only %}
+        {% else %}
+            {% include 'Daccount/_player_avatar.html' with avatar=user.player_avatar color=user.player_avatar_color game=card_game only %}
+        {% endif %}
         <div>
-            <p class="player-game-name" lang="en" dir="ltr">{{ card_game_label }}</p>
-            <h1 id="player-heading" dir="auto">{{ user.player_name|default:user.username }}</h1>
+            <p class="player-game-name"{% if card_game != 'draxo' %} lang="en" dir="ltr"{% endif %}>{{ card_game_label }}</p>
+            {% if dashboard %}
+                <h3 id="player-heading" dir="auto">{{ user.player_name|default:user.username }}</h3>
+            {% else %}
+                <h1 id="player-heading" dir="auto">{{ user.player_name|default:user.username }}</h1>
+            {% endif %}
         </div>
     </div>
-    {% if card_game == 'draxo' %}
+    {% if card_game == 'draxo' and not arena_card or card_game == 'draxo' and preview_rank %}
         <span class="draxo-card-ornament" aria-hidden="true"></span>
     {% endif %}
     <div class="player-rank">

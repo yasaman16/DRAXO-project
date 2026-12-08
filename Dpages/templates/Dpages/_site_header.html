@@ -1,0 +1,83 @@
+{% load static %}
+{% with route=request.resolver_match %}
+<header class="site-header masthead-dragon{% if masthead_theme %} masthead-{{ masthead_theme }}{% endif %}">
+    <div class="masthead-shell">
+        <div class="masthead-row">
+            <a class="wordmark masthead-brand" href="{% url 'Dpages:home' %}" dir="ltr">
+                <img class="masthead-emblem" src="{% static 'Dpages/art/header-emblem.webp' %}" alt="" width="256" height="164">
+                <b>DRAXO <span>SHOP</span></b>
+            </a>
+            <nav class="masthead-nav{% if masthead_shop %} masthead-nav-with-orders{% endif %}" aria-label="منوی اصلی">
+                <a href="{% url 'Dpages:home' %}"{% if route.url_name == 'home' and route.namespace == 'Dpages' %} aria-current="page"{% endif %}>صفحه اصلی</a>
+                <a href="{% url 'Dstore:store_home' %}"{% if route.namespace == 'Dstore' %} aria-current="true"{% endif %}>فروشگاه</a>
+                <a href="{% url 'Dpages:home' %}#games">بازی‌ها</a>
+                <a href="{% url 'Dpages:events' %}"{% if route.url_name == 'events' or route.url_name == 'game_events' %} aria-current="true"{% endif %}>رویدادها</a>
+                <a href="{% url 'Dpages:game_calendar' %}"{% if route.url_name == 'game_calendar' or route.url_name == 'game_detail' %} aria-current="true"{% endif %}>تقویم</a>
+                <a href="{% url 'Dblog:post_list' %}"{% if route.namespace == 'Dblog' %} aria-current="true"{% endif %}>مقالات</a>
+                <a href="{% url 'Dpages:about' %}"{% if route.url_name == 'about' %} aria-current="page"{% endif %}>درباره ما</a>
+                <a href="{% url 'Dsupport:contact' %}"{% if route.namespace == 'Dsupport' %} aria-current="page"{% endif %}>ارتباط با ما</a>
+                {% if masthead_shop %}
+                    <a href="{% url 'Daccount:profile' %}?shop={{ masthead_shop }}">سفارش‌ها</a>
+                {% endif %}
+            </nav>
+            <form class="masthead-search" role="search" action="{% url 'Dpages:home' %}#popular">
+                <button class="masthead-control" type="submit" aria-label="جست‌وجو"><i class="masthead-search-icon" aria-hidden="true"></i></button>
+                <input type="search" name="q" aria-label="جست‌وجوی ارز بازی" placeholder="جست‌وجو در DRAXO SHOP" value="{{ currency_query }}">
+            </form>
+            <div class="masthead-tools">
+                {% include 'Dpages/_theme_button.html' %}
+                {% include 'Dpages/_music_player.html' %}
+                <a class="masthead-control masthead-cart" href="{% url 'Dorder:cart_detail' %}" aria-label="سبد خرید{% if masthead_shop %}، {{ cart_count }} بسته{% endif %}" title="سبد خرید">
+                    <i class="masthead-cart-icon" aria-hidden="true"></i>
+                    {% if masthead_shop %}<span class="masthead-cart-count" aria-hidden="true">{{ cart_count }}</span>{% endif %}
+                </a>
+                {% if user.is_authenticated %}
+                    <a class="masthead-control header-player-link" href="{% url 'Daccount:profile' %}"
+                       data-game="{{ user.player_game }}" data-rank="{{ user.display_rank }}"
+                       aria-label="حساب من{% if user.player_game %}، {{ user.get_player_game_display }}{% endif %}{% if user.player_game and user.display_rank %}، {{ user.display_rank_label }}{% endif %}"
+                       title="حساب من">
+                        {% if user.player_game %}
+                            {% include 'Daccount/_player_avatar.html' with avatar=user.player_avatar color=user.player_avatar_color game=user.player_game only %}
+                        {% else %}
+                            <i class="masthead-account-icon" aria-hidden="true"></i>
+                        {% endif %}
+                    </a>
+                {% else %}
+                    <a class="masthead-control" href="{% url 'Daccount:login' %}" aria-label="ورود به حساب یا ثبت‌نام" title="ورود به حساب">
+                        <i class="masthead-account-icon" aria-hidden="true"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <nav class="masthead-shortcuts" aria-label="میان‌برهای خرید و ابزارها">
+            <a href="{% url 'Dstore:category_detail' 'call-of-duty-mobile' %}"><b class="shortcut-cp" dir="ltr" aria-hidden="true">CP</b> سی‌پی کالاف</a>
+            <a href="{% url 'Dstore:category_detail' 'pubg-mobile' %}"><b class="shortcut-uc" dir="ltr" aria-hidden="true">UC</b> یوسی پابجی</a>
+            <a href="{% url 'Dstore:category_detail' 'free-fire' %}"{% if masthead_shop == 'free-fire' %} aria-current="page"{% endif %}>
+                <svg class="shortcut-icon" aria-hidden="true" viewBox="0 0 32 32"><path d="M3 12 9 5h14l6 7-13 15L3 12Zm0 0h26M12 5l-4 7 8 15 8-15-4-7"/></svg>
+                الماس فری فایر
+            </a>
+            <a href="{% url 'Dstore:category_detail' 'clash-royale' %}"{% if masthead_shop == 'clash-royale' %} aria-current="page"{% endif %}>
+                <svg class="shortcut-icon" aria-hidden="true" viewBox="0 0 32 32">
+                    <path d="M5 7 16 3l11 4v8c0 6-4 10-11 14C9 25 5 21 5 15Z"/>
+                    <path d="m9 12 4 3 3-5 3 5 4-3-2 9H11Z" fill="currentColor" stroke="none"/>
+                </svg>
+                کلش رویال
+            </a>
+            <a href="{% url 'Dstore:category_detail' 'clash-of-clans' %}"{% if masthead_shop == 'clash-of-clans' %} aria-current="page"{% endif %}>
+                <svg class="shortcut-icon shortcut-clans" aria-hidden="true" viewBox="0 0 32 32">
+                    <path d="M4.5 7.5 16 4l11.5 3.5-.9 8.6C26 22 22 26 16 28.5c-6-2.5-10-6.5-10.6-12.4Z"/>
+                    <path d="M9 10.5 16 8l7 2.5-.8 5.2c-.4 3.3-2.3 6-6.2 8.3" opacity=".55"/>
+                </svg>
+                کلش آف کلنز
+            </a>
+            <a class="shortcut-gold" href="{% url 'Dpages:tools' %}">
+                <svg class="shortcut-icon" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="m5 10 5 4 2-7 4 6 4-6 2 7 5-4-3 13H8Z" fill="currentColor" stroke="none"/>
+                    <path d="M9 26h14M5 7h.01M12 4h.01M20 4h.01M27 7h.01"/>
+                </svg>
+                فهرست طلایی
+            </a>
+        </nav>
+    </div>
+</header>
+{% endwith %}

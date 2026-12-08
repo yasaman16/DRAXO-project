@@ -6,97 +6,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>پروفایل کاربری | DRAXO</title>
-    <style>
-        body { background-color: #0b0c10; color: #ffffff; margin: 0; padding: 0; }
-        .navbar { background-color: #151720; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d3748; }
-        .brand { color: #00f3ff; font-size: 24px; font-weight: 800; text-decoration: none; }
-        .nav-actions { display: flex; align-items: center; gap: 20px; }
-        .btn-logout { background-color: #ff007f; color: #ffffff; padding: 8px 16px; border: 0; border-radius: 6px; font-family: inherit; font-size: 14px; cursor: pointer; transition: 0.3s; }
-        .btn-logout:hover { background-color: #d9006c; }
-        
-        .main-container { max-width: 900px; margin: 50px auto; padding: 0 20px; }
-        .profile-home-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-block-end: 20px;
-            padding: 8px 14px;
-            border: 1px solid var(--panel-edge);
-            border-radius: 6px;
-            color: var(--rank-color);
-            background: #151720;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        .profile-home-link:hover, .profile-home-link:focus-visible {
-            border-color: var(--rank-color);
-        }
-        .card { background-color: #151720; border: 1px solid #2d3748; border-radius: 12px; padding: 30px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-        .card-title { color: #8b5cf6; font-size: 20px; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #2d3748; padding-bottom: 10px; }
-        
-        .user-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .info-item { color: #cbd5e0; font-size: 15px; }
-        .info-value { color: #ffffff; font-weight: bold; }
-        
-        .orders-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .orders-table th { text-align: right; padding: 15px 10px; color: #a0aec0; font-size: 14px; border-bottom: 1px solid #2d3748; }
-        .orders-table td { padding: 15px 10px; border-bottom: 1px solid #2d3748; color: #e2e8f0; font-size: 15px; }
-        .orders-table tr:last-child td { border-bottom: none; }
-        
-        .status { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; }
-        .status.pending { background-color: rgba(236, 201, 75, 0.1); color: #ecc94b; border: 1px solid #ecc94b; }
-        .status.completed { background-color: rgba(72, 187, 120, 0.1); color: #48bb78; border: 1px solid #48bb78; }
-        .status.canceled { background-color: rgba(245, 101, 101, 0.1); color: #f56565; border: 1px solid #f56565; }
-        
-        .empty-state { text-align: center; color: #718096; padding: 40px 0; }
-    </style>
     {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
     {% include 'Daccount/_player_styles.html' %}
-    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'Daccount/profile.css' %}?v=2">
+    {% if player_form.game_label %}<script defer src="{% static 'Daccount/draxo-avatar-picker.js' %}?v=3"></script>{% endif %}
 </head>
 <body class="profile-page">
-    <nav class="navbar">
-        <a href="/" class="brand">DRAXO</a>
-        <div class="nav-actions">
-            <span style="color: var(--day-muted, #a0aec0);">{{ user.username }}</span>
-            <form action="{% url 'Daccount:logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit" class="btn-logout">خروج از حساب</button>
-            </form>
+    <header class="navbar">
+        <div class="dashboard-bar">
+            <a href="{% url 'Dpages:home' %}" class="brand">DRAXO</a>
+            <nav class="profile-navigation" aria-label="ناوبری داشبورد">
+                <a class="profile-home-link" href="{% url 'Dpages:home' %}">صفحه اصلی</a>
+                <a class="profile-home-link" href="{{ products_url }}">صفحه محصولات</a>
+                <form action="{% url 'Daccount:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">خروج از حساب</button>
+                </form>
+            </nav>
         </div>
-    </nav>
+    </header>
 
     <main class="main-container player-dashboard" data-rank="{{ card_rank }}">
-        <a class="profile-home-link" href="{% url 'Dpages:home' %}">
-            <span aria-hidden="true">→</span>
-            بازگشت به صفحه اصلی
-        </a>
-        {% if card_game %}
-            {% include 'Daccount/_player_card.html' %}
-        {% endif %}
-        {% if rank_previews %}
-            <section class="card" aria-labelledby="rank-preview-heading">
-                <h2 class="card-title" id="rank-preview-heading">????????? ??????? ??????</h2>
-                <a class="profile-home-link" href="{% url 'Daccount:profile' %}">?????? ?? ???? ????</a>
-                <nav class="rank-preview-grid" aria-labelledby="rank-preview-heading">
-                    {% for rank, label in rank_previews %}
-                        {% static 'Daccount/draxo/ranks/'|add:rank|add:'.png' as preview_url %}
-                        <a href="?preview_rank={{ rank }}"{% if preview_rank and card_rank == rank %} aria-current="true"{% endif %} data-rank="{{ rank }}">
-                            <img src="{{ preview_url }}" alt="" width="2172" height="724" loading="lazy">
-                            {{ label }}
-                        </a>
-                    {% endfor %}
-                </nav>
+        <h1 class="dashboard-title">داشبورد بازیکن</h1>
+        <div class="dashboard-overview{% if not card_game %} dashboard-overview-single{% endif %}">
+            {% if card_game %}
+                <div class="dashboard-panel dashboard-hero">
+                    <h2 class="panel-title">کارت بازیکن</h2>
+                    {% include 'Daccount/_player_card.html' with dashboard=True arena_card=True %}
+                </div>
+            {% endif %}
+            <section class="dashboard-panel account-panel" aria-labelledby="account-details">
+                <h2 class="panel-title" id="account-details">اطلاعات حساب</h2>
+                <dl class="user-info-grid">
+                    <div class="info-item"><dt>نام کاربری</dt><dd class="info-value"><bdi>{{ user.username }}</bdi></dd></div>
+                    <div class="info-item"><dt>شماره تماس</dt><dd class="info-value"><bdi>{{ user.phone_number|default:"ثبت نشده" }}</bdi></dd></div>
+                    <div class="info-item"><dt>نوع کاربر</dt><dd class="info-value">{{ user.get_user_type_display }}</dd></div>
+                    <div class="info-item"><dt>تاریخ عضویت</dt><dd class="info-value"><bdi>{{ user.date_joined|date:"Y/m/d" }}</bdi></dd></div>
+                </dl>
             </section>
-        {% endif %}
-        <details class="card player-settings" id="player-settings"{% if player_form.errors or choosing_game %} open{% endif %}>
-            <summary>{% if user.player_game %}ویرایش کارت بازیکن{% else %}ساخت کارت بازیکن{% endif %}</summary>
+        </div>
+        <details class="dashboard-panel player-settings" id="player-settings"{% if player_form.errors or choosing_game or not user.player_game %} open{% endif %}>
+            <summary class="panel-title">{% if user.player_game %}ویرایش کارت بازیکن{% else %}ساخت کارت بازیکن{% endif %}<span class="settings-toggle" aria-hidden="true"></span></summary>
             <form method="post" action="{% url 'Daccount:edit_player' %}" class="player-form">
                 {% csrf_token %}
                 {{ player_form.non_field_errors }}
                 <nav class="player-game-options" aria-label="بازی اصلی">
                     {% for game in games %}
-                        <a href="?game={{ game.value }}#player-settings"{% if player_form.player_game.value == game.value %} aria-current="true"{% endif %} lang="en">{{ game.label }}</a>
+                        <a href="?game={{ game.value }}#player-settings"{% if player_form.player_game.value == game.value %} aria-current="true"{% endif %}{% if game.value != 'draxo' %} lang="en"{% endif %}>{{ game.label }}</a>
                     {% endfor %}
                 </nav>
                 {{ player_form.player_game.as_hidden }}
@@ -107,18 +64,9 @@
                 {% endif %}
             </form>
         </details>
-        <div class="card">
-            <h2 class="card-title">اطلاعات حساب</h2>
-            <div class="user-info-grid">
-                <div class="info-item">نام کاربری: <span class="info-value">{{ user.username }}</span></div>
-                <div class="info-item">شماره تماس: <span class="info-value">{{ user.phone_number|default:"ثبت نشده" }}</span></div>
-                <div class="info-item">نوع کاربر: <span class="info-value">{{ user.get_user_type_display }}</span></div>
-                <div class="info-item">تاریخ عضویت: <span class="info-value">{{ user.date_joined|date:"Y/m/d" }}</span></div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2 class="card-title">تاریخچه سفارشات</h2>
+        <section class="dashboard-panel dashboard-orders" aria-labelledby="dashboard-orders-title">
+            <h2 class="panel-title" id="dashboard-orders-title">تاریخچه سفارش‌ها</h2>
+            <a class="text-link" href="{% url 'Dsupport:tickets' %}">تیکت‌های پشتیبانی</a>
             {% if orders %}
                 <div class="orders-scroll" role="region" aria-label="جدول تاریخچه سفارشات" tabindex="0">
                 <table class="orders-table">
@@ -151,9 +99,28 @@
                 </table>
                 </div>
             {% else %}
-                <div class="empty-state">هنوز سفارشی ثبت نکرده‌اید.</div>
+                <div class="empty-state">
+                    <span class="order-empty-icon" aria-hidden="true">≡</span>
+                    <p>هنوز سفارشی ثبت نکرده‌اید.</p>
+                    <a class="profile-home-link" href="{{ products_url }}">مشاهده محصولات</a>
+                </div>
             {% endif %}
-        </div>
+        </section>
+        {% if rank_previews %}
+            <section class="dashboard-panel dashboard-ranks" aria-labelledby="rank-preview-heading">
+                <h2 class="panel-title" id="rank-preview-heading">پیش‌نمایش رنک‌های دراکسو</h2>
+                {% if preview_rank %}<a class="profile-home-link" href="{% url 'Daccount:profile' %}">بازگشت به رنک حساب</a>{% endif %}
+                <nav class="rank-preview-grid" aria-labelledby="rank-preview-heading">
+                    {% for rank, label in rank_previews %}
+                        {% static 'Daccount/draxo/ranks/'|add:rank|add:'.png' as preview_url %}
+                        <a href="?preview_rank={{ rank }}"{% if preview_rank and card_rank == rank %} aria-current="true"{% endif %} data-rank="{{ rank }}">
+                            <img src="{{ preview_url }}" alt="" width="2172" height="724" loading="lazy">
+                            {{ label }}
+                        </a>
+                    {% endfor %}
+                </nav>
+            </section>
+        {% endif %}
     </main>
     <div class="music-standalone">
         {% include 'Dpages/_music_player.html' %}

@@ -1,0 +1,45 @@
+<div class="cod-drawer-row">
+    <label for="{{ prefix }}-quantity">تعداد</label>
+    <div class="cod-stepper" dir="ltr">
+        <button type="button" data-step="-1" aria-label="کم کردن تعداد">−</button>
+        <input type="number" id="{{ prefix }}-quantity" inputmode="numeric" name="quantity" value="1" min="1" max="99" required>
+        <button type="button" data-step="1" aria-label="زیاد کردن تعداد">+</button>
+    </div>
+</div>
+{% if royale_order or clans_order %}
+<div class="cod-drawer-row cod-drawer-player">
+    <label for="{{ prefix }}-supercell-email">ایمیل سوپرسل آیدی</label>
+    <div>
+        <input type="email" id="{{ prefix }}-supercell-email" name="supercell_email" dir="ltr" autocomplete="email"
+               maxlength="254" placeholder="name@example.com" required {% if not can_order %}disabled{% endif %}>
+        <details>
+            <summary>ایمیل سوپرسل آیدی را از کجا پیدا کنم؟</summary>
+            <p>در تنظیمات {% if clans_order %}کلش آف کلنز{% else %}کلش رویال{% endif %} بخش Supercell ID را باز کن و ایمیل متصل به حساب بازی را بررسی کن.</p>
+        </details>
+    </div>
+</div>
+{% elif not gift_code %}
+<div class="cod-drawer-row cod-drawer-player" data-cod-player-row>
+    <label for="{{ prefix }}-player">{% if fire_order %}شناسهٔ فری فایر (UID){% else %}شناسهٔ بازیکن{% endif %}</label>
+    <div>
+        <input id="{{ prefix }}-player" name="player_uid" inputmode="numeric" autocomplete="off" maxlength="24"
+               pattern="[0-9۰-۹٠-٩]{1,24}" placeholder="شناسهٔ بازیکن را وارد کنید" required {% if not can_order %}disabled{% endif %}>
+        <details>
+            <summary>راهنمای پیدا کردن شناسه</summary>
+            <p>در بازی، پروفایل بازیکن را باز کن و شناسهٔ عددی‌ات را از بخش اطلاعات پروفایل کپی کن.</p>
+        </details>
+    </div>
+</div>
+{% endif %}
+{% if pubg_order %}
+<div class="cod-drawer-row cod-drawer-player">
+    <label for="{{ prefix }}-player-name">نام داخل بازی</label>
+    <input id="{{ prefix }}-player-name" name="player_name" maxlength="80"
+           placeholder="نام داخل بازی (اختیاری)" {% if not can_order %}disabled{% endif %}>
+</div>
+{% else %}
+<div class="cod-drawer-row">
+    <span>روش دریافت</span>
+    <strong class="cod-delivery" data-cod-delivery>{% if royale_order or clans_order %}از طریق سوپرسل آیدی{% elif gift_code %}دریافت کد گیفت{% else %}{% if not fire_order %}<span aria-hidden="true">ϟ</span> {% endif %}واریز مستقیم به حساب بازی{% endif %}</strong>
+</div>
+{% endif %}

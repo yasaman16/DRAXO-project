@@ -1,50 +1,55 @@
-{% extends 'Dpages/base.html' %}
+{% extends 'Dstore/_clans_base.html' %}
 {% load static humanize %}
 {% block title %}پوسته‌های کلش آف کلنز | DRAXO{% endblock %}
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'Dstore/clans-skins.css' %}?v=11">
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'Dstore/clans-skins.css' %}?v=17">
+    <script defer src="{% static 'Dstore/clans-skins.js' %}?v=3"></script>
 {% endblock %}
 {% block content %}
-<div class="shell shop-page clans-gallery">
+<div class="shop-page clans-gallery clans-gallery-listing">
     <header class="clans-skins-showcase">
         <div class="clans-skins-intro">
-            <h1>پوسته‌های قهرمانان <em>کلش آف کلنز</em></h1>
-            <p>پوسته‌های پادشاه بربر، ملکه کماندار، نگهبان بزرگ، قهرمان سلطنتی، شاهزاده مینیون و دوک اژدها را ببین.</p>
+            <h1>تالار پوسته‌های <em>کلش آف کلنز</em></h1>
+            <p>پوستهٔ قهرمانت را پیدا کن، قیمتش را ببین و سفارش را با سوپرسل آیدی ثبت کن.</p>
             <div class="clans-skins-actions">
                 <a class="clans-gallery-link clans-skins-primary" href="#skin-catalog">دیدن پوسته‌ها ↓</a>
+                <a class="clans-gallery-link" href="#skin-buying-guide">راهنمای خرید</a>
                 <a class="clans-gallery-link" href="{% url 'Dstore:category_detail' 'clash-of-clans' %}">بازگشت به فروشگاه</a>
             </div>
         </div>
-        <div class="clans-skins-stage" aria-hidden="true">
-            <img src="{% static 'Dstore/art/clans-skins-showcase.webp' %}" width="1254" height="1254" alt="" fetchpriority="high">
+        <div class="clans-skins-stage">
+            {% for skin in showcase_skins %}
+                <a class="clans-stage-skin clans-stage-skin--{{ skin.hero }}" href="{% url 'Dstore:clans_skin' skin.slug %}">
+                    <img src="{% static skin.art %}" alt="{{ skin.title }}" fetchpriority="high">
+                </a>
+            {% endfor %}
         </div>
     </header>
     <h2 id="skin-catalog">همهٔ پوسته‌های کلش آف کلنز</h2>
-    <nav class="clans-gallery-nav clans-store-tabs" aria-label="قهرمان‌ها">
+    <nav class="clans-gallery-nav clans-store-tabs" aria-label="قهرمان‌ها" data-clans-hero-nav>
+        <a href="#skin-catalog" aria-current="true">همه <small>{{ skin_count }}</small></a>
         {% for hero, title, skins in skin_groups %}
-            <a href="#skins-{{ hero }}">
-                {% if hero == 'king' or hero == 'queen' or hero == 'warden' or hero == 'champion' %}
-                    <img src="{% static 'Dstore/art/clans-gallery/more-'|add:hero|add:'.webp' %}" alt="" width="40" height="40" style="object-fit: cover; border-radius: .35rem" loading="lazy">
-                {% endif %}
+            <a href="#skins-{{ hero }}" class="clans-hero-marker clans-hero-marker--{{ hero }}">
                 {{ title }} <small>{{ skins|length }}</small>
             </a>
         {% endfor %}
     </nav>
     {% for hero, title, skins in skin_groups %}
-        <section class="clans-gallery-group" id="skins-{{ hero }}" aria-labelledby="heading-{{ hero }}">
-            <h3 id="heading-{{ hero }}">{{ title }}</h3>
+        <section class="clans-gallery-group" id="skins-{{ hero }}" aria-labelledby="heading-{{ hero }}" data-clans-hero-group>
+            <h3 class="clans-hero-marker clans-hero-marker--{{ hero }}" id="heading-{{ hero }}">پوسته‌های {{ title }}</h3>
             <div class="clans-skin-grid">
                 {% for skin in skins %}
                     <article class="clans-skin-card">
-                        <a class="clans-skin-art" href="{% url 'Dstore:clans_skin' skin.slug %}">
-                            {% include 'Dstore/_clans_skin_art.html' %}
+                        <a class="clans-skin-art" href="{% url 'Dstore:clans_skin' skin.slug %}" data-skin-motion>
+                            {% include 'Dstore/_clans_skin_art.html' with product=skin.product %}
                         </a>
                         <div class="clans-skin-copy">
                             <h4>{{ skin.title }}</h4>
                             {% if skin.name %}<p lang="en" dir="ltr">{{ skin.name }}</p>{% endif %}
                             <div class="clans-skin-foot">
                                 {% if skin.product %}
-                                    <span>{{ skin.product.price|intcomma }} تومان</span>
+                                    <span><bdi>{{ skin.product.price|intcomma }}</bdi> تومان</span>
                                 {% else %}
                                     <span>قیمت ثبت نشده</span>
                                 {% endif %}
@@ -56,5 +61,6 @@
             </div>
         </section>
     {% endfor %}
+    {% include 'Dstore/_clans_skin_buying_guide.html' %}
 </div>
 {% endblock %}

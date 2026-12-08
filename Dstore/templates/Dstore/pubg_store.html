@@ -1,0 +1,52 @@
+{% extends 'Dstore/_pubg_base.html' %}
+{% block title %}خرید یوسی پابجی | DRAXO SHOP{% endblock %}
+{% block content %}
+<div class="cod-store pubg-store" data-cod-store data-currency="UC" data-detail-purchase
+     data-mode="{% if compare_view %}compare{% else %}catalog{% endif %}"
+     data-login="{% url 'Daccount:login' %}" {% if user.is_authenticated %}data-authenticated{% endif %}>
+    <header class="cod-hero pubg-hero">
+        <div class="pubg-shell cod-hero-inner">
+            <h1>خرید یوسی <span>پابجی</span></h1>
+            <a class="cod-button cod-button-primary" href="#pubg-products">مشاهدهٔ بسته‌ها <span aria-hidden="true"></span></a>
+        </div>
+    </header>
+    <div class="cod-breadcrumb">
+        <nav class="pubg-shell" aria-label="مسیر صفحه">
+            <a href="{% url 'Dstore:store_home' %}">بازی‌ها</a>
+            <span aria-hidden="true">/</span>
+            <strong aria-current="page"><b dir="ltr" aria-hidden="true">UC</b> یوسی با آیدی</strong>
+        </nav>
+    </div>
+    <section class="pubg-shell cod-catalog" id="pubg-products" aria-labelledby="pubg-catalog-title">
+        <div class="cod-controls pubg-controls">
+            {% if compare_view %}
+                <h1 id="pubg-catalog-title" class="cod-comparison-heading">مقایسهٔ بسته‌های یوسی پابجی</h1>
+            {% else %}
+                <h2 id="pubg-catalog-title" class="pubg-catalog-title">یوسی با آیدی</h2>
+            {% endif %}
+            <form class="cod-search" role="search" data-cod-search>
+                <button aria-label="جست‌وجو" type="submit"><i aria-hidden="true"></i></button>
+                <input type="search" name="q" value="{{ query }}" placeholder="جست‌وجوی بسته‌های پابجی…" aria-label="جست‌وجوی بسته‌های پابجی">
+                {% if compare_view %}<input type="hidden" name="view" value="compare">{% endif %}
+            </form>
+            <a class="cod-button cod-mode-switch" href="{% if compare_view %}?q={{ query|urlencode }}#pubg-products{% else %}?view=compare&amp;q={{ query|urlencode }}{% endif %}">
+                <span aria-hidden="true">⚖</span> {% if compare_view %}بازگشت به بسته‌ها{% else %}مقایسهٔ بسته‌ها{% endif %}
+            </a>
+        </div>
+        <div class="cod-catalog-layout">
+            <div>
+                <div class="cod-product-grid" data-cod-grid>
+                    {% for entry in catalogue %}
+                        {% include 'Dstore/_cod_card.html' with pubg_catalog=True %}
+                    {% endfor %}
+                </div>
+                <p class="cod-empty" role="status" data-cod-empty{% if has_matches %} hidden{% endif %}>بسته‌ای با این جست‌وجو پیدا نشد.</p>
+                <button class="cod-button cod-load-more" type="button" data-cod-more hidden>نمایش بسته‌های بیشتر</button>
+            </div>
+            {% include 'Dstore/_compare_panel.html' %}
+        </div>
+    </section>
+    {% include 'Dstore/_cod_order_drawer.html' with pubg_order=True %}
+    {{ opened_packages|json_script:"cod-opened-packages" }}
+</div>
+{% endblock %}

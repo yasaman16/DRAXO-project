@@ -26,7 +26,7 @@
     {% if clans_products %}
         {% include 'Dstore/_clans_tabs.html' with active_tab='gems' %}
     {% endif %}
-    {% with preview_sections=preview_packs|add:royale_sections|add:pubg_sections|add:fire_sections|add:clans_sections %}
+    {% with preview_sections=clans_sections %}
     {% if product_sections or preview_sections or preview_offers %}
         <nav class="shop-section-nav" aria-label="نوع بسته">
             {% for kind, title, products in product_sections %}

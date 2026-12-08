@@ -1,6 +1,8 @@
 {% load static %}
-{% if skin.art %}
-    <img{% if skin.art_wide %} class="clans-skin-art-wide{% if skin.hero == 'queen' %} clans-skin-art-queen{% endif %}"{% endif %} src="{% static skin.art %}" alt="{{ skin.title }}" {% if skin.art_wide %}width="1000" height="647"{% endif %} {% if detail_art %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{% if product.image or skin.art %}
+    <img{% if product.image or skin.art_wide or skin.art_opaque %} class="clans-soft-art"{% endif %}
+         src="{% if product.image %}{{ product.image.url }}{% else %}{% static skin.art %}{% endif %}" alt="{{ skin.title }}"
+         {% if detail_art %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
 {% else %}
     <span class="clans-art-pending">تصویر پوسته هنوز آماده نیست</span>
 {% endif %}

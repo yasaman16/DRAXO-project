@@ -1,8 +1,10 @@
-const marketQuantity = document.getElementById('market-quantity');
-const marketTotal = document.getElementById('market-total');
+function initializeMarket(panel) {
+    if (!panel) return;
+    const marketQuantity = panel.querySelector('#market-quantity');
+    const marketTotal = panel.querySelector('#market-total');
+    if (!marketQuantity || !marketTotal) return;
 
-if (marketQuantity && marketTotal) {
-    const stepButtons = document.querySelectorAll('[data-market-step]');
+    const stepButtons = panel.querySelectorAll('[data-market-step]');
     const price = Number(marketQuantity.dataset.unitPrice);
     const format = new Intl.NumberFormat('fa-IR');
 
@@ -31,3 +33,8 @@ if (marketQuantity && marketTotal) {
     marketTotal.closest('p').hidden = false;
     updateMarketTotal();
 }
+
+initializeMarket(document.getElementById('packs'));
+document.addEventListener('in-place-tabs:updated', event => {
+    if (event.target.id === 'packs') initializeMarket(event.target);
+});

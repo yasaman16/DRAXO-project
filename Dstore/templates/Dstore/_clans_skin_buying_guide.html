@@ -1,0 +1,91 @@
+<div class="clans-buying-guide" id="skin-buying-guide">
+    <section class="clans-pass-ticket" aria-labelledby="clans-pass-title">
+        <div class="clans-pass-copy">
+            <h2 id="clans-pass-title">پوستهٔ فصل با گلد پس</h2>
+            <p>گلد پس می‌تواند همراه با پوستهٔ قهرمان، پاداش‌های مسیر طلایی و امتیازهایی برای ساخت‌وساز و تحقیق داشته باشد. محتویات فصل را پیش از خرید در بازی بررسی کن.</p>
+            <div class="clans-pass-actions">
+                <a href="{% url 'Dstore:clans_offer' 'clans-gold-pass' %}">مشاهدهٔ گلد پس</a>
+                <a href="{% url 'Dpages:game_calendar' %}">تقویم بازی‌ها</a>
+            </div>
+        </div>
+        <span class="clans-pass-stub" lang="en" aria-hidden="true">GOLD<br>PASS</span>
+    </section>
+
+    <section aria-labelledby="clans-order-steps">
+        <h2 id="clans-order-steps">خرید پوسته در چهار قدم</h2>
+        <ol class="clans-order-steps">
+            <li class="clans-guide-panel">
+                <span class="clans-step-number" aria-hidden="true"><span>۱</span></span>
+                <h3>انتخاب پوسته</h3>
+                <p>روی «جزئیات» بزن و نام قهرمان، تصویر و قیمت پوسته را بررسی کن.</p>
+            </li>
+            <li class="clans-guide-panel">
+                <span class="clans-step-number" aria-hidden="true"><span>۲</span></span>
+                <h3>وارد کردن سوپرسل آیدی</h3>
+                <p>وارد حساب DRAXO شو، ایمیل متصل به دهکده‌ات را وارد کن و پوسته را به سبد اضافه کن.</p>
+            </li>
+            <li class="clans-guide-panel">
+                <span class="clans-step-number" aria-hidden="true"><span>۳</span></span>
+                <h3>ثبت و پرداخت سفارش</h3>
+                <p>ایمیل مقصد، تعداد و مبلغ را در سبد بررسی کن و مراحل پرداخت را ادامه بده.</p>
+            </li>
+            <li class="clans-guide-panel">
+                <span class="clans-step-number" aria-hidden="true"><span>۴</span></span>
+                <h3>پیگیری فعال‌سازی</h3>
+                <p>وضعیت را از بخش سفارش‌ها پیگیری کن. بعد از فعال‌سازی، پوسته را از بخش تغییر ظاهر قهرمان در بازی انتخاب کن.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section aria-labelledby="clans-guide-title">
+        <h2 id="clans-guide-title">راهنمای خرید پوسته</h2>
+        <div class="clans-guide-grid">
+            <article class="clans-guide-panel">
+                <h3>پوسته چه تغییری ایجاد می‌کند؟</h3>
+                <p>بسته به طرح پوسته، لباس، سلاح یا جلوه‌های قهرمان تغییر می‌کند. قدرت، جان و توانایی‌های قهرمان ثابت می‌ماند.</p>
+            </article>
+            <article class="clans-guide-panel">
+                <h3>پوسته‌ها چطور عرضه می‌شوند؟</h3>
+                <p>بعضی پوسته‌ها در مسیر طلایی فصل عرضه می‌شوند. بخشی از پوسته‌ها هم با جم یا به‌صورت پیشنهاد ویژه در فروشگاه بازی در دسترس‌اند.</p>
+            </article>
+            <article class="clans-guide-panel">
+                <h3>قیمت هر پوسته را کجا ببینم؟</h3>
+                <p>قیمت ثبت‌شده روی کارت پوسته و صفحهٔ جزئیات نمایش داده می‌شود. مبلغ نهایی را قبل از پرداخت در سبد بررسی کن.</p>
+            </article>
+            <article class="clans-guide-panel clans-guide-panel-season">
+                <h3>پوسته‌های فصل جدید</h3>
+                <p>برای دیدن پوستهٔ گلد پس و پیشنهادهای هر فصل، بخش رویدادها و فروشگاه داخل بازی را بررسی کن. تاریخ رویدادها در <a href="{% url 'Dpages:game_calendar' %}">تقویم بازی‌ها</a> هم در دسترس است.</p>
+            </article>
+        </div>
+    </section>
+
+    <section aria-labelledby="clans-faq-title">
+        <h2 id="clans-faq-title">سؤال‌های متداول خرید پوسته</h2>
+        <div class="clans-guide-faq">
+            <details class="clans-guide-panel" open>
+                <summary>فعال شدن پوسته چقدر طول می‌کشد؟</summary>
+                <p>زمان فعال‌سازی به وضعیت سفارش بستگی دارد. برای اطلاع از وضعیت سفارش، بخش سفارش‌ها را بررسی کن یا از <a href="{% url 'Dsupport:contact' %}">پشتیبانی DRAXO</a> بپرس.</p>
+            </details>
+            <details class="clans-guide-panel">
+                <summary>برای فعال‌سازی چه اطلاعاتی لازم است؟</summary>
+                <p>هنگام افزودن پوسته به سبد، ایمیل همان سوپرسل آیدی را وارد کن که به دهکدهٔ موردنظرت متصل است.</p>
+            </details>
+            <details class="clans-guide-panel">
+                <summary>با عوض کردن گوشی، پوسته باقی می‌ماند؟</summary>
+                <p>بله. پوسته روی حساب بازی ثبت می‌شود. روی گوشی جدید با همان سوپرسل آیدی وارد شو تا به دهکده و پوسته‌هایت دسترسی داشته باشی.</p>
+            </details>
+            <details class="clans-guide-panel">
+                <summary>اگر پوسته در فروشگاه بازی من نباشد چه کار کنم؟</summary>
+                <p>عرضهٔ پوسته‌ها ممکن است بین حساب‌ها متفاوت باشد. قبل از پرداخت با <a href="{% url 'Dsupport:contact' %}">پشتیبانی DRAXO</a> موجود بودن پوسته برای حسابت را بررسی کن.</p>
+            </details>
+            <details class="clans-guide-panel">
+                <summary>برای آیفون هم می‌شود پوسته خرید؟</summary>
+                <p>بله. فعال‌سازی روی حساب بازی انجام می‌شود و می‌توانی روی اندروید و iOS از پوسته استفاده کنی.</p>
+            </details>
+            <details class="clans-guide-panel">
+                <summary>پوسته‌های تالار چه فرقی با پوستهٔ گلد پس دارند؟</summary>
+                <p>پوسته‌های تالار جداگانه سفارش داده می‌شوند. پوسته‌ای که در مسیر طلایی فصل عرضه می‌شود، از طریق <a href="{% url 'Dstore:clans_offer' 'clans-gold-pass' %}">گلد پس</a> همان فصل به دست می‌آید.</p>
+            </details>
+        </div>
+    </section>
+</div>

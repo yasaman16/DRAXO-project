@@ -1,0 +1,29 @@
+{% extends 'Dpages/base.html' %}
+{% load static %}
+{% block title %}ارتباط با ما | DRAXO SHOP{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'Dpages/info.css' %}">
+{% endblock %}
+{% block content %}
+<section class="shell info-page" aria-labelledby="contact-title">
+    <header class="info-intro">
+        <h1 id="contact-title">ارتباط با ما</h1>
+        <p>برای پرسش دربارهٔ محصولات، حساب کاربری یا سفارش‌ها از فرم زیر استفاده کنید. اگر پیام دربارهٔ یک سفارش است، شمارهٔ سفارش را در متن پیام وارد کنید.</p>
+    </header>
+    <div class="info-contact">
+        <form class="info-panel info-form" method="post" aria-label="ارسال پیام به پشتیبانی">
+            {% csrf_token %}
+            {{ form.as_div }}
+            <button type="submit" class="button button-primary">ارسال پیام</button>
+        </form>
+        <aside class="info-panel">
+            <h2>تیکت پشتیبانی</h2>
+            <p>تیکت ثبت کن و پاسخ دستیار یا پشتیبان را در حساب کاربری‌ات ببین.</p>
+            <p><a class="button button-primary" href="{% url 'Dsupport:tickets' %}">ثبت و پیگیری تیکت</a></p>
+            <h2>پیگیری سفارش</h2>
+            <p>شماره و وضعیت سفارش‌های ثبت‌شده در داشبورد حساب کاربری قابل مشاهده است.</p>
+            <a class="text-link" href="{% url 'Daccount:profile' %}">سفارش‌های من</a>
+        </aside>
+    </div>
+</section>
+{% endblock %}

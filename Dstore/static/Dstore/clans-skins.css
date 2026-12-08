@@ -5,12 +5,29 @@
     color: var(--clans-ink);
 }
 
+.shop-page.clans-gallery-listing {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: clamp(.85rem, 3vw, 3.5rem);
+    background: #100d1c;
+}
+
+.shop-page.clans-gallery-listing::before { border-radius: 0; }
+.clans-gallery-listing #skin-catalog {
+    margin-block: 1.25rem .75rem;
+    font-size: clamp(1.35rem, 3vw, 2.45rem);
+    scroll-margin-block-start: 12rem;
+}
+
 .clans-skins-showcase {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-items: center;
-    gap: clamp(.75rem, 3vw, 2rem);
-    padding-block: clamp(1.5rem, 5vw, 4rem);
+    min-block-size: var(--supercell-hero-height);
+    gap: .75rem;
+    padding-block: .75rem;
 }
 
 .clans-skins-intro h1 {
@@ -18,7 +35,7 @@
     line-height: 1.18;
 }
 
-.clans-skins-intro em { color: var(--clans-gold); font-style: normal; }
+.clans-skins-intro em { display: block; color: var(--clans-gold); font-style: normal; }
 .clans-skins-intro p { margin-block: 1rem; color: var(--clans-muted); }
 .clans-skins-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .clans-skins-actions .clans-skins-primary { color: #271909; background: #f0c77c; font-weight: 800; }
@@ -26,30 +43,73 @@
 .clans-skins-stage {
     position: relative;
     isolation: isolate;
-    aspect-ratio: 5 / 4;
-    background: radial-gradient(ellipse at 50% 46%, #5d403b, #27264f 39%, transparent 68%);
+    justify-self: center;
+    width: min(100%, 46rem);
+    block-size: calc(var(--supercell-hero-height) - 1.5rem);
+    background: radial-gradient(ellipse at 49% 55%, #a34a3833, #50468338 37%, transparent 69%);
 }
 
 .clans-skins-stage::before {
     content: "";
     position: absolute;
-    inset: 9% 17%;
-    border: 1px solid #e8ba6e60;
+    inset: 12% 20% 10%;
+    border: 1px solid #b6a2f435;
     border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 85%, #604fa04a, transparent 70%);
+    box-shadow: 0 0 2rem #4d3a7b35;
+    pointer-events: none;
 }
 
-.clans-skins-stage img {
+.clans-stage-skin {
     position: absolute;
-    inset: 0;
+    display: block;
+    min-inline-size: 0;
+    min-block-size: 0;
+}
+
+.clans-stage-skin--king { left: 0; top: 18%; width: 53%; height: 76%; }
+.clans-stage-skin--warden { right: 0; top: 4%; width: 47%; height: 89%; --float-delay: -2s; }
+.clans-stage-skin--duke { left: 34%; bottom: 1%; width: 36%; height: 72%; z-index: 1; --float-delay: -4s; }
+
+.clans-stage-skin img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 .8rem 1rem #080613b8);
+    filter: drop-shadow(0 .7rem .75rem #08061377);
 }
 
-@media (max-width: 46rem) {
-    .clans-skins-showcase { grid-template-columns: minmax(0, 1fr); }
-    .clans-skins-stage { width: min(100%, 30rem); margin-inline: auto; }
+.clans-stage-skin:focus-visible { outline: 2px solid var(--clans-gold); border-radius: 1rem; }
+
+@keyframes clans-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(var(--float-rise, -.65rem)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .clans-stage-skin,
+    .clans-skin-grid .clans-skin-art img {
+        animation: clans-float var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite;
+    }
+
+    .clans-stage-skin { --float-rise: -.5rem; }
+    .clans-skin-grid .clans-skin-art:not([data-skin-visible]) img { animation-play-state: paused; }
+    .clans-skin-grid .clans-skin-card:nth-child(3n + 1) { --float-delay: -1s; }
+    .clans-skin-grid .clans-skin-card:nth-child(3n + 2) { --float-delay: -3s; --float-duration: 7s; }
+
+}
+
+@media (max-width: 42rem) {
+    .clans-skins-showcase {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+    .clans-skins-intro p { margin-block: .4rem .65rem; }
+    .clans-skins-stage {
+        inline-size: min(100%, 30rem);
+        block-size: clamp(11rem, 53vw, 15rem);
+        margin-inline: auto;
+    }
 }
 
 .clans-gallery-hero {
@@ -109,17 +169,50 @@
 }
 
 .clans-store-tabs {
-    padding: .5rem;
-    border: 1px solid #6c5034;
-    border-radius: .85rem;
-    background: #1b1423;
+    padding: .6rem;
+    border: 1px solid #352b48;
+    border-radius: 1rem;
+    background: #151122;
 }
 
-.clans-store-tabs a[aria-current="page"] {
-    border-color: #ffe2a0;
-    color: #281803;
-    background: linear-gradient(#ffe5a0, #eab557);
+.clans-store-tabs a {
+    flex-wrap: nowrap;
+    padding: .55rem .85rem;
+    white-space: nowrap;
+    border-color: #4a3e5a;
+    border-radius: .9rem;
+    color: #f5eefc;
+    background: #211a2d;
+    font-weight: 720;
+}
+
+.clans-store-tabs a:hover { background: #322642; }
+.clans-store-tabs a[aria-current="true"] {
+    border-color: #ffd781;
+    color: #2e1a04;
+    background: linear-gradient(#ffe499, #ffae35);
     font-weight: 800;
+}
+.clans-store-tabs a small { color: #cbbadf; }
+.clans-store-tabs a[aria-current="true"] small { color: inherit; }
+
+.clans-hero-marker--king { --hero-color: #ffc55b; }
+.clans-hero-marker--queen { --hero-color: #fc75bb; }
+.clans-hero-marker--warden { --hero-color: #ac90ff; }
+.clans-hero-marker--champion { --hero-color: #46ddce; }
+.clans-hero-marker--prince { --hero-color: #63b0ff; }
+.clans-hero-marker--duke { --hero-color: #ff8068; }
+
+.clans-hero-marker::before {
+    content: "";
+    flex: none;
+    inline-size: .55rem;
+    block-size: .55rem;
+    margin-inline: .12rem;
+    border-radius: .13rem;
+    transform: rotate(45deg);
+    background: var(--hero-color);
+    box-shadow: 0 0 .65rem var(--hero-color);
 }
 
 .clans-gallery-nav small,
@@ -132,8 +225,10 @@
     align-items: center;
     gap: .75rem;
     margin-block-end: .9rem;
-    color: var(--clans-gold);
+    color: var(--clans-ink);
+    font-size: clamp(1.08rem, 2vw, 1.55rem);
 }
+.clans-gallery-group h3::before { inline-size: .75rem; block-size: .75rem; }
 .clans-gallery-group h3::after {
     content: "";
     flex: 1;
@@ -143,114 +238,81 @@
 
 .clans-skin-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 22rem));
-    justify-content: center;
-    gap: clamp(.8rem, 1.6vw, 1.25rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+    gap: clamp(.85rem, 2vw, 1.65rem);
 }
 
 .clans-gallery .clans-skin-card {
-    --clans-frame-y: clamp(1.7rem, 3.2vw, 2.85rem);
-    --clans-frame-x: clamp(1.2rem, 2.7vw, 2.45rem);
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
-    padding: var(--clans-frame-y) var(--clans-frame-x);
+    padding: .3rem;
     border: 0;
-    border-radius: 1rem;
     background: transparent;
+    color: var(--clans-ink);
 }
 
-.clans-gallery .clans-skin-card::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: calc(var(--clans-frame-y) * .67) calc(var(--clans-frame-x) * .78);
-    border-radius: .75rem;
-    background: linear-gradient(155deg, #30201f, #19131c 72%);
+.clans-gallery-listing .clans-skin-grid .clans-skin-card {
+    padding: clamp(.5rem, 1vw, .85rem);
+    border: 1px solid #645075;
+    border-radius: 1rem;
+    background: linear-gradient(150deg, #261e34, #191525 80%);
 }
 
-.clans-gallery .clans-skin-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    border: solid transparent;
-    border-width: var(--clans-frame-y) var(--clans-frame-x);
-    border-image: url("art/clans-skin-frame.webp") 191 181 186 181 stretch;
-}
-
-.clans-gallery .clans-gem-card {
-    --clans-frame-y: clamp(1.4rem, 2.5vw, 2rem);
-    --clans-frame-x: clamp(.8rem, 1.65vw, 1.4rem);
-    overflow-wrap: anywhere;
-    padding: calc(var(--clans-frame-y) + .25rem) calc(var(--clans-frame-x) + .25rem);
-}
-
-.clans-gallery .clans-gem-card::before {
-    inset: calc(var(--clans-frame-y) * .67) calc(var(--clans-frame-x) * .68);
-}
-
-.clans-gallery .clans-gem-card .shop-buy { white-space: normal; }
-
-.clans-gallery .clans-gem-card::after {
-    border-image: url("art/clans-gem-frame.webp") 182 114 177 114 stretch;
-}
-
-.clans-gallery .clans-skin-card:focus-within,
-.clans-gallery .clans-skin-card:hover {
-    border-color: var(--clans-gold);
-    box-shadow: 0 0 1rem #ecb26750;
-}
+.clans-gallery-listing .clans-skin-card:is(:hover, :focus-within) { border-color: var(--clans-gold); }
+.clans-gallery-listing .clans-skin-art { border-radius: .7rem; }
 
 .clans-skin-art {
     position: relative;
     display: grid;
     place-items: center;
     min-inline-size: 0;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: .55rem;
-    background:
-        radial-gradient(circle at 50% 52%, transparent 36%, #d89c613d 36.5%, transparent 37%),
-        radial-gradient(ellipse at 50% 52%, #532e4f, #241a34 63%, #161122);
+    aspect-ratio: 5 / 4;
+    background: radial-gradient(ellipse at 50% 63%, #a468342e, transparent 70%);
 }
 
 .clans-skin-art img {
     position: absolute;
-    inset: 5%;
-    display: block;
-    width: 90%;
-    height: 90%;
-    object-fit: contain;
-}
-
-.clans-skin-detail .clans-skin-art:has(> .clans-skin-art-wide) {
-    display: block;
-    aspect-ratio: auto;
-}
-
-.clans-skin-art img.clans-skin-art-wide {
     inset: 0;
-    width: 100%;
-    height: 100%;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 .45rem .7rem #100b0940);
 }
 
-.clans-skin-grid .clans-skin-art img.clans-skin-art-queen {
-    object-fit: cover;
-    object-position: center;
+.clans-skin-art img.clans-soft-art {
+    mask-image: radial-gradient(ellipse closest-side, #000 65%, #000b 86%, transparent);
 }
 
-.clans-skin-detail img.clans-skin-art-wide {
-    position: static;
-    width: 100%;
-    height: auto;
+.clans-skin-card :is(a, button, input):focus-visible {
+    outline: 2px solid var(--clans-gold);
+    outline-offset: .2rem;
+    border-radius: .4rem;
 }
 
-.clans-skin-detail .clans-skin-art { align-self: center; width: 100%; }
-.clans-skin-detail .shop-detail-content { min-width: 0; overflow-wrap: anywhere; }
+.clans-skin-grid .clans-skin-art:hover { background-color: #b47e240c; }
+.clans-skin-detail .clans-skin-art {
+    align-self: center;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 37rem;
+}
+.clans-skin-detail .shop-detail-content { min-inline-size: 0; overflow-wrap: anywhere; }
+.clans-gallery .clans-skin-detail { display: grid; padding: clamp(.25rem, 2vw, 1.75rem); }
+
+.clans-skin-facts {
+    display: grid;
+    gap: .65rem;
+    margin-block: .75rem 1rem;
+}
+.clans-skin-facts > div {
+    padding: .55rem .75rem;
+    border-inline-start: 2px solid var(--clans-gold);
+}
+.clans-skin-facts dt { font-weight: 750; color: var(--clans-gold); }
+.clans-skin-facts dd { margin: .2rem 0 0; color: var(--clans-muted); }
 
 .clans-art-pending { padding: .75rem; text-align: center; color: var(--clans-muted); }
 
@@ -258,53 +320,190 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: .3rem;
-    padding: .75rem .35rem .25rem;
+    gap: .25rem;
+    padding: .55rem .35rem .25rem;
     overflow-wrap: anywhere;
 }
 
-.clans-skin-copy h4 { font-size: clamp(1rem, 1.9vw, 1.45rem); }
+.clans-skin-copy h4 { font-size: clamp(.95rem, 1.6vw, 1.18rem); line-height: 1.4; }
 .clans-skin-copy :is(h4, p) { margin: 0; }
 .clans-skin-copy p, .clans-skin-name { text-align: right; unicode-bidi: isolate; }
+.clans-skin-copy p { font-size: .82rem; }
+
 .clans-skin-foot {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: .5rem;
+    gap: .4rem;
     margin-block-start: auto;
-    padding-block-start: .65rem;
+    padding-block-start: .55rem;
+    font-size: .83rem;
     color: var(--clans-muted);
 }
 
-.clans-skin-grid .clans-skin-copy {
-    display: grid;
-    grid-template-rows: 3.2em 3em 3.5rem;
-    line-height: 1.4;
+.clans-skin-foot > span { white-space: nowrap; }
+.clans-skin-foot bdi { color: var(--clans-ink); font-weight: 750; }
+.clans-skin-foot .clans-gallery-link { padding: .32rem .62rem; }
+
+:root[data-theme="light"] .clans-gallery {
+    --clans-gold: #805123;
+    --clans-ink: #321f16;
+    --clans-muted: #694630;
 }
 
-.clans-skin-grid .clans-skin-copy :is(h4, p) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+:root[data-theme="light"] .clans-gallery .clans-gallery-link,
+:root[data-theme="light"] .clans-gallery-nav a { background: #fff3e1; }
+:root[data-theme="light"] .clans-gallery .clans-skins-primary { background: #f0c77c; }
+:root[data-theme="light"] .clans-gallery .clans-store-tabs { background: #f6e5d0; }
+:root[data-theme="light"] .shop-page.clans-gallery .clans-skin-card { color: var(--clans-ink); }
+:root[data-theme="light"] .shop-page.clans-gallery-listing { background: #fff7ec; }
+:root[data-theme="light"] .clans-store-tabs a { color: var(--clans-ink); }
+:root[data-theme="light"] .clans-store-tabs a small { color: inherit; }
+:root[data-theme="light"] .clans-store-tabs a[aria-current="true"] { background: linear-gradient(#ffe499, #ffae35); }
+:root[data-theme="light"] .clans-gallery-listing .clans-skin-grid .clans-skin-card {
+    border-color: #bd987f;
+    background: linear-gradient(150deg, #fff8f1, #f8eadc);
 }
-
-.clans-skin-grid .clans-skin-foot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    margin: 0;
-    padding: 0;
-}
-
-.clans-skin-grid .clans-skin-foot a { padding-inline: .5rem; }
-
-.clans-gallery .clans-skin-detail { display: grid; }
 
 @media (max-width: 46rem) {
-    .clans-skin-grid { grid-template-columns: repeat(2, minmax(0, 22rem)); }
+    .clans-skin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 25rem) {
-    .clans-skin-grid { grid-template-columns: minmax(0, 22rem); }
+@media (max-width: 21rem) {
+    .clans-skin-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.clans-buying-guide {
+    --guide-surface: #211830;
+    --guide-deep: #161122;
+    --guide-edge: #685279;
+    --guide-text: #e0d1ee;
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-inline-size: 88rem;
+    margin: clamp(3rem, 7vw, 6rem) auto 0;
+    scroll-margin-block-start: 12rem;
+}
+
+.clans-buying-guide h2 {
+    margin-block-end: 1.15rem;
+    font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+    line-height: 1.35;
+}
+
+.clans-buying-guide h3 { margin-block-end: .55rem; font-size: clamp(1rem, 1.55vw, 1.25rem); }
+.clans-buying-guide p { margin: 0; line-height: 1.85; }
+
+.clans-pass-ticket {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 17vw, 13rem);
+    align-items: stretch;
+    color: #281703;
+    background: radial-gradient(ellipse at 87% 10%, #fff1b7, transparent 60%), linear-gradient(130deg, #ed9e31, #ffd178);
+    border: 1px solid #ffe6a1;
+    border-radius: 1.35rem;
+    box-shadow: inset 0 0 0 3px #fff3c54d, 0 .7rem 2.2rem #e8a53d33;
+}
+
+.clans-pass-copy { padding: clamp(1rem, 4vw, 3rem); }
+.clans-pass-copy p { max-inline-size: 65ch; }
+.clans-pass-stub {
+    display: grid;
+    place-content: center;
+    border-inline-start: 2px dashed #7e4c2b85;
+    text-align: center;
+    font-size: clamp(.85rem, 3.4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: .08em;
+}
+
+.clans-pass-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1rem; }
+.clans-pass-actions a {
+    padding: .55rem .85rem;
+    border: 1px solid #70451f;
+    border-radius: .65rem;
+    color: #281703;
+    font-weight: 760;
+}
+.clans-pass-actions a:first-child { color: #fff1c8; background: #351e0c; }
+.clans-pass-actions a:hover { box-shadow: 0 0 .8rem #fff5c3a0; }
+
+.clans-order-steps, .clans-guide-grid, .clans-guide-faq { display: grid; gap: clamp(.75rem, 1.5vw, 1.2rem); }
+.clans-order-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.clans-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.clans-guide-panel {
+    padding: clamp(.95rem, 2vw, 1.55rem);
+    border: 1px solid var(--guide-edge);
+    border-radius: .35rem 1.1rem .35rem 1.1rem;
+    background: radial-gradient(ellipse at 96% 0%, #9666d02b, transparent 62%),
+                linear-gradient(150deg, var(--guide-surface), var(--guide-deep));
+    box-shadow: inset 0 1px 0 #f4d2ff22, 0 .45rem 1.4rem #8c62c023;
+}
+.clans-guide-panel p { color: var(--guide-text); }
+.clans-guide-panel p a { color: var(--clans-gold); text-decoration: underline; text-underline-offset: .2em; }
+.clans-guide-panel-season { border-color: #708dc6; box-shadow: 0 .45rem 1.4rem #729fff26; }
+
+.clans-step-number {
+    display: grid;
+    place-items: center;
+    inline-size: 1.95rem;
+    block-size: 1.95rem;
+    margin: .25rem .25rem .95rem;
+    border-radius: .45rem;
+    color: #0c3025;
+    background: linear-gradient(135deg, #c0ffe3, #34d2a4);
+    box-shadow: 0 0 1rem #47e5ac65;
+    transform: rotate(45deg);
+    font-weight: 900;
+}
+.clans-step-number span { transform: rotate(-45deg); }
+
+.clans-guide-faq details { padding-block: 0; }
+.clans-guide-faq details[open] { border-color: var(--clans-gold); }
+.clans-guide-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .9rem;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 780;
+}
+.clans-guide-faq summary::-webkit-details-marker { display: none; }
+.clans-guide-faq summary::after {
+    content: "";
+    flex: none;
+    inline-size: .5rem;
+    block-size: .5rem;
+    border: solid var(--clans-gold);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.clans-guide-faq details[open] summary::after { transform: rotate(225deg); }
+.clans-guide-faq details p { padding-block: 0 1rem; }
+.clans-buying-guide :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+
+:root[data-theme="light"] .clans-buying-guide {
+    --guide-surface: #fffcf8;
+    --guide-deep: #faede4;
+    --guide-edge: #bc9a86;
+    --guide-text: #594238;
+}
+
+@media (max-width: 68rem) {
+    .clans-order-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 34rem) {
+    .clans-guide-grid, .clans-order-steps { grid-template-columns: minmax(0, 1fr); }
+    .clans-pass-ticket { grid-template-columns: minmax(0, 1fr) 4.3rem; }
 }

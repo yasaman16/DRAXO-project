@@ -1,0 +1,51 @@
+{% extends store_base %}
+{% load static l10n humanize %}
+{% block title %}{{ package_title }} | DRAXO SHOP{% endblock %}
+{% block content %}
+<div class="cod-store {{ store_class }} cod-order-page">
+    <div class="cod-shell">
+        {% if parent_offer %}
+            <a class="cod-order-back" href="{% if clans_order %}{% url 'Dstore:clans_offer' parent_offer %}{% else %}{% url 'Dstore:royale_preview' parent_offer %}{% endif %}">→ بازگشت به گزینه‌های آفر</a>
+        {% else %}
+            <a class="cod-order-back" href="{% url 'Dstore:category_detail' game_slug %}#{{ products_anchor }}">→ بازگشت به بسته‌ها</a>
+        {% endif %}
+        {% static catalog_art as catalog_image %}
+        {% if options and not product %}
+            <section class="cod-order-panel supercell-options{% if royale_order %} royale-options{% endif %}" aria-labelledby="supercell-options-title">
+                <div class="cod-order-banner">
+                    <img src="{{ catalog_image }}" alt="">
+                    <h1 id="supercell-options-title">{{ package_title }}</h1>
+                </div>
+                <h2>گزینه‌های سفارش</h2>
+                <ul>
+                    {% for option in options %}
+                        <li>
+                            {% if option.product %}
+                                <span>{{ option.title }}</span>
+                                <a class="cod-button cod-button-primary" href="{% url 'Dstore:product_detail' option.slug %}"
+                                   aria-label="انتخاب {{ option.title }}، {{ option.product.price|intcomma }} تومان"><bdi>{{ option.product.price|intcomma }}</bdi> تومان</a>
+                            {% else %}
+                                <span>{{ option.title }}</span>
+                                <small>قیمت ثبت نشده</small>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% else %}
+            <form class="cod-order-layout" method="post" action="{% if clans_order %}{% url 'Dorder:add_clans_to_cart' %}{% else %}{% url 'Dorder:add_royale_to_cart' %}{% endif %}" data-cod-detail-form
+                  data-price="{% if product %}{{ product.price|unlocalize }}{% endif %}">
+                {% csrf_token %}
+                {% if product %}
+                    <input type="hidden" name="product_id" value="{{ product.pk }}">
+                {% endif %}
+                {% if product.image %}
+                    {% include 'Dstore/_cod_detail_panels.html' with image_url=product.image.url %}
+                {% else %}
+                    {% include 'Dstore/_cod_detail_panels.html' with image_url=catalog_image %}
+                {% endif %}
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

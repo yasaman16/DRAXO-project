@@ -1,0 +1,5 @@
+<label class="draxo-avatar-option" title="{{ option.choice_label }}">
+    {{ option.tag }}
+    {% include 'Daccount/_player_avatar.html' with game=fields.player_game.value avatar=option.data.value color=fields.preview_color only %}
+    <span class="{% if show_name %}avatar-option-name{% else %}draxo-hidden-label{% endif %}">{{ option.choice_label }}</span>
+</label>

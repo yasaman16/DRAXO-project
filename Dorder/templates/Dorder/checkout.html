@@ -25,6 +25,9 @@
             {% for item in items %}
                 <li>
                     <strong>{{ item.product.title }}</strong>
+                    {% if item.player_uid %}<p>شناسهٔ بازیکن <bdi>{{ item.player_uid }}</bdi></p>{% endif %}
+                    {% if item.player_name %}<p>نام داخل بازی <bdi>{{ item.player_name }}</bdi></p>{% endif %}
+                    {% if item.supercell_email %}<p>ایمیل سوپرسل آیدی <bdi>{{ item.supercell_email }}</bdi></p>{% endif %}
                     {% if item.product.is_active %}
                         <p>تعداد: {{ item.quantity }} · قیمت واحد: {{ item.product.price }} تومان</p>
                         {% if item.price != item.product.price %}
@@ -45,6 +48,8 @@
                 <input type="hidden" name="review_token" value="{{ review_token }}">
                 <button type="submit" class="button button-primary">تأیید مبلغ و ثبت سفارش</button>
             </form>
+        {% elif missing_recipient_ids %}
+            <p class="panel-note">به سبد برگرد و بسته‌های کلش بدون ایمیل سوپرسل آیدی را بررسی کن.</p>
         {% elif items %}
             <p class="panel-note">برای ادامه، کالای غیرفعال را از سبد حذف کنید.</p>
         {% endif %}

@@ -1,0 +1,23 @@
+{% extends 'Dstore/_pubg_base.html' %}
+{% load static l10n %}
+{% block title %}{{ package_title }} | DRAXO SHOP{% endblock %}
+{% block content %}
+<div class="cod-store pubg-store pubg-order-page cod-order-page">
+    <div class="pubg-shell">
+        <a class="cod-order-back" href="{% url 'Dstore:category_detail' 'pubg-mobile' %}#pubg-products">→ بازگشت به بسته‌ها</a>
+        <form class="cod-order-layout" method="post" action="{% url 'Dorder:add_pubg_to_cart' %}" data-cod-detail-form
+              data-price="{% if product %}{{ product.price|unlocalize }}{% endif %}">
+            {% csrf_token %}
+            {% if product %}
+                <input type="hidden" name="product_id" value="{{ product.pk }}">
+            {% endif %}
+            {% static catalog_art as catalog_image %}
+            {% if product.image %}
+                {% include 'Dstore/_cod_detail_panels.html' with image_url=product.image.url pubg_order=True %}
+            {% else %}
+                {% include 'Dstore/_cod_detail_panels.html' with image_url=catalog_image pubg_order=True %}
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}

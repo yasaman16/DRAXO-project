@@ -1,21 +1,28 @@
 {% extends 'Dpages/tools_base.html' %}
 {% load static %}
 {% block title %}فهرست طلایی | DRAXO{% endblock %}
+{% block styles %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'Dpages/golden-index.css' %}?v=2">
+{% endblock %}
 {% block tool_content %}
-<div class="shell tools-hub">
-    <h1>فهرست طلایی</h1>
-    <div class="tools-grid">
+<div class="shell golden-index">
+    <h1 id="golden-title">فهرست طلایی</h1>
+    <nav class="golden-games" aria-labelledby="golden-title">
         {% for slug, config in tools.items %}
-        <a class="tool-poster tool-poster--{{ slug }}" href="{% url 'Dpages:tool_catalog' slug %}">
-            <img src="{% static config.art %}" alt="">
-            <div class="tool-poster-copy">
-                <span class="tool-game" dir="ltr">{{ config.game }}</span>
-                <h2>{{ config.name }}</h2>
-                <p>{{ config.description }}</p>
-                <span class="tool-button">باز کردن ابزار ←</span>
+        <article class="golden-game golden-game--{{ config.accent }}">
+            <div class="golden-stage" aria-hidden="true">
+                <img src="{% static config.tile_art %}" alt="">
             </div>
-        </a>
+            <div class="golden-game-copy">
+                <small dir="ltr">{{ config.game }}</small>
+                <h2 id="golden-{{ slug }}">{{ config.name }}</h2>
+                <a class="golden-enter" href="{% url 'Dpages:tool_catalog' slug %}" aria-labelledby="enter-{{ slug }} golden-{{ slug }}">
+                    <span id="enter-{{ slug }}">ورود به راهنما</span><span aria-hidden="true">←</span>
+                </a>
+            </div>
+        </article>
         {% endfor %}
-    </div>
+    </nav>
 </div>
 {% endblock %}
