@@ -1,0 +1,166 @@
+:root[data-dragon-intro] { overflow: hidden; }
+
+:root[data-dragon-intro="pending"]::before {
+    position: fixed;
+    z-index: 2147483647;
+    inset: 0;
+    background: #08050d;
+    content: "";
+}
+
+.dragon-intro:not([open]) { display: none; }
+
+.dragon-intro[open] {
+    --dragon-ink: #08050d;
+    position: fixed;
+    inset: 0;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: var(--dragon-ink);
+    color: #fff;
+    animation: dragon-intro-out 2.45s ease both;
+}
+
+.dragon-intro::backdrop { background: transparent; }
+
+.dragon-intro-scene {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100vw, 150vh);
+    width: max(100vw, 150dvh);
+    aspect-ratio: 3 / 2;
+    background: #11091a url("art/dragon-awakening.webp") center / cover no-repeat;
+    transform: translate(-50%, -50%);
+    animation: dragon-intro-camera 2.45s cubic-bezier(.15, .55, .28, 1) both;
+}
+
+.dragon-intro-scene::before,
+.dragon-intro-scene::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.dragon-intro-scene::before {
+    background: radial-gradient(ellipse 6% 8% at 56% 40.5%, transparent, var(--dragon-ink) 98%);
+    animation: dragon-intro-veil 1.5s cubic-bezier(.24, .33, .3, 1) both;
+}
+
+.dragon-intro-scene::after {
+    background: radial-gradient(ellipse 5.2% 7.5% at 56% 40.5%, #c454f88c, transparent 73%);
+    mix-blend-mode: screen;
+    animation: dragon-intro-eye 1.8s ease-out both;
+}
+
+.dragon-intro-mist {
+    position: absolute;
+    inset: 0 -18% -9%;
+    background:
+        radial-gradient(ellipse 59% 22% at 30% 74%, #8239b754, transparent 78%),
+        radial-gradient(ellipse 49% 18% at 75% 69%, #9d43d740, transparent 80%),
+        linear-gradient(0deg, #08050d 5%, #08050dbb 23%, transparent 58%);
+    animation: dragon-intro-mist 2.45s ease-out both;
+}
+
+.dragon-intro-wave {
+    position: absolute;
+    inset: -25% -65%;
+    background: linear-gradient(116deg, transparent 42%, #8231d830 46%, #d394ff92 49%, #a34ce342 51%, transparent 57%);
+    mix-blend-mode: screen;
+    animation: dragon-intro-wave 2.45s ease-in both;
+}
+
+.dragon-intro-title {
+    position: absolute;
+    inset-inline: 1rem;
+    inset-block-end: max(11%, 4.5rem);
+    margin: 0;
+    color: #faf3ff;
+    font-size: clamp(1.65rem, 5vw, 3.8rem);
+    font-weight: 850;
+    line-height: 1.25;
+    text-align: center;
+    text-shadow: 0 0 1.5rem #853acb, 0 .22rem 1rem #000;
+    animation: dragon-intro-welcome .5s .95s ease-out both;
+}
+
+.dragon-intro-title bdi { color: #e4b7ff; letter-spacing: .045em; }
+
+.dragon-intro-skip {
+    position: absolute;
+    inset-block-start: max(1rem, env(safe-area-inset-top));
+    inset-inline-end: max(1rem, env(safe-area-inset-left));
+    min-height: 44px;
+    padding: .5rem .95rem;
+    border: 1px solid #e5b7ff70;
+    border-radius: 2rem;
+    background: #120a1ee8;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dragon-intro-skip:hover { background: #2b1543; }
+.dragon-intro-skip:focus-visible { outline: 2px solid #f3deff; outline-offset: 3px; }
+.dragon-intro-skip span { margin-inline-start: .25rem; }
+
+@keyframes dragon-intro-camera {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(1.105); }
+    14% { opacity: 1; }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes dragon-intro-veil {
+    0%, 28% { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes dragon-intro-eye {
+    0%, 13% { opacity: 0; }
+    35% { opacity: 1; }
+    to { opacity: .46; }
+}
+
+@keyframes dragon-intro-mist {
+    from { opacity: .55; transform: translateX(5%); }
+    to { opacity: 1; transform: translateX(-4%); }
+}
+
+@keyframes dragon-intro-welcome {
+    from { opacity: 0; transform: translateY(.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dragon-intro-wave {
+    0%, 68% { opacity: 0; transform: translateX(-52%); }
+    82% { opacity: .72; }
+    to { opacity: 0; transform: translateX(52%); }
+}
+
+@keyframes dragon-intro-out {
+    0%, 76% { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes dragon-intro-still {
+    from, to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dragon-intro[open] { animation: dragon-intro-still 1.15s linear both; }
+    .dragon-intro-scene,
+    .dragon-intro-title,
+    .dragon-intro-mist { animation: none; }
+    .dragon-intro-scene::before,
+    .dragon-intro-scene::after,
+    .dragon-intro-wave { display: none; }
+}
