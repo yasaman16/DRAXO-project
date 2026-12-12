@@ -44,11 +44,19 @@
                 flames.append(flame);
             }
         }
+        const roar = intro.querySelector('.dragon-intro-roar');
+        const roarTimer = setTimeout(() => {
+            if (!roar || !intro.open) return;
+            roar.volume = .45;
+            roar.play().catch(() => {});
+        }, 380);
         const timeout = setTimeout(close, 3900);
         intro.addEventListener('animationend', event => {
             if (event.target === intro) close();
         });
         intro.addEventListener('close', () => {
+            clearTimeout(roarTimer);
+            roar?.pause();
             clearTimeout(timeout);
         }, {once: true});
     }

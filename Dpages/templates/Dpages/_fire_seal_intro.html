@@ -1,5 +1,5 @@
 {% load static %}
-<dialog class="dragon-intro fire-seal-intro" id="dragon-intro" data-fire-seal aria-labelledby="fire-seal-title">
+<dialog class="dragon-intro fire-seal-intro" id="dragon-intro" data-fire-seal aria-label="مُهر آتشین دراکسو">
     <div class="fire-seal-stage" aria-hidden="true">
         <div class="fire-seal-flash"></div>
         <img class="fire-seal-imprint" src="{% static 'Dpages/art/fire-seal-imprint.webp' %}" width="720" height="720" alt="">
@@ -10,12 +10,5 @@
         <img src="{% static 'Dpages/art/header-emblem.webp' %}" width="256" height="164" alt="">
         <span lang="en">DRAXO</span>
     </div>
-    <div class="fire-seal-controls">
-        <h2 id="fire-seal-title">مُهر آتشین <bdi lang="en">DRAXO</bdi></h2>
-        <div>
-            <button type="button" data-seal-play="sound" autofocus>مهر بزن با صدا</button>
-            <button type="button" data-seal-play="silent">پخش بی‌صدا</button>
-        </div>
-    </div>
-    <button class="dragon-intro-skip" type="button">رد کردن <span aria-hidden="true">←</span></button>
+    <button class="dragon-intro-skip" type="button" autofocus>رد کردن <span aria-hidden="true">←</span></button>
 </dialog>

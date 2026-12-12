@@ -1,0 +1,125 @@
+.dragon-intro.fire-seal-intro[open] {
+    --seal-width: min(74vw, 61vh, 30rem);
+    background: transparent;
+    animation: none;
+}
+
+.fire-seal-stage {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 48%, #412015, #210f16 36%, #0b0710 73%);
+}
+
+.fire-seal-imprint, .fire-seal-press, .fire-seal-flash {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+}
+
+.fire-seal-imprint {
+    inline-size: var(--seal-width);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 1.1rem #ff6c2677);
+    opacity: 0;
+}
+
+.fire-seal-press {
+    inline-size: min(49vw, 36vh, 16rem);
+    max-block-size: 41vh;
+    object-fit: contain;
+    opacity: 1;
+    transform: translate(-50%, -80%) rotate(-12deg);
+    transform-origin: center bottom;
+    filter: drop-shadow(0 .5rem 1rem #0009);
+}
+
+.fire-seal-flash {
+    width: var(--seal-width);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #ffe2a55c, #ff602d22 44%, transparent 68%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+.fire-seal-powder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.fire-seal-intro[data-seal-playing] .fire-seal-press { animation: seal-strike 1.38s both; }
+.fire-seal-intro[data-seal-playing] .fire-seal-stage { animation: seal-shake .36s .74s both; }
+.fire-seal-intro[data-seal-playing] .fire-seal-flash { animation: seal-impact-light .54s .74s both; }
+.fire-seal-intro[data-seal-playing] .fire-seal-imprint { opacity: 1; animation: seal-burn .5s .74s both; }
+.fire-seal-intro[data-seal-powder] .fire-seal-imprint { animation: seal-crumble .82s ease-out both; }
+
+.fire-seal-reformed {
+    position: absolute;
+    top: var(--seal-logo-y, 1rem);
+    left: var(--seal-logo-x, 1rem);
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    color: #f7eaff;
+    font: 700 var(--seal-logo-font, 1.2rem) / 1 Georgia, "Times New Roman", serif;
+    letter-spacing: .13em;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fire-seal-reformed img {
+    inline-size: var(--seal-logo-width, 42px);
+    block-size: var(--seal-logo-height, 42px);
+    object-fit: contain;
+}
+
+.fire-seal-intro[data-seal-reformed] .fire-seal-reformed { animation: seal-reformed .67s both; }
+.fire-seal-intro[data-seal-reformed] .fire-seal-stage { animation: seal-stage-out .67s both; }
+html:has(.fire-seal-intro) .masthead-brand b { font-family: Georgia, "Times New Roman", serif; }
+
+@keyframes seal-strike {
+    0% { opacity: 1; transform: translate(-50%, -80%) rotate(-12deg); }
+    23% { transform: translate(-50%, -138%) rotate(-8deg); animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+    54% { opacity: 1; transform: translate(-50%, -92%) scaleY(.95); animation-timing-function: ease-out; }
+    71% { opacity: 1; transform: translate(-50%, -119%) rotate(9deg); }
+    to { opacity: 0; transform: translate(-50%, -229%) rotate(14deg); }
+}
+
+@keyframes seal-shake {
+    0%, to { transform: translate(0); }
+    14% { transform: translate(-7px, 6px); }
+    32% { transform: translate(6px, -4px); }
+    56% { transform: translate(-4px, 2px); }
+    77% { transform: translate(2px, -1px); }
+}
+
+@keyframes seal-impact-light {
+    from { opacity: .8; transform: translate(-50%, -50%) scale(.78); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(1.48); }
+}
+
+@keyframes seal-burn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.92); }
+    39% { opacity: 1; }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes seal-crumble {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes seal-stage-out { to { opacity: 0; } }
+@keyframes seal-reformed { 32% { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .fire-seal-intro[data-seal-playing] .fire-seal-stage,
+    .fire-seal-intro[data-seal-playing] .fire-seal-imprint { animation: none; }
+    .fire-seal-intro[data-seal-playing] :is(.fire-seal-press, .fire-seal-flash) { display: none; }
+    .fire-seal-intro[data-seal-reformed] .fire-seal-stage { opacity: 0; animation: none; }
+    .fire-seal-intro[data-seal-reformed] .fire-seal-reformed { opacity: 1; animation: none; }
+}

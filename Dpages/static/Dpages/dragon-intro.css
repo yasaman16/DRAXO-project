@@ -40,6 +40,7 @@
     aspect-ratio: 3 / 2;
     isolation: isolate;
     transform: translate(-50%, -50%);
+    animation: dragon-roar-shake .49s .58s ease-out both;
 }
 
 .dragon-intro-scales,
@@ -203,6 +204,14 @@
     to { opacity: 0; }
 }
 
+@keyframes dragon-roar-shake {
+    0%, 100% { translate: 0 0; }
+    16% { translate: -3px 2px; }
+    36% { translate: 3px -1px; }
+    58% { translate: -2px 1px; }
+    79% { translate: 1px 0; }
+}
+
 @keyframes dragon-intro-still {
     from, to { opacity: 1; }
 }
@@ -213,6 +222,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .dragon-intro[open] { animation: dragon-intro-still 1.15s linear both; }
+    .dragon-intro-scene,
     .dragon-intro-scales,
     .dragon-intro-wordmark,
     .dragon-intro-title { animation: none; }

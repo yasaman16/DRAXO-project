@@ -3,13 +3,13 @@
 {% block title %}DRAXO SHOP | فروشگاه دیجیتال گیمینگ{% endblock %}
 {% block styles %}
     {% if request.GET.intro == 'seal' %}
-        <link rel="stylesheet" href="{% static 'Dpages/fire-seal-intro.css' %}">
-        <script src="{% static 'Dpages/fire-seal-intro.js' %}"></script>
+        <link rel="stylesheet" href="{% static 'Dpages/fire-seal-intro.css' %}?v=2">
+        <script src="{% static 'Dpages/fire-seal-intro.js' %}?v=2"></script>
     {% else %}
         <link rel="preload" as="image" href="{% static 'Dpages/art/dragon-awakening-shadow-eye.webp' %}">
     {% endif %}
-    <link rel="stylesheet" href="{% static 'Dpages/dragon-intro.css' %}?v=5">
-    <script src="{% static 'Dpages/dragon-intro.js' %}?v=6"></script>
+    <link rel="stylesheet" href="{% static 'Dpages/dragon-intro.css' %}?v=6">
+    <script src="{% static 'Dpages/dragon-intro.js' %}?v=7"></script>
     <link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=13">
     <link rel="stylesheet" href="{% static 'Dpages/home-discovery.css' %}?v=3">
     <link rel="stylesheet" href="{% static 'Dpages/home-market.css' %}?v=3">
