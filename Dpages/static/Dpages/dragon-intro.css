@@ -4,14 +4,14 @@
     position: fixed;
     z-index: 2147483647;
     inset: 0;
-    background: #08050d;
+    background: #07040b;
     content: "";
 }
 
 .dragon-intro:not([open]) { display: none; }
 
 .dragon-intro[open] {
-    --dragon-ink: #08050d;
+    --dragon-art: url("art/dragon-awakening-shadow-eye.webp");
     position: fixed;
     inset: 0;
     isolation: isolate;
@@ -24,9 +24,9 @@
     padding: 0;
     overflow: hidden;
     border: 0;
-    background: var(--dragon-ink);
+    background: #07040b;
     color: #fff;
-    animation: dragon-intro-out 2.45s ease both;
+    animation: dragon-intro-out 3.65s ease both;
 }
 
 .dragon-intro::backdrop { background: transparent; }
@@ -35,65 +35,115 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: max(100vw, 150vh);
-    width: max(100vw, 150dvh);
+    width: clamp(100vw, 150vh, 225vw);
+    width: clamp(100vw, 150dvh, 225vw);
     aspect-ratio: 3 / 2;
-    background: #11091a url("art/dragon-awakening.webp") center / cover no-repeat;
+    isolation: isolate;
     transform: translate(-50%, -50%);
-    animation: dragon-intro-camera 2.45s cubic-bezier(.15, .55, .28, 1) both;
 }
 
-.dragon-intro-scene::before,
-.dragon-intro-scene::after {
+.dragon-intro-scales,
+.dragon-intro-eyes {
     position: absolute;
     inset: 0;
-    content: "";
+    background: var(--dragon-art) center / 100% 100% no-repeat;
 }
 
-.dragon-intro-scene::before {
-    background: radial-gradient(ellipse 6% 8% at 56% 40.5%, transparent, var(--dragon-ink) 98%);
-    animation: dragon-intro-veil 1.5s cubic-bezier(.24, .33, .3, 1) both;
+.dragon-intro-scales {
+    mask-image: radial-gradient(ellipse, #000 36%, transparent 73%);
+    mask-repeat: no-repeat;
+    mask-position: 51% 43%;
+    animation: dragon-scales-reveal 1.65s .57s ease-out both;
 }
 
-.dragon-intro-scene::after {
-    background: radial-gradient(ellipse 5.2% 7.5% at 56% 40.5%, #c454f88c, transparent 73%);
-    mix-blend-mode: screen;
-    animation: dragon-intro-eye 1.8s ease-out both;
+.dragon-intro-eyes { display: none; }
+
+@supports (mask-image: radial-gradient(#000, transparent)) {
+    .dragon-intro-eyes {
+        display: block;
+        mask-image:
+            radial-gradient(ellipse 5% 5.6% at 55.6% 40.2%, #000 44%, transparent 100%),
+            radial-gradient(ellipse 3.2% 3.7% at 30.3% 43.4%, #000 40%, transparent 100%);
+        animation: dragon-eyes-light 1.9s .08s ease-out both;
+    }
 }
 
-.dragon-intro-mist {
+.dragon-intro-shade {
     position: absolute;
-    inset: 0 -18% -9%;
+    inset: 0;
     background:
-        radial-gradient(ellipse 59% 22% at 30% 74%, #8239b754, transparent 78%),
-        radial-gradient(ellipse 49% 18% at 75% 69%, #9d43d740, transparent 80%),
-        linear-gradient(0deg, #08050d 5%, #08050dbb 23%, transparent 58%);
-    animation: dragon-intro-mist 2.45s ease-out both;
+        linear-gradient(0deg, #07040b 2%, #07040bb5 13%, transparent 46%),
+        radial-gradient(ellipse at 50% 45%, transparent 40%, #07040b9e 100%);
+    pointer-events: none;
 }
 
-.dragon-intro-wave {
+.dragon-intro-wordmark {
     position: absolute;
-    inset: -25% -65%;
-    background: linear-gradient(116deg, transparent 42%, #8231d830 46%, #d394ff92 49%, #a34ce342 51%, transparent 57%);
-    mix-blend-mode: screen;
-    animation: dragon-intro-wave 2.45s ease-in both;
+    bottom: max(11%, 3rem);
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    isolation: isolate;
+    transform: translateX(-50%);
+    animation: dragon-fire-glow 2.05s 1.3s ease-out both;
 }
 
 .dragon-intro-title {
-    position: absolute;
-    inset-inline: 1rem;
-    inset-block-end: max(11%, 4.5rem);
+    position: relative;
     margin: 0;
-    color: #faf3ff;
-    font-size: clamp(1.65rem, 5vw, 3.8rem);
-    font-weight: 850;
-    line-height: 1.25;
-    text-align: center;
-    text-shadow: 0 0 1.5rem #853acb, 0 .22rem 1rem #000;
-    animation: dragon-intro-welcome .5s .95s ease-out both;
+    color: #e8c1ff;
+    font: 900 clamp(2.85rem, 11vw, 8.2rem) / 1 system-ui, sans-serif;
+    letter-spacing: .12em;
+    -webkit-text-stroke: .012em #f3d9ff90;
+    filter: drop-shadow(0 0 .11em #d367ffb0) drop-shadow(0 .08em .23em #7420e4b0);
+    animation: dragon-title-write .8s 1.3s cubic-bezier(.36, 0, .28, 1) both;
 }
 
-.dragon-intro-title bdi { color: #e4b7ff; letter-spacing: .045em; }
+@supports (background-clip: text) {
+    .dragon-intro-title {
+        color: transparent;
+        background:
+            radial-gradient(ellipse at center, #fcdeff9c 8%, #af43fb60 27%, transparent 55%) 0 0 / .28em .30em,
+            radial-gradient(ellipse at center, #41106666 8%, transparent 55%) .12em .08em / .34em .26em,
+            linear-gradient(177deg, #fcf0ff 12%, #dfa0ff 40%, #a34df7 66%, #6621c9 86%);
+        background-clip: text;
+        animation:
+            dragon-title-write .8s 1.3s cubic-bezier(.36, 0, .28, 1) both,
+            dragon-molten-type .95s 1.3s linear infinite;
+    }
+}
+
+.dragon-intro-flames {
+    position: absolute;
+    z-index: -1;
+    inset: 0 4%;
+    pointer-events: none;
+}
+
+.dragon-intro-flames span {
+    position: absolute;
+    bottom: 21%;
+    left: var(--flame-position);
+    width: clamp(.85rem, 3.4vw, 2rem);
+    height: calc(clamp(2rem, 8vw, 5rem) * var(--flame-size));
+    border-radius: 100% 14% 64% 38%;
+    background: radial-gradient(ellipse at 47% 91%, #f9e9ff 5%, #da94ff 22%, #aa4cf9 49%, #7d21e35a 74%, transparent 92%);
+    filter: blur(1.5px);
+    transform-origin: center bottom;
+    animation: dragon-flame-rise var(--flame-speed) var(--flame-delay) ease-out infinite both;
+}
+
+.dragon-intro-flames span::after {
+    position: absolute;
+    top: -18%;
+    left: 43%;
+    width: 3px;
+    height: 4px;
+    border-radius: 70%;
+    background: #ebc7ff;
+    box-shadow: 0 0 .55rem #b04df8;
+    content: "";
+}
 
 .dragon-intro-skip {
     position: absolute;
@@ -101,53 +151,55 @@
     inset-inline-end: max(1rem, env(safe-area-inset-left));
     min-height: 44px;
     padding: .5rem .95rem;
-    border: 1px solid #e5b7ff70;
+    border: 1px solid #deb6fa70;
     border-radius: 2rem;
-    background: #120a1ee8;
+    background: #160d1ee8;
     color: #fff;
     font: inherit;
     cursor: pointer;
 }
 
-.dragon-intro-skip:hover { background: #2b1543; }
-.dragon-intro-skip:focus-visible { outline: 2px solid #f3deff; outline-offset: 3px; }
+.dragon-intro-skip:hover { background: #331b44; }
+.dragon-intro-skip:focus-visible { outline: 2px solid #f1d8ff; outline-offset: 3px; }
 .dragon-intro-skip span { margin-inline-start: .25rem; }
 
-@keyframes dragon-intro-camera {
-    from { opacity: 0; transform: translate(-50%, -50%) scale(1.105); }
-    14% { opacity: 1; }
-    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@keyframes dragon-eyes-light {
+    0% { opacity: 0; filter: brightness(.5); }
+    31% { opacity: 1; filter: brightness(1.65); }
+    61% { opacity: .8; }
+    to { opacity: 0; filter: brightness(1); }
 }
 
-@keyframes dragon-intro-veil {
-    0%, 28% { opacity: 1; }
-    to { opacity: 0; }
+@keyframes dragon-scales-reveal {
+    from { opacity: 0; mask-size: 42% 42%; }
+    36% { opacity: .62; }
+    to { opacity: 1; mask-size: 310% 310%; }
 }
 
-@keyframes dragon-intro-eye {
-    0%, 13% { opacity: 0; }
-    35% { opacity: 1; }
-    to { opacity: .46; }
+@keyframes dragon-title-write {
+    from { opacity: 0; clip-path: inset(-45% 100% -40% -8%); }
+    22% { opacity: 1; }
+    to { opacity: 1; clip-path: inset(-45% -8% -40% -8%); }
 }
 
-@keyframes dragon-intro-mist {
-    from { opacity: .55; transform: translateX(5%); }
-    to { opacity: 1; transform: translateX(-4%); }
+@keyframes dragon-molten-type {
+    to { background-position: .28em -.3em, .46em -.18em, center; }
 }
 
-@keyframes dragon-intro-welcome {
-    from { opacity: 0; transform: translateY(.5rem); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes dragon-flame-rise {
+    0% { opacity: 0; transform: translate(-50%, 32%) scale(.67, .5) rotate(calc(var(--flame-lean) * -1)); }
+    40% { opacity: .88; }
+    to { opacity: 0; transform: translate(-50%, -72%) scale(.65, 1.2) rotate(var(--flame-lean)); }
 }
 
-@keyframes dragon-intro-wave {
-    0%, 68% { opacity: 0; transform: translateX(-52%); }
-    82% { opacity: .72; }
-    to { opacity: 0; transform: translateX(52%); }
+@keyframes dragon-fire-glow {
+    0% { opacity: 0; }
+    28%, 77% { opacity: 1; }
+    to { opacity: .86; }
 }
 
 @keyframes dragon-intro-out {
-    0%, 76% { opacity: 1; }
+    0%, 82% { opacity: 1; }
     to { opacity: 0; }
 }
 
@@ -155,12 +207,16 @@
     from, to { opacity: 1; }
 }
 
+@media (max-aspect-ratio: 2/3) {
+    .dragon-intro-scene { mask-image: linear-gradient(transparent, #000 11%, #000 71%, transparent); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .dragon-intro[open] { animation: dragon-intro-still 1.15s linear both; }
-    .dragon-intro-scene,
-    .dragon-intro-title,
-    .dragon-intro-mist { animation: none; }
-    .dragon-intro-scene::before,
-    .dragon-intro-scene::after,
-    .dragon-intro-wave { display: none; }
+    .dragon-intro-scales,
+    .dragon-intro-wordmark,
+    .dragon-intro-title { animation: none; }
+    .dragon-intro-scales { mask-image: none; }
+    .dragon-intro-eyes,
+    .dragon-intro-flames { display: none; }
 }
