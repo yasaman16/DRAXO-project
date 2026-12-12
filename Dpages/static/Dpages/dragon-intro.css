@@ -40,7 +40,7 @@
     aspect-ratio: 3 / 2;
     isolation: isolate;
     transform: translate(-50%, -50%);
-    animation: dragon-roar-shake .49s .58s ease-out both;
+    animation: dragon-roar-shake .49s .58s ease-out both, dragon-letter-shake .21s 1.50s ease-out 5;
 }
 
 .dragon-intro-scales,
@@ -86,64 +86,64 @@
     max-width: 90%;
     isolation: isolate;
     transform: translateX(-50%);
-    animation: dragon-fire-glow 2.05s 1.3s ease-out both;
 }
 
 .dragon-intro-title {
     position: relative;
     margin: 0;
-    color: #e8c1ff;
-    font: 900 clamp(2.85rem, 11vw, 8.2rem) / 1 system-ui, sans-serif;
-    letter-spacing: .12em;
-    -webkit-text-stroke: .012em #f3d9ff90;
-    filter: drop-shadow(0 0 .11em #d367ffb0) drop-shadow(0 .08em .23em #7420e4b0);
-    animation: dragon-title-write .8s 1.3s cubic-bezier(.36, 0, .28, 1) both;
+    color: #ebe2ff;
+    font: 900 clamp(2.4rem, 12vw, 8.2rem) / 1 "Copperplate Gothic Bold", "Palatino Linotype", Georgia, serif;
+    filter: drop-shadow(0 .05em .04em #080410) drop-shadow(0 0 .27em #a042f5a0);
 }
 
-@supports (background-clip: text) {
-    .dragon-intro-title {
-        color: transparent;
-        background:
-            radial-gradient(ellipse at center, #fcdeff9c 8%, #af43fb60 27%, transparent 55%) 0 0 / .28em .30em,
-            radial-gradient(ellipse at center, #41106666 8%, transparent 55%) .12em .08em / .34em .26em,
-            linear-gradient(177deg, #fcf0ff 12%, #dfa0ff 40%, #a34df7 66%, #6621c9 86%);
-        background-clip: text;
-        animation:
-            dragon-title-write .8s 1.3s cubic-bezier(.36, 0, .28, 1) both,
-            dragon-molten-type .95s 1.3s linear infinite;
-    }
+.dragon-intro-title > span {
+    display: flex;
+    gap: .09em;
 }
 
-.dragon-intro-flames {
+.dragon-intro-title > span > span {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    -webkit-text-stroke: .01em #f3e8ffa0;
+    animation: dragon-letter-drop .29s var(--letter-delay, 1.35s) both;
+}
+
+.dragon-intro-title > span > span::before,
+.dragon-intro-title > span > span::after {
     position: absolute;
     z-index: -1;
-    inset: 0 4%;
-    pointer-events: none;
-}
-
-.dragon-intro-flames span {
-    position: absolute;
-    bottom: 21%;
-    left: var(--flame-position);
-    width: clamp(.85rem, 3.4vw, 2rem);
-    height: calc(clamp(2rem, 8vw, 5rem) * var(--flame-size));
-    border-radius: 100% 14% 64% 38%;
-    background: radial-gradient(ellipse at 47% 91%, #f9e9ff 5%, #da94ff 22%, #aa4cf9 49%, #7d21e35a 74%, transparent 92%);
-    filter: blur(1.5px);
+    bottom: .17em;
+    left: 18%;
+    width: 50%;
+    height: .86em;
+    border-radius: 80% 20% 60% 40%;
+    background: radial-gradient(ellipse at 48% 90%, #f6dbff 4%, #d780ff 25%, #9028ff9c 56%, #6630c936 76%, transparent 92%);
+    filter: blur(.025em);
     transform-origin: center bottom;
-    animation: dragon-flame-rise var(--flame-speed) var(--flame-delay) ease-out infinite both;
+    content: "";
+    animation: dragon-letter-flame .78s calc(var(--letter-delay, 1.35s) + .15s) ease-out infinite both;
 }
 
-.dragon-intro-flames span::after {
-    position: absolute;
-    top: -18%;
-    left: 43%;
-    width: 3px;
-    height: 4px;
-    border-radius: 70%;
-    background: #ebc7ff;
-    box-shadow: 0 0 .55rem #b04df8;
-    content: "";
+.dragon-intro-title > span > span::after {
+    left: 45%;
+    width: 35%;
+    height: .68em;
+    animation-duration: .95s;
+    animation-delay: calc(var(--letter-delay, 1.35s) + .27s);
+}
+
+.dragon-intro-title > span > :nth-child(2) { --letter-delay: 1.56s; }
+.dragon-intro-title > span > :nth-child(3) { --letter-delay: 1.77s; }
+.dragon-intro-title > span > :nth-child(4) { --letter-delay: 1.98s; }
+.dragon-intro-title > span > :nth-child(5) { --letter-delay: 2.19s; }
+
+@supports (background-clip: text) {
+    .dragon-intro-title > span > span {
+        color: transparent;
+        background: linear-gradient(168deg, #fff 17%, #e0cbff 43%, #8f62d0 52%, #bd93ff 72%, #f5e8ff 91%);
+        background-clip: text;
+    }
 }
 
 .dragon-intro-skip {
@@ -177,26 +177,17 @@
     to { opacity: 1; mask-size: 310% 310%; }
 }
 
-@keyframes dragon-title-write {
-    from { opacity: 0; clip-path: inset(-45% 100% -40% -8%); }
-    22% { opacity: 1; }
-    to { opacity: 1; clip-path: inset(-45% -8% -40% -8%); }
+@keyframes dragon-letter-drop {
+    from { opacity: 0; transform: translateY(-.46em) scale(1.4); filter: blur(3px); }
+    51% { opacity: 1; transform: translateY(.035em) scale(1.04, .91); filter: blur(0); }
+    73% { transform: translateY(-.035em) scale(.99, 1.035); }
+    to { opacity: 1; transform: none; }
 }
 
-@keyframes dragon-molten-type {
-    to { background-position: .28em -.3em, .46em -.18em, center; }
-}
-
-@keyframes dragon-flame-rise {
-    0% { opacity: 0; transform: translate(-50%, 32%) scale(.67, .5) rotate(calc(var(--flame-lean) * -1)); }
-    40% { opacity: .88; }
-    to { opacity: 0; transform: translate(-50%, -72%) scale(.65, 1.2) rotate(var(--flame-lean)); }
-}
-
-@keyframes dragon-fire-glow {
-    0% { opacity: 0; }
-    28%, 77% { opacity: 1; }
-    to { opacity: .86; }
+@keyframes dragon-letter-flame {
+    from { opacity: 0; transform: translateY(.15em) scale(.74, .55) skewX(-14deg); }
+    32% { opacity: .8; }
+    to { opacity: 0; transform: translateY(-.53em) scale(.7, 1.25) skewX(15deg); }
 }
 
 @keyframes dragon-intro-out {
@@ -212,6 +203,13 @@
     79% { translate: 1px 0; }
 }
 
+@keyframes dragon-letter-shake {
+    0%, 100% { translate: 0 0; }
+    14% { translate: -2px 3px; }
+    38% { translate: 2px -1px; }
+    68% { translate: -1px 1px; }
+}
+
 @keyframes dragon-intro-still {
     from, to { opacity: 1; }
 }
@@ -224,9 +222,9 @@
     .dragon-intro[open] { animation: dragon-intro-still 1.15s linear both; }
     .dragon-intro-scene,
     .dragon-intro-scales,
-    .dragon-intro-wordmark,
-    .dragon-intro-title { animation: none; }
+    .dragon-intro-title > span > span { animation: none; }
+    .dragon-intro-title > span > span::before,
+    .dragon-intro-title > span > span::after { display: none; }
     .dragon-intro-scales { mask-image: none; }
-    .dragon-intro-eyes,
-    .dragon-intro-flames { display: none; }
+    .dragon-intro-eyes { display: none; }
 }

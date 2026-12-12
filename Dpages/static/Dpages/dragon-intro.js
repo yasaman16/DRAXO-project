@@ -32,30 +32,20 @@
             return;
         }
 
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const flames = intro.querySelector('.dragon-intro-flames');
-            for (let index = 0; index < 16; index += 1) {
-                const flame = document.createElement('span');
-                flame.style.setProperty('--flame-position', `${(index + .5) * 100 / 16}%`);
-                flame.style.setProperty('--flame-size', .68 + (index * 7 % 11) * .075);
-                flame.style.setProperty('--flame-lean', `${index % 2 ? 18 : -16}deg`);
-                flame.style.setProperty('--flame-delay', `${1290 + index * 42}ms`);
-                flame.style.setProperty('--flame-speed', `${470 + (index * 43 % 290)}ms`);
-                flames.append(flame);
-            }
-        }
         const roar = intro.querySelector('.dragon-intro-roar');
         const roarTimer = setTimeout(() => {
             if (!roar || !intro.open) return;
             roar.volume = .45;
             roar.play().catch(() => {});
-        }, 380);
+        }, 180);
+        const roarStopTimer = setTimeout(() => roar?.pause(), 1000);
         const timeout = setTimeout(close, 3900);
         intro.addEventListener('animationend', event => {
             if (event.target === intro) close();
         });
         intro.addEventListener('close', () => {
             clearTimeout(roarTimer);
+            clearTimeout(roarStopTimer);
             roar?.pause();
             clearTimeout(timeout);
         }, {once: true});
