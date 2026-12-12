@@ -4,6 +4,7 @@ from sqlite3 import SQLITE_BUSY, SQLITE_LOCKED
 from time import sleep
 
 from django.contrib import messages
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.exceptions import ValidationError
@@ -12,6 +13,7 @@ from django.db import OperationalError, connection, transaction
 from django.db.models import F
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods, require_POST
 
 from Dstore.clans_catalog import CLANS_PRODUCT_TYPES, CLANS_SLUGS
@@ -60,6 +62,13 @@ def add_to_cart_view(request, product_id):
 
     run_cart_write(lambda: add_cart_items(request.user, [product], quantity))
     messages.success(request, f"محصول '{product.title}' به سبد خرید اضافه شد.")
+    return redirect_after_cart_add(request)
+
+
+def redirect_after_cart_add(request):
+    return_url = request.POST.get('next', '')
+    if return_url.startswith('/') and url_has_allowed_host_and_scheme(return_url, allowed_hosts=set()):
+        return redirect(return_url)
     return redirect('Dorder:cart_detail')
 
 
@@ -167,15 +176,37 @@ def add_player_packages(request, category_slugs, product_types, *, player_name='
         return error
     messages.success(request, 'بستهٔ انتخابی به سبد خرید اضافه شد.' if len(product_ids) == 1
                      else 'هر دو بسته به سبد خرید اضافه شدند.')
-    return redirect('Dorder:cart_detail')
+    return redirect_after_cart_add(request)
 
 @login_required
 def cart_detail_view(request):
     order = Order.objects.filter(user=request.user, status='cart').prefetch_related('items__product__category').first()
     items = list(order.items.all()) if order else []
+    missing_recipient_ids = missing_supercell_recipient_ids(items)
     return render(request, 'Dorder/cart.html', {
-        'order': order, 'items': items, 'missing_recipient_ids': missing_supercell_recipient_ids(items),
+        'order': order,
+        'items': items,
+        'missing_recipient_ids': missing_recipient_ids,
+        'can_checkout': bool(items) and not missing_recipient_ids and all(item.product.is_active for item in items),
     })
+
+
+@login_required
+@require_POST
+def update_cart_quantity_view(request, item_id):
+    quantity = cart_quantity(request) if 'quantity' in request.POST else None
+    if quantity is None:
+        return HttpResponseBadRequest('تعداد بسته باید بین ۱ و ۹۹ باشد.')
+
+    def update_quantity():
+        cart = get_object_or_404(Order.objects.select_for_update(), user=request.user, status='cart')
+        item = get_object_or_404(cart.items, pk=item_id, product__is_active=True)
+        item.quantity = quantity
+        item.save(update_fields=['quantity'])
+
+    run_cart_write(update_quantity)
+    messages.success(request, 'تعداد بسته به‌روزرسانی شد.')
+    return redirect('Dorder:cart_detail')
 
 @login_required
 @require_POST
@@ -207,7 +238,7 @@ def checkout_snapshot(order, items):
 
 def submit_order(user, order_id, review_token):
     order = get_object_or_404(Order.objects.select_for_update(), pk=order_id, user=user)
-    if order.status == 'pending':
+    if order.status in ('pending', 'sandbox_paid'):
         return None
     if order.status != 'cart':
         raise Http404
@@ -244,11 +275,16 @@ def checkout_view(request, order_id):
         if error is None:
             return redirect('Dorder:checkout', order_id=order_id)
 
-    order = get_object_or_404(Order, pk=order_id, user=request.user, status__in=['cart', 'pending'])
+    order = get_object_or_404(Order, pk=order_id, user=request.user, status__in=['cart', 'pending', 'sandbox_paid'])
+    if order.status == 'sandbox_paid':
+        if settings.DEBUG and settings.PAYMENT_SANDBOX_ENABLED:
+            return redirect('Dorder:sandbox_payment', order_id=order_id)
+        return redirect('Daccount:profile')
     items = list(order.items.select_related('product__category').order_by('product_id', 'pk'))
     if order.status == 'pending':
         return render(request, 'Dorder/checkout.html', {
             'order': order, 'total': sum(item.get_cost() for item in items),
+            'sandbox_enabled': settings.DEBUG and settings.PAYMENT_SANDBOX_ENABLED,
         })
 
     missing_recipient_ids = missing_supercell_recipient_ids(items)

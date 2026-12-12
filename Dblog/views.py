@@ -50,6 +50,5 @@ def post_detail_view(request, slug):
         'editorial': editorial,
         'game_url': reverse('Dpages:game_detail', args=[editorial[0]]) if editorial else None,
         'cover_url': request.build_absolute_uri(post.image.url if post.image else static(cover['path'])) if cover else None,
-        'canonical_url': request.build_absolute_uri(reverse('Dblog:post_detail', args=[post.slug])),
         'blog_url': reverse('Dblog:post_list', query={'game': COD_CATEGORY_SLUG} if cod_blog else None),
     })

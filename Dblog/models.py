@@ -5,7 +5,7 @@ class PostCategory(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام دسته‌بندی")
     slug = models.SlugField(max_length=100, unique=True, allow_unicode=True, verbose_name="اسلاگ (آدرس)")
 
-    def str(self):
+    def __str__(self):
         return self.name
 
     class Meta:
@@ -25,7 +25,7 @@ class Post(models.Model):
     updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ آپدیت")
     is_published = models.BooleanField(default=True, verbose_name="منتشر شده؟")
 
-    def str(self):
+    def __str__(self):
         return self.title
 
     class Meta:
@@ -40,14 +40,9 @@ class Comment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ثبت")
     is_active = models.BooleanField(default=True, verbose_name="تایید شده؟")
 
-    def str(self):
+    def __str__(self):
         return f"کامنت {self.user.username} برای {self.post.title}"
 
     class Meta:
         ordering = ['-created_at']
         verbose_name_plural = "کامنت‌ها"
-        
-
-
-
-        

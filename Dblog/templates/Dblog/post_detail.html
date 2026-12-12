@@ -7,12 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ post.title }} | DRAXO</title>
     {% if post.summary %}<meta name="description" content="{{ post.summary }}">{% endif %}
-    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="canonical" href="{{ seo_canonical }}">
     {% if editorial %}
         <meta property="og:type" content="article">
         <meta property="og:title" content="{{ post.title }}">
         <meta property="og:description" content="{{ post.summary }}">
-        <meta property="og:url" content="{{ canonical_url }}">
+        <meta property="og:url" content="{{ seo_canonical }}">
         <meta property="og:image" content="{{ cover_url }}">
     {% endif %}
     <style>

@@ -1,6 +1,7 @@
 {% extends 'Dstore/_pubg_base.html' %}
 {% load static l10n %}
 {% block title %}{{ package_title }} | DRAXO SHOP{% endblock %}
+{% block description %}مشاهدهٔ قیمت و جزئیات بستهٔ {{ package_title }} در فروشگاه DRAXO.{% endblock %}
 {% block content %}
 <div class="cod-store pubg-store pubg-order-page cod-order-page">
     <div class="pubg-shell">
@@ -8,6 +9,7 @@
         <form class="cod-order-layout" method="post" action="{% url 'Dorder:add_pubg_to_cart' %}" data-cod-detail-form
               data-price="{% if product %}{{ product.price|unlocalize }}{% endif %}">
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
             {% if product %}
                 <input type="hidden" name="product_id" value="{{ product.pk }}">
             {% endif %}

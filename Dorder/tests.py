@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.db import IntegrityError, connections, transaction
 from django.db.models import ProtectedError
-from django.test import Client, RequestFactory, TestCase, TransactionTestCase
+from django.test import Client, RequestFactory, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
 
 from Dstore.models import Category, Product
@@ -141,6 +141,50 @@ class CartTests(TestCase):
     def test_cart_links_back_to_store(self):
         store_url = reverse('Dstore:store_home')
         self.assertContains(self.client.get(self.cart_url), f'href="{store_url}"')
+
+    @override_settings(DEBUG=True, PAYMENT_SANDBOX_ENABLED=True)
+    def test_cart_quantity_to_sandbox_receipt(self):
+        item = self.make_item(self.user)
+        quantity_url = reverse('Dorder:update_cart_quantity', args=[item.pk])
+        checkout_url = reverse('Dorder:checkout', args=[item.order_id])
+        sandbox_url = reverse('Dorder:sandbox_payment', args=[item.order_id])
+
+        self.assertEqual(self.client.get(quantity_url).status_code, 405)
+        self.assertEqual(self.client.post(quantity_url, {'quantity': 100}).status_code, 400)
+        self.assertEqual(self.client.get(sandbox_url).status_code, 404)
+        self.assertRedirects(self.client.post(quantity_url, {'quantity': 3}), self.cart_url)
+        review = self.client.get(checkout_url)
+        self.assertEqual(review.context['total'], 360)
+        self.client.post(checkout_url, {'review_token': review.context['review_token']})
+        self.assertContains(self.client.get(checkout_url), sandbox_url)
+
+        page = self.client.get(sandbox_url)
+        self.assertEqual(page.context['amount'], 360)
+        token = page.context['payment_token']
+        for outcome in ('cancel', 'failure', 'success'):
+            self.client.post(sandbox_url, {'outcome': outcome, 'payment_token': 'invalid'})
+            self.assertEqual(Order.objects.get(pk=item.order_id).status, 'pending')
+
+        self.client.force_login(self.other_user)
+        self.assertEqual(self.client.get(sandbox_url).status_code, 404)
+        self.assertEqual(self.client.post(sandbox_url, {'outcome': 'success', 'payment_token': token}).status_code, 404)
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.post(quantity_url, {'quantity': 2}).status_code, 404)
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.user)
+        self.assertEqual(csrf_client.post(sandbox_url, {'outcome': 'success', 'payment_token': token}).status_code, 403)
+
+        with self.settings(DEBUG=False):
+            self.assertEqual(self.client.get(sandbox_url).status_code, 404)
+
+        data = {'outcome': 'success', 'payment_token': token}
+        self.assertRedirects(self.client.post(sandbox_url, data), sandbox_url)
+        order = Order.objects.get(pk=item.order_id)
+        self.assertEqual(order.status, 'sandbox_paid')
+        self.assertIsNotNone(order.sandbox_reference)
+        self.assertContains(self.client.get(sandbox_url), str(order.sandbox_reference))
+        self.assertRedirects(self.client.post(sandbox_url, data), sandbox_url)
+        self.assertEqual(Order.objects.get(pk=order.pk).sandbox_reference, order.sandbox_reference)
 
     def test_checkout_reviews_current_price_and_registers_same_order_once(self):
         item = self.make_item(self.user)

@@ -2,11 +2,11 @@
 {% load static tz %}
 {% block title %}رویدادهای {{ game.name|default:'بازی‌ها' }} | DRAXO{% endblock %}
 {% block styles %}
-<link rel="stylesheet" href="{% static 'Dpages/events.css' %}?v=4">
-<script defer src="{% static 'Dpages/events.js' %}?v=2"></script>
+<link rel="stylesheet" href="{% static 'Dpages/events.css' %}?v=7">
+<script defer src="{% static 'Dpages/events.js' %}?v=3"></script>
 {% endblock %}
 {% block content %}
-<div class="event-page">
+<div class="event-page" data-game="{{ hero_slug }}">
     <section class="event-hero event-hero--{{ hero_slug }}" data-event-hero aria-labelledby="events-heading">
         {% with backdrop='Dpages/art/competition-'|add:hero_slug|add:'.webp' %}
         <img class="event-backdrop" src="{% static backdrop %}" alt="" fetchpriority="high" width="1774" height="887">
@@ -21,7 +21,6 @@
                 <h1 id="events-heading">{{ featured.title }}</h1>
                 {% if featured.reward %}<p>جایزهٔ برندگان · {{ featured.reward }}</p>{% endif %}
                 {% if featured.can_join and not featured.joined %}
-                    <p>تا پایان ثبت‌نام · <time data-event-countdown datetime="{{ featured.registration_closes|date:'c' }}">{{ featured.registration_closes|date:'Y/m/d، H:i' }}</time></p>
                     <a class="event-action" href="#event-{{ featured.pk }}">ثبت‌نام در رویداد</a>
                 {% else %}
                     <a class="event-action" href="#event-{{ featured.pk }}">جزئیات رویداد</a>
@@ -34,6 +33,20 @@
         </div>
         {% if featured %}
         <aside class="event-hero-facts" aria-label="اطلاعات رویداد ویژه">
+            <section class="event-clock" aria-label="شمارش معکوس رویداد"
+                data-event-clock data-start="{{ featured.starts_at|date:'c' }}" data-end="{{ featured.ends_at|date:'c' }}"
+                {% if featured.can_join and not featured.joined %}data-registration="{{ featured.registration_closes|date:'c' }}"{% endif %}>
+                <p class="event-clock-title" data-clock-title>
+                    {% if featured.can_join and not featured.joined %}تا پایان ثبت‌نام{% elif featured.status == 'در حال برگزاری' %}تا پایان مسابقه{% else %}تا شروع مسابقه{% endif %}
+                </p>
+                <time data-clock-fallback datetime="{{ featured.starts_at|date:'c' }}">شروع · {{ featured.starts_at|date:'Y/m/d، H:i' }}</time>
+                <div class="event-clock-grid" role="timer" dir="ltr" hidden>
+                    <span><b data-clock-digit>۰۰</b><small>روز</small></span>
+                    <span><b data-clock-digit>۰۰</b><small>ساعت</small></span>
+                    <span><b data-clock-digit>۰۰</b><small>دقیقه</small></span>
+                    <span><b data-clock-digit>۰۰</b><small>ثانیه</small></span>
+                </div>
+            </section>
             {% include 'Dpages/_event_facts.html' with event=featured %}
             <progress value="{{ featured.participants }}" max="{{ featured.capacity }}" aria-label="ظرفیت تکمیل‌شده"></progress>
         </aside>
@@ -47,16 +60,17 @@
             <span>به وقت تهران</span>
         </div>
         <nav class="event-filters" aria-label="فیلتر بازی">
-            <a href="{% url 'Dpages:events' %}#schedule-heading" {% if not game %}aria-current="page"{% endif %}>همه بازی‌ها</a>
+            <a class="event-filter-all" href="{% url 'Dpages:events' %}#schedule-heading" {% if not game %}aria-current="page"{% endif %}>همه بازی‌ها</a>
             {% for item in games %}
-            <a href="{% url 'Dpages:game_events' item.slug %}" {% if item.slug == game.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
+            <a href="{% url 'Dpages:game_events' item.slug %}" data-game="{{ item.slug }}"{% if item.slug == game.slug %} aria-current="page"{% endif %}>{{ item.name }}</a>
             {% endfor %}
         </nav>
         {% if events %}
         <ol class="event-timeline">
             {% for event in events %}
             <li id="event-{{ event.pk }}" {% if event.pk == next_event.pk %}data-next-event{% endif %}>
-                <article class="event-row">
+                <article class="event-row" data-game="{{ event.game_slug }}">
+                    <header class="event-match-head">
                     <time class="event-date-tile" datetime="{{ event.starts_at|date:'c' }}">
                         <strong>{{ event.starts_at|date:'j' }}</strong>
                         <span>{{ event.starts_at|date:'F' }}</span>
@@ -65,8 +79,9 @@
                         <span class="event-status"{% if event.can_join %} data-open-registration{% endif %}>{{ event.status }}</span>
                         {% if event.can_join %}<span class="event-seats">{{ event.remaining_seats }} جای خالی</span>{% endif %}
                         <h3>{{ event.title }}</h3>
-                        {% if not game %}<p>{{ event.game_name }}</p>{% endif %}
+                        <p dir="ltr">{{ event.game_name }}</p>
                     </div>
+                    </header>
                     <div class="event-row-facts">{% include 'Dpages/_event_facts.html' %}</div>
                     <div class="event-row-controls">
                         {% if event.rules or event.reward or event.results %}

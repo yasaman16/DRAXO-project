@@ -17,5 +17,5 @@ urlpatterns = [
     path('call-of-duty-mobile/preview/<slug:group>/<int:amount>/', views.cod_preview_view, name='cod_pack'),
     path('call-of-duty-mobile/offers/<slug:offer_slug>/', views.cod_offer_view, name='cod_offer'),
     path('call-of-duty-mobile/packages/<slug:slug>/', views.cod_reference_detail_view, name='cod_reference_detail'),
-    path('<slug:category_slug>/', views.category_detail_view, name='category_detail'),
+    path('<str:category_slug>/', views.category_detail_view, name='category_detail'),
 ]

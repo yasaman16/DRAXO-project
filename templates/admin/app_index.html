@@ -1,0 +1,7 @@
+{% extends "admin/app_index.html" %}
+{% load static admin_filters %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'draxo_admin/workspace.css' %}" {% csp_nonce_attr %}>
+{% endblock %}

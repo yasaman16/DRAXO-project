@@ -1,0 +1,37 @@
+{% extends 'Dpages/base.html' %}
+{% load humanize static %}
+
+{% block title %}درگاه آزمایشی | DRAXO SHOP{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'Dorder/cart.css' %}">{% endblock %}
+
+{% block content %}
+<div class="shell order-shell">
+    <section class="home-panel sandbox-panel" aria-labelledby="sandbox-title">
+        <p class="order-eyebrow">سندباکس · بدون جابه‌جایی پول</p>
+        <h1 id="sandbox-title">{% if order.sandbox_reference %}پرداخت آزمایشی موفق{% else %}درگاه پرداخت آزمایشی{% endif %}</h1>
+        <dl class="order-facts">
+            <div><dt>شماره سفارش</dt><dd><bdi>#{{ order.pk }}</bdi></dd></div>
+            <div><dt>مبلغ آزمایشی</dt><dd>{{ amount|intcomma }} تومان</dd></div>
+            {% if order.sandbox_reference %}
+                <div><dt>کد پیگیری آزمایشی</dt><dd><bdi>{{ order.sandbox_reference }}</bdi></dd></div>
+            {% endif %}
+        </dl>
+        {% if order.sandbox_reference %}
+            <a class="button button-primary" href="{% url 'Daccount:profile' %}">مشاهدهٔ سفارش‌ها</a>
+        {% else %}
+            {% if amount > 0 %}
+                <form method="post" class="sandbox-actions">
+                    {% csrf_token %}
+                    <input type="hidden" name="payment_token" value="{{ payment_token }}">
+                    <button class="button button-primary" name="outcome" value="success">شبیه‌سازی موفق</button>
+                    <button class="button button-secondary" name="outcome" value="failure">شبیه‌سازی ناموفق</button>
+                    <button class="button button-secondary" name="outcome" value="cancel">لغو و بازگشت</button>
+                </form>
+            {% else %}
+                <p role="alert">مبلغ این سفارش برای پرداخت معتبر نیست.</p>
+                <a class="button button-secondary" href="{% url 'Daccount:profile' %}">مشاهدهٔ سفارش‌ها</a>
+            {% endif %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

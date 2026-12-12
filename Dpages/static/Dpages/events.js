@@ -41,19 +41,35 @@ eventHero?.addEventListener('pointerleave', () => {
     eventHero.style.removeProperty('--pitch');
 });
 
-const eventCountdown = document.querySelector('[data-event-countdown]');
-if (eventCountdown) {
-    const deadline = Date.parse(eventCountdown.dateTime);
-    const number = new Intl.NumberFormat('fa-IR');
-    function updateEventCountdown() {
-        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 60000));
-        const days = Math.floor(remaining / 1440);
-        const hours = Math.floor(remaining / 60) % 24;
-        const minutes = remaining % 60;
-        eventCountdown.textContent = remaining
-            ? `${number.format(days)} روز، ${number.format(hours)} ساعت و ${number.format(minutes)} دقیقه`
-            : 'مهلت ثبت‌نام تمام شد';
-        if (remaining) setTimeout(updateEventCountdown, 1000);
+const eventClock = document.querySelector('[data-event-clock]');
+if (eventClock) {
+    const phases = [
+        [Date.parse(eventClock.dataset.registration), 'تا پایان ثبت‌نام'],
+        [Date.parse(eventClock.dataset.start), 'تا شروع مسابقه'],
+        [Date.parse(eventClock.dataset.end), 'تا پایان مسابقه'],
+    ];
+    const formatter = new Intl.NumberFormat('fa-IR', {minimumIntegerDigits: 2, useGrouping: false});
+    const digits = eventClock.querySelectorAll('[data-clock-digit]');
+    const title = eventClock.querySelector('[data-clock-title]');
+    const display = eventClock.querySelector('[role="timer"]');
+
+    function updateClock() {
+        const now = Date.now();
+        const active = phases.find(([deadline]) => deadline > now);
+        const seconds = active ? Math.ceil((active[0] - now) / 1000) : 0;
+        title.textContent = active ? active[1] : 'مسابقه به پایان رسید';
+        const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+            Math.floor(seconds / 60) % 60, seconds % 60];
+        digits.forEach((digit, index) => {
+            const value = formatter.format(values[index]);
+            if (digit.textContent !== value) digit.textContent = value;
+        });
+        if (active) setTimeout(updateClock, 1000 - now % 1000);
     }
-    if (Number.isFinite(deadline)) updateEventCountdown();
+
+    if (Number.isFinite(phases[1][0]) && Number.isFinite(phases[2][0])) {
+        updateClock();
+        eventClock.querySelector('[data-clock-fallback]').hidden = true;
+        display.hidden = false;
+    }
 }

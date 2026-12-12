@@ -39,6 +39,9 @@ class EventRegistration(models.Model):
     event = models.ForeignKey(GameEvent, on_delete=models.CASCADE, related_name='registrations')
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
+    def __str__(self):
+        return f"{self.user} - {self.event}"
+
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=('event', 'user'), name='unique_game_event_registration'),
@@ -82,6 +85,7 @@ class BuildPiece(models.Model):
     position = models.PositiveSmallIntegerField('ترتیب', validators=[MinValueValidator(1)])
     slot = models.CharField('جایگاه یا نقش کارت', max_length=60, blank=True)
     name = models.CharField('نام داخل بازی', max_length=100)
+
     note = models.CharField('توضیح کوتاه', max_length=160, blank=True)
     royale_form = models.CharField('نسخهٔ کارت کلش', max_length=4, choices=RoyaleForm.choices, blank=True)
 
@@ -90,6 +94,9 @@ class BuildPiece(models.Model):
         constraints = [
             models.UniqueConstraint(fields=('build', 'position'), name='unique_build_piece_position'),
         ]
+
+    def __str__(self):
+        return self.name
 
     def clean(self):
         super().clean()

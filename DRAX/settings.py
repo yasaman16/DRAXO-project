@@ -26,7 +26,10 @@ SECRET_KEY = 'django-insecure-1)$*!+!vv-oyfksr#y&09g19ugpg84hjgbww4l1d3q(dop&q2y
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+PAYMENT_SANDBOX_ENABLED = DEBUG and getenv('PAYMENT_SANDBOX_ENABLED', '1') == '1'
+
 ALLOWED_HOSTS = []
+SEO_SITE_ORIGIN = getenv('SEO_SITE_ORIGIN', '').strip().rstrip('/')
 
 
 # Application definition
@@ -63,13 +66,14 @@ ROOT_URLCONF = 'DRAX.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'DRAX.seo.metadata',
             ],
         },
     },

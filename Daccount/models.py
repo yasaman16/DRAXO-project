@@ -37,5 +37,5 @@ class CustomUser(AbstractUser):
         default='customer'
     )
 
-    def str(self):
+    def __str__(self):
         return self.username

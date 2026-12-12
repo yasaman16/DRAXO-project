@@ -1,6 +1,7 @@
 {% extends store_base %}
 {% load static l10n humanize %}
 {% block title %}{{ package_title }} | DRAXO SHOP{% endblock %}
+{% block description %}مشاهدهٔ قیمت و جزئیات بستهٔ {{ package_title }} در فروشگاه DRAXO.{% endblock %}
 {% block content %}
 <div class="cod-store {{ store_class }} cod-order-page">
     <div class="cod-shell">
@@ -36,6 +37,7 @@
             <form class="cod-order-layout" method="post" action="{% if clans_order %}{% url 'Dorder:add_clans_to_cart' %}{% else %}{% url 'Dorder:add_royale_to_cart' %}{% endif %}" data-cod-detail-form
                   data-price="{% if product %}{{ product.price|unlocalize }}{% endif %}">
                 {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
                 {% if product %}
                     <input type="hidden" name="product_id" value="{{ product.pk }}">
                 {% endif %}

@@ -44,7 +44,7 @@ class PubgStoreTests(TestCase):
         self.assertEqual(self.client.post(add, {**data, 'player_uid': 'invalid'}).status_code, 400)
         self.assertEqual(self.client.post(add, {**data, 'product_id': [self.pack.pk, self.gift.pk]}).status_code, 404)
         self.assertFalse(OrderItem.objects.exists())
-        self.assertRedirects(self.client.post(add, data), cart)
+        self.assertRedirects(self.client.post(add, {**data, 'next': detail}), detail)
         item = OrderItem.objects.get()
         self.assertEqual((item.player_uid, item.player_name, item.quantity), ('12345', 'Ice Pilot', 2))
         self.assertContains(self.client.get(cart), 'Ice Pilot')
@@ -103,10 +103,17 @@ class ProductTests(TestCase):
 
     def test_active_product_at_minimum_price_can_be_added(self):
         self.client.force_login(self.customer)
-        response = self.client.post(reverse('Dorder:add_to_cart', args=[self.active_product.pk]))
-        self.assertRedirects(response, reverse('Dorder:cart_detail'))
+        origin = reverse('Dstore:category_detail', args=[self.category.slug]) + '?q=Active'
+        self.assertContains(self.client.get(origin), f'name="next" value="{origin}"')
+        add = reverse('Dorder:add_to_cart', args=[self.active_product.pk])
+        self.assertRedirects(self.client.post(add, {'next': origin}), origin)
         item = OrderItem.objects.get(order__user=self.customer, product=self.active_product)
         self.assertEqual(item.price, 1)
+
+    def test_cart_add_rejects_external_return_url(self):
+        self.client.force_login(self.customer)
+        add = reverse('Dorder:add_to_cart', args=[self.active_product.pk])
+        self.assertRedirects(self.client.post(add, {'next': '//example.com/'}), reverse('Dorder:cart_detail'))
 
 
 class FireStoreTests(TestCase):

@@ -17,6 +17,9 @@
         <h1 id="checkout-title">سفارش شماره {{ order.id }} ثبت شد</h1>
         <p class="panel-note">وضعیت سفارش: در انتظار پرداخت</p>
         <p>مبلغ سفارش: {{ total }} تومان</p>
+        {% if sandbox_enabled %}
+            <a class="button button-primary" href="{% url 'Dorder:sandbox_payment' order.id %}">ورود به درگاه آزمایشی</a>
+        {% endif %}
         <a class="button button-secondary" href="{% url 'Daccount:profile' %}">مشاهدهٔ سفارش‌ها</a>
     {% else %}
         <h1 id="checkout-title">بازبینی سفارش</h1>

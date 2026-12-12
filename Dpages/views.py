@@ -15,6 +15,7 @@ from django.views.decorators.http import require_POST
 from Dblog.categories import COD_CATEGORY_SLUG
 from Dblog.models import Post
 from Dstore.models import Category, Product
+from Dstore.views import product_art
 
 from .models import EventRegistration, GameEvent
 from .season_data import SEASONS
@@ -159,6 +160,7 @@ def home_view(request):
         'featured_pass': featured_pass,
         'selected_game': selected_game,
         'selected_pack': selected_pack,
+        'selected_pack_art': product_art(selected_pack) if selected_pack and not selected_pack.image else None,
         'gift_cards': Product.objects.filter(is_active=True, product_type='gift_card').select_related('category')[:6],
     })
 

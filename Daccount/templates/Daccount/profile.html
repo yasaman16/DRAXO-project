@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,7 +87,9 @@
                                 <td>{{ order.get_total_price }} تومان</td>
                                 <td>
                                     {% if order.status == 'pending' %}
-                                        <span class="status pending">در انتظار پرداخت</span>
+                                        <a class="status pending" href="{% url 'Dorder:checkout' order.id %}">در انتظار پرداخت</a>
+                                    {% elif order.status == 'sandbox_paid' %}
+                                        <span class="status completed">پرداخت آزمایشی موفق</span>
                                     {% elif order.status == 'completed' %}
                                         <span class="status completed">تکمیل شده</span>
                                     {% else %}

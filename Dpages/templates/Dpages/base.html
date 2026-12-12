@@ -5,7 +5,12 @@
     <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="فروشگاه محصولات دیجیتال بازی‌های موبایلی DRAXO SHOP">
+    {% if seo_noindex %}
+        <meta name="robots" content="noindex">
+    {% else %}
+        {% if seo_canonical %}<link rel="canonical" href="{{ seo_canonical }}">{% endif %}
+        <meta name="description" content="{% block description %}فروشگاه محصولات دیجیتال بازی‌های موبایلی، اخبار و راهنماهای بازی در DRAXO{% endblock %}">
+    {% endif %}
     <title>{% block title %}DRAXO SHOP{% endblock %}</title>
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
     <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=4">

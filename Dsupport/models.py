@@ -59,3 +59,6 @@ class TicketMessage(models.Model):
         ordering = ['created_at', 'pk']
         verbose_name = 'پیام تیکت'
         verbose_name_plural = 'گفت‌وگو'
+
+    def __str__(self):
+        return f"{self.get_kind_display()} - {self.ticket}"

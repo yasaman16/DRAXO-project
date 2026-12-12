@@ -26,11 +26,14 @@
     </div>
 </section>
 
-<section class="discovery-section discovery-{{ selected_game.style }}" id="packs" aria-labelledby="pack-title" data-in-place-tabs>
-    <div class="section-head"><h2 id="pack-title">ماشین‌حساب خرید</h2><a class="text-link" href="{% url 'Dstore:store_home' %}">فروشگاه</a></div>
+<section class="discovery-section market-{{ selected_game.style }}" id="packs" aria-labelledby="pack-title" data-in-place-tabs>
+    <div class="section-head pack-heading">
+        <div><h2 id="pack-title">ماشین‌حساب <span>خرید</span></h2><p>بسته و تعداد را انتخاب کن تا مبلغ خرید را ببینی.</p></div>
+        <a class="text-link" href="{% url 'Dstore:store_home' %}">رفتن به فروشگاه <span aria-hidden="true">←</span></a>
+    </div>
     <nav class="discovery-links pack-game-links" aria-label="انتخاب بازی برای مقایسه">
         {% for entry in home_catalog %}
-            <a class="discovery-{{ entry.style }}" href="?game={{ entry.slug }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if entry.slug == selected_game.slug %} aria-current="true"{% endif %}>
+            <a class="market-{{ entry.style }}" href="?game={{ entry.slug }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if entry.slug == selected_game.slug %} aria-current="true"{% endif %}>
                 <span class="market-game-mark market-{{ entry.style }}" aria-hidden="true"></span>
                 <span>{{ entry.shop_name }}</span>
             </a>
@@ -52,9 +55,16 @@
                         </select>
                         <button class="button" type="submit">نمایش قیمت</button>
                     </form>
-                    <div class="pack-quote">
-                        <div><small>بستهٔ انتخابی</small><strong>{{ selected_pack.title }}</strong></div>
-                        <div><small>قیمت هر بسته</small><span>{{ selected_pack.price|intcomma }} تومان</span></div>
+                    <div class="pack-quote pack-showcase">
+                        {% with game_art='Dpages/art/market-'|add:selected_game.style|add:'.webp' %}
+                            <img class="pack-showcase-art" src="{% if selected_pack.image %}{{ selected_pack.image.url }}{% else %}{% static selected_pack_art|default:game_art %}{% endif %}" alt="" width="220" height="160" loading="lazy" decoding="async">
+                        {% endwith %}
+                        <div class="pack-showcase-copy">
+                            <small>بستهٔ انتخابی</small>
+                            <strong>{{ selected_pack.title }}</strong>
+                            <small>قیمت هر بسته</small>
+                            <span><bdi>{{ selected_pack.price|intcomma }}</bdi> <small class="pack-currency">تومان</small></span>
+                        </div>
                     </div>
                     {% if user.is_authenticated %}
                         <form id="market-cart" action="{% if selected_game.slug == 'clash-of-clans' %}{% url 'Dorder:add_clans_to_cart' %}{% elif selected_game.slug == 'clash-royale' %}{% url 'Dorder:add_royale_to_cart' %}{% elif selected_game.slug == 'free-fire' %}{% url 'Dorder:add_fire_to_cart' %}{% else %}{% url 'Dorder:add_to_cart' selected_pack.pk %}{% endif %}" method="post">

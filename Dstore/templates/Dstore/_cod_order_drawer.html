@@ -27,6 +27,7 @@
         </div>
         <form action="{{ order_url }}" method="post" class="cod-drawer-form" data-cod-order>
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
             <div data-cod-order-products hidden></div>
             {% include 'Dstore/_cod_order_fields.html' with prefix='cod-drawer' %}
             <div class="cod-drawer-row cod-drawer-total"><span>مبلغ کل</span><output for="cod-drawer-quantity" data-cod-total>— تومان</output></div>

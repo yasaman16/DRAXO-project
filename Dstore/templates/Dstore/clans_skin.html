@@ -49,6 +49,7 @@
                     {% if user.is_authenticated %}
                         <form class="shop-purchase clans-skin-purchase" action="{% url 'Dorder:add_clans_to_cart' %}" method="post">
                             {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
                             <input type="hidden" name="product_id" value="{{ product.pk }}">
                             <label for="clans-skin-email">ایمیل سوپرسل آیدی</label>
                             <input id="clans-skin-email" name="supercell_email" type="email" autocomplete="email" dir="ltr" maxlength="254" required>

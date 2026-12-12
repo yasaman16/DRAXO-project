@@ -1,70 +1,75 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <link rel="stylesheet" href="{% static 'Dpages/typography.css' %}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>سبد خرید شما</title>
-    <style>
-        body { background: #0b0c10; color: #fff; padding: 20px; }
-        .container { max-width: 800px; margin: auto; background: #151720; padding: 30px; border-radius: 10px; border: 1px solid #333; }
-        h1 { color: #00f3ff; text-align: center; }
-        .cart-item { display: flex; justify-content: space-between; gap: .75rem; border-bottom: 1px solid #333; padding: 15px 0; overflow-wrap: anywhere; }
-        .cart-item a { color: var(--day-accent, #00f3ff); }
-        .total { text-align: left; font-size: 20px; color: #ff007f; margin-top: 20px; }
-        .btn { padding: 10px 20px; border-radius: 5px; text-decoration: none; color: white; }
-        .btn-remove { background: #ff4d4d; }
-        button.btn-remove { border: 0; font: inherit; cursor: pointer; }
-        .btn-checkout { background: #8b5cf6; display: inline-block; margin-top: 20px;}
-    </style>
-    {% include 'Dpages/_responsive_styles.html' with standalone_theme=True %}
-</head>
-<body class="cart-page">
-    <div class="container">
-        <h1>سبد خرید شما</h1>
-        
-        {% if items %}
-            {% for item in items %}
-                <div class="cart-item">
-                    <div>
-                        <h3>{{ item.product.title }}</h3>
-                        <p>تعداد: {{ item.quantity }} | قیمت واحد: {{ item.price }} تومان</p>
-                        {% if item.player_uid %}<p>شناسهٔ بازیکن <bdi>{{ item.player_uid }}</bdi></p>{% endif %}
-                        {% if item.player_name %}<p>نام داخل بازی <bdi>{{ item.player_name }}</bdi></p>{% endif %}
-                        {% if item.supercell_email %}<p>ایمیل سوپرسل آیدی <bdi>{{ item.supercell_email }}</bdi></p>{% endif %}
-                        {% if item.pk in missing_recipient_ids and item.product.is_active %}
-                            <p>این بسته را حذف کن و از <a href="{% url 'Dstore:product_detail' item.product.slug %}">صفحهٔ بسته</a> با ایمیل سوپرسل آیدی دوباره اضافه کن.</p>
+{% extends 'Dpages/base.html' %}
+{% load humanize l10n static %}
+
+{% block title %}سبد خرید | DRAXO SHOP{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'Dorder/cart.css' %}?v=2">{% endblock %}
+
+{% block content %}
+<div class="shell order-shell cart-page">
+    <header class="order-heading">
+        <h1>سبد خرید</h1>
+        <a class="button button-secondary" href="{% url 'Dstore:store_home' %}">بازگشت به فروشگاه <span aria-hidden="true">←</span></a>
+    </header>
+    {% if items %}
+        <div class="order-layout">
+            <ul class="order-items" aria-label="محصولات سبد">
+                {% for item in items %}
+                    <li class="home-panel order-item" data-category="{{ item.product.category.slug }}">
+                        <div class="order-product">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="" width="72" height="72" loading="lazy">
+                            {% else %}
+                                <span class="cart-product-art" aria-hidden="true">◇</span>
+                            {% endif %}
+                            <div>
+                                <p class="order-eyebrow">{{ item.product.category.name }}</p>
+                                <h2>{{ item.product.title }}</h2>
+                                <p>قیمت واحد <bdi>{{ item.price|intcomma }}</bdi> تومان</p>
+                                {% if item.player_uid %}<p>شناسهٔ بازیکن <bdi>{{ item.player_uid }}</bdi></p>{% endif %}
+                                {% if item.player_name %}<p>نام داخل بازی <bdi>{{ item.player_name }}</bdi></p>{% endif %}
+                                {% if item.supercell_email %}<p>ایمیل سوپرسل آیدی <bdi>{{ item.supercell_email }}</bdi></p>{% endif %}
+                            </div>
+                        </div>
+                        {% if not item.product.is_active %}
+                            <p class="order-note">این محصول دیگر قابل خرید نیست. برای ادامه آن را حذف کنید.</p>
+                        {% elif item.pk in missing_recipient_ids %}
+                            <p class="order-note">بسته را حذف کنید و از <a href="{% url 'Dstore:product_detail' item.product.slug %}">صفحهٔ محصول</a> با ایمیل سوپرسل آیدی دوباره اضافه کنید.</p>
+                        {% elif item.price != item.product.price %}
+                            <p class="order-note">قیمت فعلی هر بسته <bdi>{{ item.product.price|intcomma }}</bdi> تومان است. مبلغ جدید در بازبینی سفارش نمایش داده می‌شود.</p>
                         {% endif %}
-                    </div>
-                    <div>
-                        <p>جمع: {{ item.get_cost }} تومان</p>
-                        <form action="{% url 'Dorder:remove_from_cart' item.id %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-remove">حذف</button>
-                        </form>
-                    </div>
-                </div>
-            {% endfor %}
-            
-            <div class="total">
-                مبلغ کل: {{ order.get_total_price }} تومان
-            </div>
-            
-            <div style="text-align: left;">
-                <a href="{% url 'Dorder:checkout' order.id %}" class="btn btn-checkout">بازبینی و ثبت سفارش</a>
-            </div>
-        {% else %}
-            <p style="text-align: center; color: var(--day-muted, #aaa);">سبد خرید شما خالی است.</p>
-        {% endif %}
-        
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="{% url 'Dstore:store_home' %}" style="color: var(--day-accent, #00f3ff);">بازگشت به فروشگاه</a>
+                        <div class="order-item-actions">
+                            {% if item.product.is_active %}
+                                <form method="post" action="{% url 'Dorder:update_cart_quantity' item.id %}" class="order-quantity">
+                                    {% csrf_token %}
+                                    <label for="quantity-{{ item.id }}">تعداد</label>
+                                    <input id="quantity-{{ item.id }}" name="quantity" type="number" inputmode="numeric" min="1" max="99" value="{{ item.quantity|unlocalize }}" required>
+                                    <button type="submit" class="button button-secondary">اعمال</button>
+                                </form>
+                            {% endif %}
+                            <strong class="cart-line-total"><bdi>{{ item.get_cost|intcomma }}</bdi> تومان</strong>
+                            <form action="{% url 'Dorder:remove_from_cart' item.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="order-remove" aria-label="حذف {{ item.product.title }}">حذف</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+            <aside class="home-panel order-summary" aria-labelledby="order-summary-title">
+                <h2 id="order-summary-title">خلاصهٔ سبد</h2>
+                <dl class="order-facts">
+                    <div><dt>محصولات</dt><dd>{{ items|length }}</dd></div>
+                    <div class="cart-grand-total"><dt>جمع سبد</dt><dd><bdi>{{ order.get_total_price|intcomma }}</bdi> تومان</dd></div>
+                </dl>
+                {% if can_checkout %}
+                    <a class="button button-primary" href="{% url 'Dorder:checkout' order.id %}">بازبینی و ثبت سفارش <span aria-hidden="true">←</span></a>
+                {% else %}
+                    <p class="order-note">برای ثبت سفارش، موارد مشخص‌شده در سبد را بررسی کنید.</p>
+                {% endif %}
+            </aside>
         </div>
-    </div>
-    <div class="music-standalone">
-        {% include 'Dpages/_music_player.html' %}
-    </div>
-</body>
-</html>
-÷
+    {% else %}
+        <section class="home-panel order-empty"><p>سبد خرید شما خالی است.</p></section>
+    {% endif %}
+</div>
+{% endblock %}

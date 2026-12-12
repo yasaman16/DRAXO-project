@@ -6,7 +6,7 @@ class Category(models.Model):
     slug = models.SlugField(max_length=100, unique=True, allow_unicode=True)
     icon = models.ImageField(upload_to='categories/', blank=True, null=True)
 
-    def str(self):
+    def __str__(self):
         return self.name
 
     class Meta:
@@ -36,7 +36,7 @@ class Product(models.Model):
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def str(self):
+    def __str__(self):
         return f"{self.title} ({self.category.name})"
 
     class Meta:

@@ -118,6 +118,14 @@ def product_art(product):
     return operator_art((product.pk - 1) % OPERATOR_COUNT + 1)
 
 
+def public_product_types():
+    return (
+        Q(product_type__in=PRODUCT_SECTIONS)
+        | Q(category__slug__in=FIRE_SLUGS, product_type='gift_card')
+        | Q(category__slug__in=CLANS_SLUGS, product_type='skin')
+    )
+
+
 def product_detail_view(request, product_slug):
     skin_slug = product_slug.removeprefix('clans-skin-')
     if product_slug.startswith('clans-skin-') and skin_slug in CLANS_SKINS and Product.objects.filter(
@@ -126,8 +134,7 @@ def product_detail_view(request, product_slug):
         return redirect('Dstore:clans_skin', skin_slug)
     product = get_object_or_404(
         Product.objects.select_related('category'),
-        Q(product_type__in=PRODUCT_SECTIONS) | Q(category__slug__in=FIRE_SLUGS, product_type='gift_card')
-        | Q(category__slug__in=CLANS_SLUGS, product_type='skin'),
+        public_product_types(),
         slug=product_slug, is_active=True,
     )
     if product.category.slug in COD_SLUGS:

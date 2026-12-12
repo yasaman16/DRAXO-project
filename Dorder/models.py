@@ -6,12 +6,14 @@ class Order(models.Model):
     STATUS_CHOICES = (
         ('cart', 'سبد خرید'),
         ('pending', 'در انتظار پرداخت'),
+        ('sandbox_paid', 'پرداخت آزمایشی موفق'),
         ('completed', 'تکمیل شده'),
         ('canceled', 'لغو شده'),
     )
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='orders')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='cart')
+    sandbox_reference = models.UUIDField(null=True, blank=True, unique=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -23,7 +25,7 @@ class Order(models.Model):
             ),
         ]
 
-    def str(self):
+    def __str__(self):
         return f"سفارش {self.id} - {self.user.username} ({self.get_status_display()})"
 
     def get_total_price(self):
@@ -47,7 +49,7 @@ class OrderItem(models.Model):
             ),
         ]
 
-    def str(self):
+    def __str__(self):
         return f"{self.quantity} x {self.product.title}"
 
     def get_cost(self):
