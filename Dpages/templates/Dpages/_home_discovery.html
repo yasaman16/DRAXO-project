@@ -40,6 +40,25 @@
         {% endfor %}
     </nav>
     <div class="pack-layout">
+        <div class="discovery-panel price-board">
+            <header class="price-board-head"><h3 id="price-board-title">تابلوی قیمت</h3><span>{{ selected_game.shop_name }}{% if selected_pack %} · {{ selected_game.packs|length }} بسته{% endif %}</span></header>
+            {% if selected_pack %}
+                <ul class="market-pack-list" aria-labelledby="price-board-title">
+                    {% for pack in selected_game.packs %}
+                        <li>
+                            <a class="market-pack-card" href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>
+                                <img src="{% if pack.image %}{{ pack.image.url }}{% else %}{% static pack.home_art %}{% endif %}" alt="" width="120" height="90" loading="lazy" decoding="async">
+                                <span class="market-pack-name">{{ pack.title }}</span>
+                                <span class="market-pack-price"><bdi>{{ pack.price|intcomma }}</bdi> <small>تومان</small></span>
+                                {% if pack.pk == selected_pack.pk %}<span class="market-pack-selected" aria-hidden="true">&#10003;</span>{% endif %}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>قیمت‌ها پس از ثبت بسته در فروشگاه اینجا نمایش داده می‌شوند.</p>
+            {% endif %}
+        </div>
         <div class="discovery-panel pack-picker">
             <div class="pack-picker-copy">
                 <h3>{{ selected_game.label }}</h3>
@@ -94,25 +113,6 @@
                     <a class="button button-primary" href="{% if selected_game.url %}{{ selected_game.url }}{% else %}{% url 'Dstore:store_home' %}{% endif %}">مشاهده فروشگاه</a>
                 {% endif %}
             </div>
-        </div>
-        <div class="discovery-panel price-board">
-            <header class="price-board-head"><h3 id="price-board-title">تابلوی قیمت</h3><span>{{ selected_game.shop_name }}{% if selected_pack %} · {{ selected_game.packs|length }} بسته{% endif %}</span></header>
-            {% if selected_pack %}
-                <ul class="market-pack-list" aria-labelledby="price-board-title">
-                    {% for pack in selected_game.packs %}
-                        <li>
-                            <a class="market-pack-card" href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>
-                                <img src="{% if pack.image %}{{ pack.image.url }}{% else %}{% static pack.home_art %}{% endif %}" alt="" width="120" height="90" loading="lazy" decoding="async">
-                                <span class="market-pack-name">{{ pack.title }}</span>
-                                <span class="market-pack-price"><bdi>{{ pack.price|intcomma }}</bdi> <small>تومان</small></span>
-                                {% if pack.pk == selected_pack.pk %}<span class="market-pack-selected" aria-hidden="true">&#10003;</span>{% endif %}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <p>قیمت‌ها پس از ثبت بسته در فروشگاه اینجا نمایش داده می‌شوند.</p>
-            {% endif %}
         </div>
     </div>
 </section>

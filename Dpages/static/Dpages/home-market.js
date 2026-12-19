@@ -1,5 +1,17 @@
 function initializeMarket(panel) {
     if (!panel) return;
+    for (const selector of ['.pack-game-links', '.market-pack-list']) {
+        const list = panel.querySelector(selector);
+        const selected = list?.querySelector('[aria-current]');
+        if (!selected) continue;
+        const listBounds = list.getBoundingClientRect();
+        const cardBounds = selected.getBoundingClientRect();
+        if (cardBounds.top < listBounds.top) list.scrollTop += cardBounds.top - listBounds.top - 4;
+        else if (cardBounds.bottom > listBounds.bottom) list.scrollTop += cardBounds.bottom - listBounds.bottom + 4;
+        if (cardBounds.left < listBounds.left) list.scrollLeft += cardBounds.left - listBounds.left - 4;
+        else if (cardBounds.right > listBounds.right) list.scrollLeft += cardBounds.right - listBounds.right + 4;
+    }
+
     const marketQuantity = panel.querySelector('#market-quantity');
     const marketTotal = panel.querySelector('#market-total');
     if (!marketQuantity || !marketTotal) return;
@@ -11,19 +23,19 @@ function initializeMarket(panel) {
     let totalAnimation;
     let previousTotal;
 
-    const list = panel.querySelector('.market-pack-list');
-    const selected = list?.querySelector('[aria-current]');
-    if (selected) {
-        const listBounds = list.getBoundingClientRect();
-        const cardBounds = selected.getBoundingClientRect();
-        if (cardBounds.top < listBounds.top) list.scrollTop += cardBounds.top - listBounds.top - 4;
-        else if (cardBounds.bottom > listBounds.bottom) list.scrollTop += cardBounds.bottom - listBounds.bottom + 4;
-    }
-
     function updateMarketTotal() {
         const quantity = marketQuantity.valueAsNumber;
         const valid = marketQuantity.validity.valid;
-        marketTotal.value = valid ? format.format(quantity * price) : '—';
+        const total = valid ? format.format(quantity * price) : '\u2014';
+        marketTotal.value = total;
+        if (previousTotal !== undefined && total !== previousTotal && !motion.matches) {
+            totalAnimation?.cancel();
+            totalAnimation = marketTotal.animate([
+                { transform: 'translateY(4px)', opacity: .55 },
+                { transform: 'translateY(0)', opacity: 1 },
+            ], { duration: 230, easing: 'ease-out' });
+        }
+        previousTotal = total;
         for (const button of stepButtons) {
             const limit = Number(button.dataset.marketStep) < 0 ? marketQuantity.min : marketQuantity.max;
             button.disabled = valid && quantity === Number(limit);

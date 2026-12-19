@@ -104,7 +104,7 @@
     --pack-ink: #f7f5ff;
     --pack-muted: #b8b8ce;
     --pack-line: color-mix(in srgb, var(--arena-tone) 30%, #303247);
-    scroll-margin-block-start: 7rem;
+    scroll-margin-block-start: 1rem;
     padding: clamp(.85rem, 2.5vw, 2rem);
     border: 1px solid var(--pack-line);
     border-radius: 1.65rem;
@@ -158,7 +158,7 @@
     border: 1px solid #fff2;
 }
 #packs .pack-game-links a span { font-size: clamp(.75rem, 1.2vw, .98rem); }
-#packs .pack-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: start; gap: .95rem; }
+#packs .pack-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "picker board"; align-items: start; gap: .95rem; }
 #packs .discovery-panel {
     padding: clamp(.85rem, 2vw, 1.3rem);
     background: linear-gradient(150deg, color-mix(in srgb, var(--arena-tone) 7%, var(--pack-panel)), var(--pack-panel) 65%);
@@ -167,7 +167,8 @@
     color: var(--pack-ink);
     box-shadow: inset 0 1px #ffffff14;
 }
-#packs .pack-picker { display: block; }
+#packs .pack-picker { display: block; grid-area: picker; }
+#packs .price-board { grid-area: board; }
 #packs .pack-picker h3 { margin: 0 0 .85rem; font-size: clamp(1.15rem, 2vw, 1.65rem); line-height: 1.4; }
 #packs .pack-showcase {
     display: grid;
@@ -303,7 +304,8 @@
 }
 .market-pack-card img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .2rem .4rem #0005); }
 .market-pack-card:is(:hover, :focus-visible) { border-color: var(--arena-tone); transform: translateY(-2px); }
-.market-pack-card[aria-current] {
+#packs .market-pack-card[aria-current] {
+    text-decoration: none;
     border-color: var(--arena-tone);
     background: radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--arena-tone) 24%, transparent), transparent 72%), var(--pack-tile);
     box-shadow: inset 0 0 0 1px var(--arena-tone), 0 0 .7rem color-mix(in srgb, var(--arena-tone) 18%, transparent);
@@ -353,9 +355,25 @@
     #packs .pack-game-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 42rem) {
-    #packs .pack-game-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #packs .pack-layout { grid-template-columns: minmax(0, 1fr); }
-    .market-pack-list { max-height: 26rem; }
+    #packs .pack-game-links {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(8.5rem, 45%);
+        overflow-x: auto;
+        padding-block-end: .3rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--pack-line) var(--pack-base);
+    }
+    #packs .pack-game-links a { min-height: 3.5rem; }
+    #packs .pack-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "picker"; }
+    .market-pack-list {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(7.5rem, 42%);
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
 }
 @media (max-width: 25rem) {
     #packs .pack-showcase { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
