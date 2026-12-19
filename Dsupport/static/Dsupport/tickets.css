@@ -12,3 +12,21 @@
 .ticket-message--customer { border-color: var(--info-edge); }
 .ticket-message p { margin-block-end: 0; }
 .ticket-handoff button { cursor: pointer; font-family: inherit; }
+
+.support-center .support-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 250px);
+    align-items: center;
+    gap: clamp(.8rem, 3vw, 2.5rem);
+    background: radial-gradient(ellipse at 18% 40%, #7543c546, transparent 55%), linear-gradient(130deg, #252044, #170f22);
+    color: #faf4ff;
+}
+.support-center .support-hero p { color: #e7d8f8; }
+.support-hero img { width: 100%; height: auto; filter: drop-shadow(0 10px 24px #a878ef70); }
+.support-hero .button { margin-top: .8rem; }
+.support-center .info-panel { border-block-start: 3px solid #8e62ce; }
+.support-center .support-empty { padding: 1rem; border: 1px dashed #956cba; border-radius: 12px; }
+@media (max-width: 520px) {
+    .support-center .support-hero { grid-template-columns: 1fr; }
+    .support-hero img { display: none; }
+}

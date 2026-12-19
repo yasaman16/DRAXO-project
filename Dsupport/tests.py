@@ -91,6 +91,24 @@ class TicketTests(TestCase):
         self.assertEqual(ticket.status, Ticket.Status.WAITING)
         self.assertEqual(ticket.assignee, self.responder)
 
+    @patch('Dsupport.views.ai_answer', return_value='بسته را از فروشگاه انتخاب کن.')
+    def test_chat_keeps_assistant_and_staff_replies_in_one_ticket(self, answer):
+        url = reverse('Dsupport:chat')
+        self.assertEqual(Client().get(url).status_code, 401)
+        result = self.client.post(url, {'body': 'روش خرید چیست؟'}).json()
+        answer.assert_called_once_with('buy')
+        self.assertEqual(result['messages'][-1]['kind'], TicketMessage.Kind.ASSISTANT)
+        result = self.client.post(url, {'action': 'staff'}).json()
+        self.assertEqual(result['status'], Ticket.Status.WAITING)
+        ticket = Ticket.objects.get()
+        self.assertEqual(ticket.assignee, self.responder)
+        self.client.post(url, {'body': 'هنوز به کمک نیاز دارم.'})
+        ticket.replies.create(kind=TicketMessage.Kind.STAFF, body='درخواستت را بررسی می‌کنم.')
+        self.assertEqual(self.client.get(url).json()['messages'][-1]['kind'], TicketMessage.Kind.STAFF)
+        outsider = Client()
+        outsider.force_login(self.other_customer)
+        self.assertEqual(outsider.get(url).json()['messages'], [])
+
     @patch('Dsupport.answers.urlopen')
     def test_ai_answer_uses_only_public_guidance(self, provider):
         cache_key = 'dsupport:guide:v1:test-model:supercell'

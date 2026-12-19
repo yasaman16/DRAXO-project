@@ -98,96 +98,124 @@
 #packs {
     --arena-tone: var(--tone, #c69aff);
     --arena-dark: var(--shade, #2d1b4c);
-    --pack-ink: color-mix(in srgb, var(--arena-tone) 42%, var(--ink));
+    --pack-base: #0e1020;
+    --pack-panel: #181a2b;
+    --pack-tile: #141626;
+    --pack-ink: #f7f5ff;
+    --pack-muted: #b8b8ce;
+    --pack-line: color-mix(in srgb, var(--arena-tone) 30%, #303247);
     scroll-margin-block-start: 7rem;
+    padding: clamp(.85rem, 2.5vw, 2rem);
+    border: 1px solid var(--pack-line);
+    border-radius: 1.65rem;
+    background:
+        radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--arena-tone) 16%, transparent), transparent 44%),
+        linear-gradient(155deg, #1d2033, var(--pack-base) 58%);
+    box-shadow: inset 0 1px #ffffff18, 0 1rem 2rem #07081138;
+    color: var(--pack-ink);
 }
 #packs .pack-heading {
-    padding: clamp(1rem, 3.5vw, 2.4rem);
-    border: 1px solid color-mix(in srgb, var(--arena-tone) 38%, var(--border));
-    border-radius: 1.5rem;
-    background:
-        radial-gradient(ellipse at top right, color-mix(in srgb, var(--arena-tone) 23%, transparent), transparent 66%),
-        repeating-linear-gradient(130deg, transparent 0 22px, color-mix(in srgb, var(--arena-tone) 6%, transparent) 22px 23px),
-        var(--surface);
+    padding-block: .2rem .85rem;
+    border-block-end: 1px solid var(--pack-line);
 }
-#packs .pack-heading h2 { font-size: clamp(1.8rem, 4vw, 3.25rem); line-height: 1.2; }
-.pack-heading h2 span { color: var(--pack-ink); }
-.pack-heading p { margin: .45rem 0 0; color: var(--muted); }
-.pack-heading .text-link {
-    padding: .5rem .85rem;
-    border: 1px solid var(--border);
-    border-radius: 2rem;
-    background: var(--surface);
-}
-#packs .pack-game-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#packs .pack-game-links a {
-    --arena-tone: var(--tone);
-    border-color: color-mix(in srgb, var(--tone) 28%, var(--border));
-}
-#packs .pack-game-links a[aria-current] {
-    background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 68%, white));
-    border-color: var(--tone);
-    box-shadow: 0 .25rem 0 var(--shade);
-}
-.market-game-mark {
-    flex: 0 0 .85rem;
-    aspect-ratio: 1;
-    transform: rotate(45deg);
-    border-radius: .22rem;
-    background: linear-gradient(135deg, #fff, var(--tone) 55%, var(--shade));
-    box-shadow: .11rem .13rem 0 var(--shade);
-}
-#packs .pack-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-#packs .pack-picker { display: block; }
-#packs .pack-picker h3 { font-size: clamp(1.25rem, 2.7vw, 1.95rem); line-height: 1.35; }
-#packs .pack-select label, #packs .market-quantity label { font-weight: 700; }
-#packs .pack-select select { min-height: 3rem; padding-inline: .75rem; }
-#packs .pack-select .button {
-    background: color-mix(in srgb, var(--arena-tone) 18%, var(--surface));
-    border: 1px solid color-mix(in srgb, var(--arena-tone) 40%, var(--border));
-}
-#packs .discovery-panel { box-shadow: inset 0 .08rem #fff2, 0 .3rem 0 var(--border); }
-.pack-quote {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
-    padding: .85rem;
-    border: 1px solid var(--border);
-    border-radius: .75rem;
-    background: var(--canvas);
-}
-.pack-quote small { display: block; margin-block-end: .25rem; font-size: .875rem; }
-#packs .pack-quote {
-    border-color: color-mix(in srgb, var(--arena-tone) 32%, var(--border));
-    background: linear-gradient(145deg, color-mix(in srgb, var(--arena-tone) 12%, var(--canvas)), var(--canvas));
+#packs .pack-heading h2 { font-size: clamp(1.65rem, 3.2vw, 2.8rem); line-height: 1.3; }
+.pack-heading h2 span { color: var(--arena-tone); }
+.pack-heading p { margin: .35rem 0 0; color: var(--pack-muted); }
+#packs .pack-heading .text-link {
+    display: inline-flex;
     align-items: center;
+    gap: .5rem;
+    padding: .5rem .85rem;
+    border: 1px solid var(--pack-line);
+    border-radius: .65rem;
+    background: var(--pack-tile);
+    color: var(--pack-ink);
 }
-#packs .pack-quote span { color: var(--pack-ink); font-size: clamp(1.15rem, 2.7vw, 1.75rem); }
-.pack-quote .pack-currency { display: inline; font-weight: 600; }
+#packs .pack-game-links { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; margin-block: 1rem; }
+#packs .pack-game-links a {
+    position: relative;
+    min-height: 4.65rem;
+    padding: .5rem;
+    gap: .55rem;
+    overflow: hidden;
+    color: var(--pack-ink);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 9%, var(--pack-panel)), var(--pack-tile));
+    border-color: color-mix(in srgb, var(--tone) 25%, var(--pack-line));
+    box-shadow: none;
+    transition: border-color .2s, background .2s, transform .2s;
+}
+#packs .pack-game-links a:is(:hover, :focus-visible) { border-color: var(--tone); transform: translateY(-2px); }
+#packs .pack-game-links a[aria-current] {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 28%, var(--pack-panel)), var(--pack-tile));
+    border-color: var(--tone);
+    box-shadow: inset 0 -3px var(--tone), 0 0 1rem color-mix(in srgb, var(--tone) 16%, transparent);
+}
+#packs .pack-game-art {
+    width: clamp(2.25rem, 4vw, 3.8rem);
+    height: clamp(2.25rem, 4vw, 3.8rem);
+    object-fit: cover;
+    border-radius: .5rem;
+    border: 1px solid #fff2;
+}
+#packs .pack-game-links a span { font-size: clamp(.75rem, 1.2vw, .98rem); }
+#packs .pack-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: start; gap: .95rem; }
+#packs .discovery-panel {
+    padding: clamp(.85rem, 2vw, 1.3rem);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--arena-tone) 7%, var(--pack-panel)), var(--pack-panel) 65%);
+    border: 1px solid var(--pack-line);
+    border-radius: 1.2rem;
+    color: var(--pack-ink);
+    box-shadow: inset 0 1px #ffffff14;
+}
+#packs .pack-picker { display: block; }
+#packs .pack-picker h3 { margin: 0 0 .85rem; font-size: clamp(1.15rem, 2vw, 1.65rem); line-height: 1.4; }
 #packs .pack-showcase {
-    grid-template-columns: minmax(0, 1fr) minmax(5rem, .72fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
     grid-template-areas: "copy art";
-    min-height: 10rem;
-    padding: clamp(.85rem, 3vw, 1.4rem);
-    border-radius: 1.15rem;
-    background:
-        radial-gradient(ellipse at 9% 62%, color-mix(in srgb, var(--arena-tone) 28%, transparent), transparent 55%),
-        linear-gradient(145deg, var(--surface), var(--canvas));
+    align-items: center;
+    gap: .65rem;
+    padding: clamp(.7rem, 1.6vw, 1rem);
+    min-height: 13.5rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 18% 55%, color-mix(in srgb, var(--arena-tone) 17%, transparent), transparent 62%), var(--pack-base);
+    overflow: hidden;
+}
+.pack-display-art {
+    grid-area: art;
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 11rem;
+    border-radius: .85rem;
+    background: radial-gradient(ellipse at 50% 67%, color-mix(in srgb, var(--arena-tone) 23%, transparent), transparent 61%);
+}
+.pack-display-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 12% 9%;
+    border: 1px solid color-mix(in srgb, var(--arena-tone) 47%, transparent);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    box-shadow: 0 0 1.8rem color-mix(in srgb, var(--arena-tone) 17%, transparent), inset 0 0 1rem color-mix(in srgb, var(--arena-tone) 9%, transparent);
 }
 .pack-showcase-art {
-    grid-area: art;
+    display: block;
     width: 100%;
-    height: clamp(6.5rem, 16vw, 11rem);
+    height: clamp(10rem, 17vw, 15rem);
     object-fit: contain;
-    filter: drop-shadow(0 .55rem .8rem color-mix(in srgb, var(--arena-tone) 34%, transparent));
+    filter: drop-shadow(0 .55rem .85rem color-mix(in srgb, var(--arena-tone) 35%, transparent));
+    animation: pack-art-enter .52s cubic-bezier(.2,.7,.25,1) both;
 }
 .pack-showcase-copy { grid-area: copy; min-width: 0; overflow-wrap: anywhere; }
-.pack-showcase-copy > small { color: var(--muted); }
-.pack-showcase-copy > strong {
-    display: block;
-    margin-block-end: .65rem;
-    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
-    line-height: 1.4;
-}
+.pack-showcase-copy > small { display: block; color: var(--pack-muted); font-size: .82rem; margin-block: .35rem; }
+.pack-showcase-copy > strong { display: block; margin-block-end: .85rem; font-size: clamp(1rem, 1.65vw, 1.4rem); line-height: 1.5; }
+#packs .pack-unit-price { display: block; color: var(--arena-tone); font-size: clamp(1.1rem, 2.1vw, 1.75rem); font-weight: 900; line-height: 1.45; animation: pack-price-enter .45s ease-out both; }
+.pack-unit-price .pack-currency { font-size: .8rem; font-weight: 600; }
 .market-quantity, .market-total:not([hidden]) {
     display: flex;
     align-items: center;
@@ -195,44 +223,118 @@
     gap: .5rem;
     margin-block: .8rem;
 }
-.market-stepper { display: flex; gap: .3rem; direction: ltr; }
+#packs .market-quantity { padding-block: .22rem; }
+#packs .market-quantity label { font-weight: 700; }
+.market-stepper { display: flex; gap: .35rem; direction: ltr; }
 .market-stepper :is(input, button), .market-quantity > input {
-    min-height: 2.6rem;
-    border: 1px solid var(--border);
+    min-height: 2.7rem;
+    border: 1px solid var(--pack-line);
     border-radius: .55rem;
-    background: var(--canvas);
-    color: var(--ink);
+    background: var(--pack-base);
+    color: var(--pack-ink);
     text-align: center;
     font: inherit;
 }
-.market-stepper input { width: 3.9rem; }
-.market-quantity > input {
-    min-width: 0;
-    width: min(58%, 13rem);
-    padding-inline: .5rem;
-    direction: ltr;
-}
-.market-stepper button { width: 2.6rem; cursor: pointer; }
-.market-stepper button:disabled { opacity: .5; cursor: default; }
+.market-stepper input { width: 3.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.market-quantity > input { min-width: 0; width: min(58%, 13rem); padding-inline: .5rem; direction: ltr; }
+.market-stepper button { width: 2.7rem; cursor: pointer; color: var(--arena-tone); font-size: 1.35rem; transition: background .2s; }
+.market-stepper button:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--arena-tone) 18%, var(--pack-base)); }
+.market-stepper button:disabled { opacity: .4; cursor: default; }
 #packs .market-total:not([hidden]) {
-    padding: .65rem .85rem;
-    border: 1px solid color-mix(in srgb, var(--arena-tone) 30%, var(--border));
+    padding: .75rem .85rem;
+    border: 1px solid color-mix(in srgb, var(--arena-tone) 50%, var(--pack-line));
     border-radius: .8rem;
-    background: var(--canvas);
+    background: linear-gradient(120deg, color-mix(in srgb, var(--arena-tone) 10%, var(--pack-base)), var(--pack-base));
 }
-.market-total span { color: var(--pack-ink); font-weight: 800; }
-.market-total output { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.market-total span { color: var(--arena-tone); font-weight: 800; text-align: end; }
+.market-total output { display: inline-block; font-size: clamp(1.15rem, 2.5vw, 1.65rem); font-variant-numeric: tabular-nums; }
 #packs .button-primary {
-    border-color: var(--arena-tone);
-    background: linear-gradient(125deg, var(--arena-tone), color-mix(in srgb, var(--arena-tone) 67%, white));
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 3.15rem;
+    border: 1px solid var(--arena-tone);
+    border-radius: .8rem;
+    background: linear-gradient(125deg, var(--arena-tone), color-mix(in srgb, var(--arena-tone) 65%, white));
     color: #141322;
+    font-weight: 850;
+    box-shadow: 0 .25rem 0 color-mix(in srgb, var(--arena-tone) 36%, var(--arena-dark));
 }
-#packs .price-board-head { background: linear-gradient(135deg, var(--arena-dark), color-mix(in srgb, var(--arena-dark) 70%, #11132a)); }
-#packs .price-board-head h3 { font-size: 1.35rem; }
-.price-board td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.price-board thead { color: var(--muted); font-size: .87rem; }
-#packs .price-board tbody tr:hover { background: color-mix(in srgb, var(--arena-tone) 10%, var(--surface)); }
-#packs .price-board tr:has([aria-current]) td { color: var(--pack-ink); font-weight: 800; }
+#packs .button-primary:is(:hover, :focus-visible) { filter: brightness(1.08); }
+#packs .price-board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    margin: 0 0 .85rem;
+    padding: 0;
+    background: none;
+    color: var(--pack-ink);
+}
+#packs .price-board-head h3 { margin: 0; font-size: 1.3rem; }
+#packs .price-board-head span { color: var(--pack-muted); font-size: .83rem; }
+.market-pack-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+    list-style: none;
+    padding: .2rem .25rem .35rem;
+    margin: 0;
+    max-height: 33rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pack-line) var(--pack-base);
+}
+.market-pack-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: 5.4rem minmax(2.6rem, 1fr) auto;
+    gap: .35rem;
+    height: 100%;
+    padding: .65rem .5rem;
+    text-decoration: none;
+    text-align: center;
+    color: var(--pack-ink);
+    background: radial-gradient(ellipse at 50% 28%, color-mix(in srgb, var(--arena-tone) 10%, transparent), transparent 69%), var(--pack-tile);
+    border: 1px solid var(--pack-line);
+    border-radius: .8rem;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.market-pack-card img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .2rem .4rem #0005); }
+.market-pack-card:is(:hover, :focus-visible) { border-color: var(--arena-tone); transform: translateY(-2px); }
+.market-pack-card[aria-current] {
+    border-color: var(--arena-tone);
+    background: radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--arena-tone) 24%, transparent), transparent 72%), var(--pack-tile);
+    box-shadow: inset 0 0 0 1px var(--arena-tone), 0 0 .7rem color-mix(in srgb, var(--arena-tone) 18%, transparent);
+}
+.market-pack-name { align-self: center; font-size: .8rem; font-weight: 750; line-height: 1.45; }
+.market-pack-price { display: block; padding-block-start: .45rem; border-block-start: 1px solid var(--pack-line); color: var(--arena-tone); font-size: .92rem; font-weight: 850; }
+.market-pack-price small { font-size: .63rem; font-weight: 600; }
+.market-pack-selected { position: absolute; inset-block-start: .35rem; inset-inline-end: .35rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--arena-tone); color: #121323; font-size: .8rem; font-weight: 850; }
+#packs[aria-busy="true"] .pack-layout { opacity: .72; }
+#packs :is(a, button, input):focus-visible { outline: 2px solid var(--arena-tone); outline-offset: 3px; }
+
+[data-theme="light"] #packs {
+    --pack-base: #f7f6fc;
+    --pack-panel: #fff;
+    --pack-tile: #f0eef8;
+    --pack-ink: #211b32;
+    --pack-muted: #655b76;
+    --pack-line: color-mix(in srgb, var(--arena-dark) 25%, #d7d2e3);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--arena-tone) 18%, white), #f6f5fb 65%);
+}
+[data-theme="light"] #packs :is(.pack-heading h2 span, .pack-unit-price, .market-total span, .market-pack-price, .market-stepper button) { color: color-mix(in srgb, var(--arena-dark) 80%, #171127); }
+
+@keyframes pack-art-enter {
+    from { opacity: 0; transform: translateY(.7rem) scale(.91); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pack-price-enter {
+    from { opacity: .3; transform: translateY(.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 @container (max-width: 65rem) {
     .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "pass pass" "clans fire" "clash cod" "pubg pubg"; }
     .market-card.market-pass { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: auto; text-align: start; }
@@ -244,17 +346,26 @@
     .market-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pass" "clans" "fire" "clash" "cod" "pubg"; }
     .market-card { min-height: 9rem; }
 }
+@media (max-width: 64rem) {
+    .market-pack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 52rem) {
     #packs .pack-game-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 42rem) {
     #packs .pack-game-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #packs .pack-layout { grid-template-columns: minmax(0, 1fr); }
+    .market-pack-list { max-height: 26rem; }
 }
 @media (max-width: 25rem) {
-    #packs .pack-showcase { grid-template-columns: minmax(0, 1fr) minmax(4rem, .6fr); }
+    #packs .pack-showcase { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+    .pack-display-art { min-height: 7rem; }
+    .pack-showcase-art { height: 8rem; }
+    .market-quantity { flex-wrap: wrap; }
+    .market-pack-card { grid-template-rows: 4.5rem minmax(2.6rem, 1fr) auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .market-art { transition: none; }
-    .market-card:is(:hover, :focus-within) .market-art { transform: none; }
+    .market-art, #packs .pack-game-links a, .market-pack-card { transition: none; }
+    .market-card:is(:hover, :focus-within) .market-art, #packs .pack-game-links a:is(:hover, :focus-visible), .market-pack-card:is(:hover, :focus-visible) { transform: none; }
+    .pack-showcase-art, #packs .pack-unit-price { animation: none; }
 }

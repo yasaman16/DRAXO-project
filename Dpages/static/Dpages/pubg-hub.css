@@ -56,7 +56,6 @@
 .season-hub.game-pubg .hub-hero {
     --pubg-x: 0;
     --pubg-y: 0;
-    min-height: clamp(30rem, 48vw, 42rem);
     border-color: #65bcde;
     background: #081625;
 }
@@ -95,7 +94,7 @@
 .game-pubg .pubg-secondary { background: #0a1a2de8; color: #e7f7ff; border: 1px solid #73afd1; }
 .pubg-actions .button:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px #93e7ff; }
 
-.pubg-scene, .pubg-snow { position: absolute; inset: 0; pointer-events: none; }
+.pubg-scene { position: absolute; inset: 0; pointer-events: none; }
 .pubg-scene { z-index: 1; }
 .pubg-radar {
     position: absolute;
@@ -133,25 +132,13 @@
     animation: pubg-aurora-drift 14s ease-in-out infinite alternate;
 }
 
-.pubg-snow {
-    background-image: radial-gradient(circle at 12% 37%, #fff 1px, transparent 2px),
-                      radial-gradient(circle at 79% 70%, #9ee7ff 1px, transparent 2.5px),
-                      radial-gradient(circle at 44% 18%, #fff 1px, transparent 2px);
-    background-size: 137px 173px, 233px 199px, 289px 251px;
-    mask-image: linear-gradient(90deg, #000, #0009 50%, transparent 88%);
-    opacity: .65;
-    animation: pubg-snowfall 24s linear infinite;
-}
-
 @keyframes pubg-scan { to { transform: rotate(1turn); } }
 @keyframes pubg-aurora-drift {
     from { transform: translateX(-8%) skewX(-12deg); opacity: .28; }
     to { transform: translateX(9%) skewX(9deg); opacity: .66; }
 }
-@keyframes pubg-snowfall { to { background-position: 137px 173px, 233px 199px, 289px 251px; } }
 
 @media (max-width: 48rem) {
-    .season-hub.game-pubg .hub-hero { min-height: 38rem; align-items: end; }
     .season-hub.game-pubg .hub-hero > img { object-position: 35% center; }
     .season-hub.game-pubg .hub-hero::after {
         background: linear-gradient(0deg, #06121ffc 10%, #06121fd9 37%, #06121f1a 72%);
@@ -165,5 +152,5 @@
 @media (prefers-reduced-motion: reduce) {
     .season-hub.game-pubg .hub-hero > img { transform: none; transition: none; }
     .pubg-radar { transform: translate(-50%, -50%); }
-    .pubg-radar::after, .pubg-aurora, .pubg-snow { animation: none; }
+    .pubg-radar::after, .pubg-aurora { animation: none; }
 }

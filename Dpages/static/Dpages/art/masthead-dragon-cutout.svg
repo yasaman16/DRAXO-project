@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <filter id="remove-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
+        <feComponentTransfer result="cutout">
+            <feFuncA type="linear" slope="9" intercept="-.19"/>
+        </feComponentTransfer>
+        <feComposite in="SourceGraphic" in2="cutout" operator="in"/>
+    </filter>
+</svg>

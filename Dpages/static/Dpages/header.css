@@ -6,8 +6,12 @@
     --masthead-control-bg: #1b1229;
     --masthead-strip: #181121ed;
     --masthead-strip-edge: #b775ec;
-    --masthead-dragon-brightness: .36;
-    --masthead-dragon-opacity: .85;
+    --masthead-dragon-image: url("art/masthead-dragon.jpg");
+    --masthead-dragon-position: left top;
+    --masthead-dragon-size: clamp(32rem, 50vw, 55rem) auto;
+    --masthead-dragon-ink: #e0c3ff;
+    --masthead-dragon-brightness: .8;
+    --masthead-dragon-opacity: .92;
     --masthead-gold: #ffe193;
     --masthead-gold-edge: #d49843;
     --masthead-gold-bg: #563420;
@@ -24,7 +28,7 @@
     --masthead-control-bg: #faf6ffed;
     --masthead-strip: #f4edfccf;
     --masthead-strip-edge: #ebdcfa;
-    --masthead-dragon-brightness: 1;
+    --masthead-dragon-brightness: .87;
     --masthead-dragon-opacity: .78;
     --masthead-gold: #502d08;
     --masthead-gold-edge: #e6bc62;
@@ -37,10 +41,9 @@
     z-index: -1;
     inset: 0;
     pointer-events: none;
-    background: url("art/header-dragon.png") left top / clamp(25rem, 49vw, 61rem) auto no-repeat;
-    filter: hue-rotate(var(--masthead-dragon-hue, 0deg)) saturate(1.35) brightness(var(--masthead-dragon-brightness));
-    mask-image: linear-gradient(black 58%, transparent), linear-gradient(to right, black 54%, transparent 90%);
-    mask-composite: intersect;
+    background: var(--masthead-dragon-ink);
+    filter: brightness(var(--masthead-dragon-brightness));
+    mask: var(--masthead-dragon-image) var(--masthead-dragon-position) / var(--masthead-dragon-size) no-repeat luminance;
     opacity: var(--masthead-dragon-opacity);
 }
 
@@ -59,6 +62,19 @@
 
 .masthead-dragon:is(.masthead-violet, .masthead-ice)::before {
     filter: grayscale(1) brightness(var(--masthead-dragon-brightness)) sepia(1) saturate(4) hue-rotate(var(--masthead-dragon-tint));
+}
+
+.masthead-violet { --masthead-dragon-day-hue: -15deg; }
+.masthead-ice { --masthead-dragon-day-hue: -95deg; }
+.masthead-royale { --masthead-dragon-day-hue: -55deg; }
+.masthead-pink { --masthead-dragon-day-hue: 55deg; }
+.masthead-clans { --masthead-dragon-day-hue: 120deg; }
+
+[data-theme="light"] .site-header.masthead-dragon::before {
+    background: var(--masthead-dragon-image) var(--masthead-dragon-position) / var(--masthead-dragon-size) no-repeat;
+    mask: linear-gradient(#000 72%, transparent);
+    filter: url("art/masthead-dragon-cutout.svg#remove-background") hue-rotate(var(--masthead-dragon-day-hue, 0deg)) saturate(1.5);
+    opacity: .58;
 }
 
 .site-header.masthead-dragon {
@@ -369,7 +385,43 @@
     outline-offset: 3px;
 }
 
+.site-footer .footer-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem 2rem;
+    padding-block: 1.2rem;
+}
+.footer-identity,
+.footer-links,
+.footer-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+.footer-brand { flex-wrap: nowrap; gap: .5rem; }
+.footer-brand img {
+    inline-size: 4rem;
+    block-size: auto;
+}
+.footer-badge {
+    display: grid;
+    place-items: center;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    padding: .3rem;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+    background: #fff;
+}
+.footer-badge img {
+    max-inline-size: 100%;
+    max-block-size: 3.8rem;
+    object-fit: contain;
+}
+.footer-links a[aria-current] { color: var(--accent); }
 .footer-logout {
+    min-block-size: 2.5rem;
     padding: .3rem 0;
     border: 0;
     background: none;
@@ -387,8 +439,10 @@
 @media (max-width: 42rem) {
     .site-header.masthead-dragon { padding-block: .75rem .55rem; }
     .masthead-dragon::before {
-        background-size: 25rem auto;
-        mask-image: linear-gradient(black 25%, transparent 80%), linear-gradient(to right, black 50%, transparent 94%);
+        inline-size: min(100%, 28rem);
+        inset-inline: auto 0;
+        --masthead-dragon-position: right top;
+        --masthead-dragon-size: 30rem auto;
     }
     .masthead-row { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; margin-block-end: .55rem; }
     .masthead-brand { justify-self: start; gap: .32rem; font-size: clamp(.78rem, 3.5vw, 1.1rem); }
@@ -396,8 +450,7 @@
     .masthead-tools { grid-column: 2; grid-row: 1; gap: .22rem; }
     .masthead-tools :is(.masthead-control, #music-toggle) { inline-size: 2.55rem; block-size: 2.55rem; }
     .masthead-search { grid-column: 1 / -1; grid-row: 3; inline-size: 100%; }
-    .masthead-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .12rem; }
-    .masthead-nav-with-orders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .masthead-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .12rem; }
     .masthead-nav a { justify-content: center; padding-inline: 0; min-block-size: 2.35rem; font-size: .79rem; }
     .masthead-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .18rem; padding: .36rem .45rem; }
     .masthead-shortcuts a { min-block-size: 3.1rem; font-size: clamp(.7rem, 2.45vw, .875rem); }
@@ -407,7 +460,9 @@
 
 @media (max-width: 23rem) {
     .masthead-brand { font-size: .72rem; }
+    .masthead-brand b span { display: block; margin-block-start: .16rem; }
     .masthead-emblem { inline-size: 1.65rem; block-size: 1.65rem; }
+    .masthead-tools { gap: .1rem; }
     .masthead-tools :is(.masthead-control, #music-toggle) { inline-size: 2.35rem; block-size: 2.35rem; }
 }
 

@@ -1,14 +1,20 @@
 {% extends 'Dsupport/_ticket_base.html' %}
+{% load static %}
 {% block title %}تیکت‌های پشتیبانی | DRAXO SHOP{% endblock %}
 {% block content %}
-<section class="shell info-page" aria-labelledby="tickets-title">
-    <header class="info-intro">
+<section class="shell info-page support-center" aria-labelledby="tickets-title">
+    <header class="info-intro support-hero">
+        <div>
         <h1 id="tickets-title">پشتیبانی DRAXO</h1>
-        <p>سؤال یا مشکل خودت را ثبت کن. راهنمای خرید و پیگیری خودکار است و مواردی که نیاز به بررسی دارند به پشتیبان می‌رسند.</p>
+        <p>درخواستت را ثبت کن و پاسخ پشتیبان را از همین صفحه پیگیری کن.</p>
+        <a class="button button-primary" href="{% url 'Dpages:home' %}?chat=open">شروع گفت‌وگو</a>
+        </div>
+        <img src="{% static 'Dpages/art/header-emblem.webp' %}" width="256" height="164" alt="">
     </header>
     <div class="info-contact">
         <form class="info-panel info-form" method="post" aria-labelledby="new-ticket-title">
             <h2 id="new-ticket-title">تیکت جدید</h2>
+            <p>اگر درخواستت دربارهٔ سفارش است، شمارهٔ سفارش را در پیام بنویس.</p>
             {% csrf_token %}
             {{ form.as_div }}
             <button type="submit" class="button button-primary">ثبت تیکت</button>
@@ -22,7 +28,7 @@
                         <small><bdi>#{{ ticket.pk }}</bdi> · {{ ticket.get_status_display }}</small>
                     </li>
                 {% empty %}
-                    <li>هنوز تیکتی ثبت نکرده‌ای.</li>
+                    <li class="support-empty">تیکت‌های ثبت‌شده و وضعیت پاسخ‌گویی آن‌ها اینجا نمایش داده می‌شوند.</li>
                 {% endfor %}
             </ul>
             {% if tickets.has_other_pages %}

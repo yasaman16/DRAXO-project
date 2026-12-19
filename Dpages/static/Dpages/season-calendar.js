@@ -1,63 +1,148 @@
-const month = document.querySelector('#iran-month');
-if (month) {
-    const persian = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', {
-        timeZone: 'Asia/Tehran', year: 'numeric', month: 'numeric', day: 'numeric',
-    });
-    const label = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
-        timeZone: 'Asia/Tehran', year: 'numeric', month: 'long',
-    });
-    const gregorian = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit',
-    });
-    const numeral = new Intl.NumberFormat('fa-IR');
-    const days = (date, offset) => new Date(date.getTime() + offset * 86400000);
-    const parts = (formatter, date) => Object.fromEntries(
-        formatter.formatToParts(date).map(({type, value}) => [type, value]),
-    );
-    const iso = date => {
-        const {year, month, day} = parts(gregorian, date);
-        return [year, month, day].join('-');
-    };
-    const today = new Date(iso(new Date()) + 'T12:00:00Z');
-    let first = days(today, 1 - Number(parts(persian, today).day));
-    const entries = Array.from(document.querySelectorAll('[data-calendar-start]'));
-    const grid = month.querySelector('tbody');
-    function render() {
-        month.querySelector('caption').textContent = label.format(first);
-        grid.replaceChildren();
-        const offset = (first.getUTCDay() + 1) % 7;
-        const firstMonth = parts(persian, first).month;
-        let row;
-        for (let index = 0; index < 42; index++) {
-            const date = days(first, index - offset);
-            const {month: currentMonth, day} = parts(persian, date);
-            if (index % 7 === 0) {
-                if (index > 0 && currentMonth !== firstMonth) break;
-                row = grid.insertRow();
+{
+    const map = document.querySelector('.month-map');
+    if (map) {
+        const timeZone = 'Asia/Tehran';
+        const tehranDate = new Intl.DateTimeFormat('en-CA-u-ca-gregory-nu-latn', {
+            timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+        });
+        const gregorianMonth = new Intl.DateTimeFormat('fa-IR-u-ca-gregory', {
+            timeZone, month: 'long', year: 'numeric',
+        });
+        const persianMonth = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+            timeZone, month: 'long', year: 'numeric',
+        });
+        const persianDay = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {timeZone, day: 'numeric'});
+        const numeral = new Intl.NumberFormat('fa-IR');
+        const parts = (formatter, date) => Object.fromEntries(
+            formatter.formatToParts(date).map(({type, value}) => [type, value]),
+        );
+        const localKey = date => {
+            const {year, month, day} = parts(tehranDate, date);
+            return [year, month, day].join('-');
+        };
+        const todayKey = localKey(new Date());
+        const [year, month] = todayKey.split('-').map(Number);
+        const dateAt = (offset, day) => new Date(Date.UTC(year, month - 1 + offset, day, 12));
+        const eventKey = value => value.length === 10 ? value : localKey(new Date(value));
+        const entries = Array.from(map.querySelector('template').content.querySelectorAll('a'), link => ({
+            link,
+            start: eventKey(link.dataset.start),
+            end: eventKey(link.dataset.end || link.dataset.start),
+        }));
+        const grid = map.querySelector('tbody');
+        const buttons = map.querySelectorAll('[data-month-offset]');
+
+        function sampleEntries(offset, days) {
+            const seed = map.dataset.game + dateAt(offset, 1).toISOString();
+            let state = 0;
+            for (const character of seed) state = Math.imul(31, state) + character.charCodeAt(0) | 0;
+            const pick = limit => {
+                state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+                return Math.floor(state / 4294967296 * limit);
+            };
+            const schedule = [
+                ['season', 'شروع فصل'],
+                ['event', 'چالش هفتگی'],
+                ['discount', 'تخفیف بسته‌های بازی'],
+                ['event', 'جشنوارهٔ امتیاز'],
+                ['discount', 'پیشنهاد ویژهٔ فروشگاه'],
+                ['event', 'مسابقهٔ آخر هفته'],
+                ['discount', 'تخفیف پایان ماه'],
+            ];
+            function sample(kind, title, day, duration) {
+                const marker = document.createElement('span');
+                marker.dataset.kind = kind;
+                marker.textContent = title + ' (نمونه)';
+                return {
+                    link: marker,
+                    start: dateAt(offset, Math.max(1, day)).toISOString().slice(0, 10),
+                    end: dateAt(offset, Math.min(days, day + duration - 1)).toISOString().slice(0, 10),
+                };
             }
-            const cell = row.insertCell();
-            if (index < offset || currentMonth !== firstMonth) continue;
-            const key = iso(date);
-            cell.textContent = numeral.format(Number(day));
-            if (key === iso(today)) cell.setAttribute('aria-current', 'date');
-            for (const entry of entries) {
-                if (key < entry.dataset.calendarStart || key > (entry.dataset.calendarEnd || entry.dataset.calendarStart)) continue;
-                const marker = document.createElement('a');
-                marker.href = '#' + entry.id;
-                marker.className = entry.dataset.calendarKind === 'discount' ? 'month-mark discount-mark' : 'month-mark event-mark';
-                marker.title = entry.dataset.calendarTitle;
-                marker.setAttribute('aria-label', entry.dataset.calendarTitle);
-                cell.append(marker);
+            const samples = schedule.map(([kind, title], index) =>
+                sample(kind, title, 1 + index * 4 + pick(3), kind === 'season' ? 1 : 2 + pick(3)),
+            );
+            if (map.dataset.game === 'call-of-duty-mobile') {
+                for (let day = -4; day <= days; day++) {
+                    if (dateAt(offset, day).getUTCDay() === 2) {
+                        samples.unshift(sample('clan', 'کلن وارز', day, 6));
+                    }
+                }
+            }
+            return samples;
+        }
+
+        function renderBars(week, monthEntries) {
+            const lanes = [];
+            for (const {start, end, link} of monthEntries) {
+                const first = week.findIndex(({key}) => key >= start && key <= end);
+                if (first === -1) continue;
+
+                const last = week.findLastIndex(({key}) => key >= start && key <= end);
+                const segment = week.slice(first, last + 1);
+                let lane = lanes.findIndex(used => segment.every(({key}) => !used.has(key)));
+                if (lane === -1) {
+                    lane = lanes.length;
+                    lanes.push(new Set());
+                }
+                segment.forEach(({key}) => lanes[lane].add(key));
+
+                const bar = link.cloneNode(true);
+                bar.className = 'month-map-bar month-map-' + link.dataset.kind;
+                bar.title = link.textContent;
+                bar.style.setProperty('--span', segment.length);
+                bar.style.setProperty('--lane', lane);
+                segment[0].cell.append(bar);
+            }
+            if (week.length) week[0].cell.parentElement.style.setProperty('--lanes', lanes.length);
+        }
+
+        function render(offset) {
+            const first = dateAt(offset, 1);
+            const last = dateAt(offset + 1, 0);
+            const start = parts(persianMonth, first);
+            const end = parts(persianMonth, last);
+            map.querySelector('#month-map-title').textContent = gregorianMonth.format(first);
+            map.querySelector('#month-map-persian').textContent = start.year !== end.year
+                ? persianMonth.format(first) + ' و ' + persianMonth.format(last)
+                : start.month + ' و ' + end.month + ' ' + end.year;
+            buttons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.monthOffset) === offset));
+
+            grid.replaceChildren();
+            const blanks = (first.getUTCDay() + 1) % 7;
+            const days = last.getUTCDate();
+            const monthEntries = [...entries, ...sampleEntries(offset, days)];
+            for (let weekStart = 1 - blanks; weekStart <= days; weekStart += 7) {
+                const row = grid.insertRow();
+                const week = [];
+                for (let day = weekStart; day < weekStart + 7; day++) {
+                    const cell = row.insertCell();
+                    if (day < 1 || day > days) continue;
+                    const date = dateAt(offset, day);
+                    const key = date.toISOString().slice(0, 10);
+                    const time = document.createElement('time');
+                    time.dateTime = key;
+                    const primary = document.createElement('strong');
+                    primary.textContent = numeral.format(day);
+                    const secondary = document.createElement('small');
+                    secondary.textContent = persianDay.format(date);
+                    time.append(primary, secondary);
+                    if (key === todayKey) {
+                        cell.setAttribute('aria-current', 'date');
+                        const badge = document.createElement('span');
+                        badge.className = 'month-map-badge';
+                        badge.textContent = 'امروز';
+                        time.append(badge);
+                    }
+                    cell.append(time);
+                    week.push({cell, key});
+                }
+                renderBars(week, monthEntries);
             }
         }
+
+        buttons.forEach(button => button.addEventListener('click', () => render(Number(button.dataset.monthOffset))));
+        render(0);
+        map.querySelector('.month-map-panel').hidden = false;
     }
-    month.querySelectorAll('[data-month-step]').forEach(button => {
-        button.addEventListener('click', () => {
-            const offset = Number(button.dataset.monthStep);
-            const probe = offset < 0 ? days(first, -1) : days(first, 32);
-            first = days(probe, 1 - Number(parts(persian, probe).day));
-            render();
-        });
-    });
-    render();
 }

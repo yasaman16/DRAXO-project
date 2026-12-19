@@ -34,7 +34,7 @@
     <nav class="discovery-links pack-game-links" aria-label="انتخاب بازی برای مقایسه">
         {% for entry in home_catalog %}
             <a class="market-{{ entry.style }}" href="?game={{ entry.slug }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if entry.slug == selected_game.slug %} aria-current="true"{% endif %}>
-                <span class="market-game-mark market-{{ entry.style }}" aria-hidden="true"></span>
+                <img class="pack-game-art" src="{% static 'Dpages/art/market-'|add:entry.style|add:'.webp' %}" alt="" width="96" height="64" loading="lazy">
                 <span>{{ entry.shop_name }}</span>
             </a>
         {% endfor %}
@@ -44,26 +44,15 @@
             <div class="pack-picker-copy">
                 <h3>{{ selected_game.label }}</h3>
                 {% if selected_pack %}
-                    <form action="#packs" method="get" class="pack-select" data-in-place-form>
-                        <input type="hidden" name="game" value="{{ selected_game.slug }}">
-                        {% if currency_query %}<input type="hidden" name="q" value="{{ currency_query }}">{% endif %}
-                        <label for="pack-choice">بسته مورد نظر</label>
-                        <select id="pack-choice" name="pack">
-                            {% for pack in selected_game.packs %}
-                                <option value="{{ pack.pk }}"{% if pack.pk == selected_pack.pk %} selected{% endif %}>{{ pack.title }}</option>
-                            {% endfor %}
-                        </select>
-                        <button class="button" type="submit">نمایش قیمت</button>
-                    </form>
                     <div class="pack-quote pack-showcase">
-                        {% with game_art='Dpages/art/market-'|add:selected_game.style|add:'.webp' %}
-                            <img class="pack-showcase-art" src="{% if selected_pack.image %}{{ selected_pack.image.url }}{% else %}{% static selected_pack_art|default:game_art %}{% endif %}" alt="" width="220" height="160" loading="lazy" decoding="async">
-                        {% endwith %}
+                        <div class="pack-display-art">
+                            <img class="pack-showcase-art" src="{% if selected_pack.image %}{{ selected_pack.image.url }}{% else %}{% static selected_pack.home_art %}{% endif %}" alt="" width="320" height="240" loading="lazy" decoding="async">
+                        </div>
                         <div class="pack-showcase-copy">
                             <small>بستهٔ انتخابی</small>
                             <strong>{{ selected_pack.title }}</strong>
                             <small>قیمت هر بسته</small>
-                            <span><bdi>{{ selected_pack.price|intcomma }}</bdi> <small class="pack-currency">تومان</small></span>
+                            <span class="pack-unit-price"><bdi>{{ selected_pack.price|intcomma }}</bdi> <small class="pack-currency">تومان</small></span>
                         </div>
                     </div>
                     {% if user.is_authenticated %}
@@ -109,17 +98,18 @@
         <div class="discovery-panel price-board">
             <header class="price-board-head"><h3 id="price-board-title">تابلوی قیمت</h3><span>{{ selected_game.shop_name }}{% if selected_pack %} · {{ selected_game.packs|length }} بسته{% endif %}</span></header>
             {% if selected_pack %}
-                <table aria-labelledby="price-board-title">
-                    <thead><tr><th scope="col">بسته</th><th scope="col">قیمت (تومان)</th></tr></thead>
-                    <tbody>
-                        {% for pack in selected_game.packs %}
-                            <tr>
-                                <th scope="row"><a href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>{{ pack.title }}</a></th>
-                                <td>{{ pack.price|intcomma }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                <ul class="market-pack-list" aria-labelledby="price-board-title">
+                    {% for pack in selected_game.packs %}
+                        <li>
+                            <a class="market-pack-card" href="?game={{ selected_game.slug }}&amp;pack={{ pack.pk }}{% if currency_query %}&amp;q={{ currency_query|urlencode }}{% endif %}#packs" data-in-place-tab{% if pack.pk == selected_pack.pk %} aria-current="true"{% endif %}>
+                                <img src="{% if pack.image %}{{ pack.image.url }}{% else %}{% static pack.home_art %}{% endif %}" alt="" width="120" height="90" loading="lazy" decoding="async">
+                                <span class="market-pack-name">{{ pack.title }}</span>
+                                <span class="market-pack-price"><bdi>{{ pack.price|intcomma }}</bdi> <small>تومان</small></span>
+                                {% if pack.pk == selected_pack.pk %}<span class="market-pack-selected" aria-hidden="true">&#10003;</span>{% endif %}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
             {% else %}
                 <p>قیمت‌ها پس از ثبت بسته در فروشگاه اینجا نمایش داده می‌شوند.</p>
             {% endif %}

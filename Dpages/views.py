@@ -1,4 +1,5 @@
 from calendar import Calendar
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from django.contrib import messages
@@ -143,6 +144,13 @@ def home_view(request):
         packs[0] if packs else None,
     )
 
+    for pack in packs:
+        fallback_art = 'Dpages/art/market-pass.webp' if pack.product_type == 'battle_pass' else (
+            'Dstore/art/clans-gems-1.webp' if selected_game['style'] == 'clans' else
+            f"Dpages/art/currency-{selected_game['style']}.webp"
+        )
+        pack.home_art = (product_art(pack) or fallback_art) if not pack.image else None
+
     pass_entry, featured_pass = next(
         ((entry, pack) for entry in reversed(tuple(catalog.values())) for pack in entry['packs']
          if pack.product_type == 'battle_pass'),
@@ -152,7 +160,6 @@ def home_view(request):
         'games': games,
         'currencies': currencies,
         'currency_query': query,
-        'offer': Product.objects.filter(is_active=True, product_type='special_offer').select_related('category').first(),
         'posts': Post.objects.filter(is_published=True)[:5],
         'home_catalog': catalog.values(),
         'season_catalog': [catalog[game['slug']] for game in games],
@@ -160,7 +167,6 @@ def home_view(request):
         'featured_pass': featured_pass,
         'selected_game': selected_game,
         'selected_pack': selected_pack,
-        'selected_pack_art': product_art(selected_pack) if selected_pack and not selected_pack.image else None,
         'gift_cards': Product.objects.filter(is_active=True, product_type='gift_card').select_related('category')[:6],
     })
 
@@ -250,9 +256,29 @@ def game_detail_view(request, game_slug):
     products = Product.objects.filter(
         is_active=True, category__in=categories.values(),
     ).select_related('category')[:12]
+    if game['style'] == 'fire':
+        for product in products:
+            product.hub_art = product_art(product)
+            product.hub_price = f'{product.price:,}'
     posts = []
     if game_slug != COD_CATEGORY_SLUG:
         posts = Post.objects.filter(is_published=True, category__slug__in=(game_slug, *aliases))[:6]
+
+    tehran = ZoneInfo('Asia/Tehran')
+    today = timezone.localdate(timezone=tehran)
+    first_month = datetime(today.year, today.month, 1, tzinfo=tehran)
+    end_year, end_month = divmod(today.month + 1, 12)
+    first_excluded_month = datetime(today.year + end_year, end_month + 1, 1, tzinfo=tehran)
+    calendar_events = GameEvent.objects.filter(
+        game_slug=game_slug, published=True, ends_at__gt=first_month,
+        starts_at__lt=first_excluded_month,
+    )
+
+    countdown_event = None
+    if game['style'] in ('pubg', 'fire'):
+        countdown_event = GameEvent.objects.filter(
+            game_slug=game_slug, published=True, ends_at__gt=timezone.now(),
+        ).first()
 
     return render(request, 'Dpages/game_detail.html', {
         'game': game,
@@ -260,6 +286,8 @@ def game_detail_view(request, game_slug):
         'category': category,
         'products': products,
         'posts': posts,
+        'calendar_events': calendar_events,
+        'countdown_event': countdown_event,
         **current_month_context(),
         'faqs': GAME_FAQS[game['style']],
         'game_headline': GAME_HEADLINES.get(game['style']),

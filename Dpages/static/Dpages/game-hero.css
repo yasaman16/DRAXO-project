@@ -1,0 +1,251 @@
+.shell.game-hub-full-width.season-hub {
+    --hub-content-width: min(calc(100% - 2rem), 86rem);
+    --winter-ice: #a4e7ff;
+    width: 100%;
+    margin-block-start: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: radial-gradient(ellipse at 12% 25%, #478dc12b, transparent 55%),
+                radial-gradient(ellipse at 95% 70%, #63b7de24, transparent 52%), var(--canvas);
+}
+
+.game-hub-full-width:is(.game-clash, .game-fire, .game-pubg)::before {
+    inset-inline: 0;
+    border-radius: 0;
+}
+
+.season-hub.game-hub-full-width > .hub-menu,
+.season-hub.game-hub-full-width .hub-main > :not(.hub-hero, .game-updates) {
+    width: var(--hub-content-width);
+    margin-inline: auto;
+}
+
+.shell.season-hub.game-hub-full-width .hub-hero {
+    min-block-size: max(36rem, 100vh);
+    min-block-size: max(36rem, 100svh);
+    padding-inline: calc((100% - var(--hub-content-width)) / 2);
+    align-items: center;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.season-hub.game-hub-full-width .hub-hero > img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.season-hub.game-hub-full-width .hub-hero-copy {
+    position: relative;
+    z-index: 4;
+}
+
+.season-hub.game-hub-full-width .hub-menu,
+.season-hub.game-hub-full-width .hub-panel {
+    border-color: color-mix(in srgb, var(--winter-ice) 30%, var(--border));
+    box-shadow: inset 0 1px #bdefff40, 0 0 .85rem #65beec13;
+    background-image: linear-gradient(145deg, #85d9ff14, transparent 48%);
+}
+
+.hero-snow,
+.hero-frost,
+.hero-icicles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-snow {
+    overflow: hidden;
+    z-index: 2;
+}
+
+.hero-snow::before,
+.hero-snow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --snow-width: 15rem;
+    --snow-height: 10rem;
+    background-image:
+        radial-gradient(circle at 23% 19%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 79% 71%, #e1f4ff 0 1.5px, transparent 3px),
+        radial-gradient(circle at 58% 39%, #edfaff 0 .8px, transparent 1.8px),
+        radial-gradient(circle at 12% 83%, #c3ecff 0 1px, transparent 2px);
+    background-size: var(--snow-width) var(--snow-height);
+    opacity: .8;
+    animation: hero-snow-drift 9s linear infinite;
+}
+
+.hero-snow::after {
+    --snow-width: 21rem;
+    --snow-height: 14rem;
+    opacity: .45;
+    animation-duration: 15s;
+    animation-delay: -5s;
+}
+
+.hero-snow i {
+    position: absolute;
+    top: 0;
+    left: var(--left);
+    width: var(--size, .28rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #eaf7ff;
+    box-shadow: 0 0 .45rem #dfedffa0;
+    animation: hero-snow-fall var(--duration, 10s) linear var(--delay) infinite;
+}
+
+.hero-frost {
+    z-index: 2;
+    background:
+        radial-gradient(ellipse at 0% 100%, #d2f3ff88, transparent 26%),
+        radial-gradient(ellipse at 100% 100%, #94d8ff66, transparent 24%),
+        linear-gradient(0deg, #b2eaff44, transparent 12%),
+        linear-gradient(180deg, #b9edff44, transparent 10%);
+    box-shadow: inset 0 0 2.5rem #8fdfff45;
+    animation: hero-ice-glow 7s ease-in-out infinite alternate;
+}
+
+.hero-icicles {
+    inset-block-end: auto;
+    display: flex;
+    height: clamp(1.25rem, 3.3vw, 3.5rem);
+    z-index: 3;
+    filter: drop-shadow(0 .2rem .35rem #62b9e890);
+}
+
+.hero-icicles i {
+    flex: 1;
+    background: linear-gradient(180deg, #f2fbff, #aadbf2 55%, #619bb9c0);
+    clip-path: polygon(0 0, 100% 0, 100% 17%, 92% 18%, 86% 44%, 80% 18%, 70% 17%, 63% 75%, 57% 19%, 48% 17%, 41% 38%, 34% 17%, 25% 19%, 19% 100%, 13% 17%, 6% 18%, 0 36%);
+}
+
+.hero-icicles i:nth-child(even) {
+    transform: scaleX(-1);
+    opacity: .88;
+}
+
+.hero-icicles i:nth-child(3n) { height: 75%; }
+
+@keyframes hero-snow-drift {
+    to { background-position: calc(0rem - var(--snow-width)) var(--snow-height); }
+}
+
+@keyframes hero-snow-fall {
+    from { transform: translate(-1rem, -1rem); opacity: 0; }
+    15%, 80% { opacity: .8; }
+    to { transform: translate(3rem, max(43rem, 102vh)); opacity: 0; }
+}
+
+@keyframes hero-ice-glow {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 64rem) {
+    .shell.season-hub.game-hub-full-width .hub-hero {
+        min-block-size: max(42rem, 100vh);
+        min-block-size: max(42rem, 100svh);
+        align-items: end;
+        padding-inline: 0;
+        padding-block-start: 9rem;
+    }
+
+    .season-hub.game-hub-full-width .hub-hero::after {
+        background: linear-gradient(0deg, #091019f5 10%, #091728df 36%, #0c193520 82%);
+    }
+
+    .season-hub.game-hub-full-width .hub-hero-copy {
+        padding: 1.25rem;
+        padding-block-end: max(2rem, env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-snow::before, .hero-snow::after, .hero-frost { animation: none; }
+    .hero-snow i { display: none; }
+}
+
+/* Frosted glass countdowns keep the scene visible behind every timer. */
+.season-hub.game-hub-full-width .hero-countdown {
+    --clock-accent: var(--hub-accent, #a4e7ff);
+    margin-block: 1rem;
+    padding: clamp(.85rem, 2vw, 1.3rem);
+    color: #f5fbff;
+    background: linear-gradient(145deg, #10243b55, #10152766);
+    border: 1px solid color-mix(in srgb, var(--clock-accent) 55%, transparent);
+    border-radius: 1.2rem;
+    backdrop-filter: blur(7px) saturate(115%);
+    box-shadow: inset 0 1px #e2f5ff33, 0 .45rem 1.5rem #050d1938;
+}
+
+.hero-countdown h2 { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
+.hero-countdown p { margin: .35rem 0 .8rem; color: #e4f1fa; font-size: .88rem; }
+.hero-countdown dl:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.25rem, 1vw, .65rem);
+    margin: 0;
+}
+.hero-countdown .cod-reset-clock:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero-countdown dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: .6rem .15rem;
+    min-width: 0;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--clock-accent) 23%, transparent), #091d333b);
+    border: 1px solid color-mix(in srgb, var(--clock-accent) 30%, transparent);
+    border-radius: .75rem;
+    box-shadow: inset 0 1px #fff3;
+}
+.hero-countdown dt { font-size: .75rem; color: #e4f1fa; }
+.hero-countdown dd {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 2.45rem);
+    font-weight: 900;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 5px #081524a0;
+}
+.season-hub.game-clash .hero-countdown { --clock-accent: #ffd075; }
+.season-hub:is(.game-fire, .game-pubg) .hub-hero-copy { width: min(100%, 38rem); }
+
+.game-updates {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .6rem .85rem;
+    color: #edf8ff;
+    background: linear-gradient(100deg, #102235, #0b1528);
+    border-block-start: .2rem solid var(--hub-accent);
+    border-block-end: 1px solid #9edbff38;
+}
+.game-update-window { flex: 1; min-width: 0; overflow: hidden; }
+.game-update-track { display: flex; width: max-content; min-width: 200%; animation: game-news-scroll 27s linear infinite; }
+.game-update-track p { flex: 1 0 auto; margin: 0; padding-inline: 1rem; white-space: nowrap; font-size: .85rem; }
+.game-update-track span { color: var(--hub-accent); padding-inline: .5rem; }
+.game-update-toggle {
+    flex: none;
+    padding: .35rem .65rem;
+    background: #193047;
+    color: #edf7ff;
+    border: 1px solid color-mix(in srgb, var(--hub-accent) 60%, transparent);
+    border-radius: .4rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: .8rem;
+}
+.game-update-toggle:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+.game-updates.is-paused .game-update-track { animation-play-state: paused; }
+@keyframes game-news-scroll { to { transform: translateX(50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .game-update-track { animation: none; width: auto; min-width: 0; }
+    .game-update-track p { flex: 1; white-space: normal; }
+    .game-update-track p[aria-hidden] { display: none; }
+}

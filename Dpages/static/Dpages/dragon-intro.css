@@ -1,3 +1,4 @@
+:root { scrollbar-gutter: stable; }
 :root[data-dragon-intro] { overflow: hidden; }
 
 :root[data-dragon-intro="pending"]::before {

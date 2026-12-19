@@ -14,13 +14,17 @@
     <title>{% block title %}DRAXO SHOP{% endblock %}</title>
     <link rel="icon" href="{% static 'Dpages/logo.png' %}">
     <link rel="stylesheet" href="{% static 'Dpages/home.css' %}?v=4">
-    <script defer src="{% static 'Dpages/site.js' %}?v=7"></script>
+    <script defer src="{% static 'Dpages/site.js' %}?v=9"></script>
     <link rel="stylesheet" href="{% static 'Dpages/season-hub.css' %}?v=5">
     {% block styles %}{% endblock %}
+    {% if request.resolver_match.view_name == 'Dpages:home' %}
+        <link rel="stylesheet" href="{% static 'Dsupport/chat.css' %}">
+        <script defer src="{% static 'Dsupport/chat.js' %}"></script>
+    {% endif %}
     {% include 'Dpages/_responsive_styles.html' %}
     <link rel="stylesheet" href="{% static 'Daccount/player-ranks.css' %}?v=9">
     <link rel="stylesheet" href="{% static 'Dstore/shop.css' %}?v=18">
-    <link rel="stylesheet" href="{% static 'Dpages/header.css' %}?v=18">
+    <link rel="stylesheet" href="{% static 'Dpages/header.css' %}?v=21">
 </head>
 <body>
     <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
@@ -35,22 +39,37 @@
     <main id="main">{% block content %}{% endblock %}</main>
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <a class="wordmark" href="{% url 'Dpages:home' %}" dir="ltr">DRAXO <span>SHOP</span></a>
-            <a href="{% url 'Dstore:store_home' %}">فروشگاه</a>
-            <a href="{% url 'Dblog:post_list' %}">وبلاگ</a>
-            <a href="{% url 'Dpages:music' %}">موسیقی گیمینگ</a>
-            <a href="{% url 'Dpages:about' %}">درباره ما</a>
-            <a href="{% url 'Dsupport:contact' %}">ارتباط با ما</a>
-            {% if user.is_authenticated %}
-                <form action="{% url 'Daccount:logout' %}" method="post">
-                    {% csrf_token %}
-                    <button class="footer-logout" type="submit">خروج از حساب</button>
-                </form>
-            {% endif %}
+            <div class="footer-identity">
+                <a class="wordmark footer-brand" href="{% url 'Dpages:home' %}" dir="ltr">
+                    <img src="{% static 'Dpages/art/header-emblem.webp' %}" alt="" width="256" height="164" loading="lazy">
+                    <b>DRAXO <span>SHOP</span></b>
+                </a>
+                {% for badge in site_footer_badges %}
+                    <a class="footer-badge" href="{{ badge.url }}">
+                        <img src="{{ badge.image }}" alt="{{ badge.label }}" loading="lazy">
+                    </a>
+                {% endfor %}
+            </div>
+            <nav class="footer-links" aria-label="پیوندهای پایین سایت">
+                <a href="{% url 'Dstore:store_home' %}">فروشگاه</a>
+                <a href="{% url 'Dblog:post_list' %}">وبلاگ</a>
+                <a href="{% url 'Dpages:music' %}">موسیقی گیمینگ</a>
+                <a href="{% url 'Dpages:game_calendar' %}"{% if request.resolver_match.view_name == 'Dpages:game_calendar' %} aria-current="page"{% elif request.resolver_match.view_name == 'Dpages:game_detail' %} aria-current="true"{% endif %}>تقویم</a>
+                <a href="{% url 'Dpages:about' %}"{% if request.resolver_match.view_name == 'Dpages:about' %} aria-current="page"{% endif %}>درباره ما</a>
+                <a href="{% url 'Dsupport:tickets' %}"{% if request.resolver_match.view_name == 'Dsupport:tickets' %} aria-current="page"{% endif %}>تیکت پشتیبانی</a>
+                <a href="{% url 'Dsupport:contact' %}"{% if request.resolver_match.view_name == 'Dsupport:contact' %} aria-current="page"{% endif %}>ارتباط با ما</a>
+                {% if user.is_authenticated %}
+                    <form action="{% url 'Daccount:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="footer-logout" type="submit">خروج از حساب</button>
+                    </form>
+                {% endif %}
+            </nav>
         </div>
     </footer>
     {% if request.resolver_match.url_name == 'home' and request.resolver_match.namespace == 'Dpages' %}
         {% include 'Dpages/_music_invite.html' %}
+        {% include 'Dsupport/_chat.html' %}
     {% endif %}
 </body>
 </html>

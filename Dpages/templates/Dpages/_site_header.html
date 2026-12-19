@@ -7,20 +7,17 @@
                 <img class="masthead-emblem" src="{% static 'Dpages/art/header-emblem.webp' %}" alt="" width="256" height="164">
                 <b>DRAXO <span>SHOP</span></b>
             </a>
-            <nav class="masthead-nav{% if masthead_shop %} masthead-nav-with-orders{% endif %}" aria-label="منوی اصلی">
+            <nav class="masthead-nav" aria-label="منوی اصلی">
                 <a href="{% url 'Dpages:home' %}"{% if route.url_name == 'home' and route.namespace == 'Dpages' %} aria-current="page"{% endif %}>صفحه اصلی</a>
                 <a href="{% url 'Dstore:store_home' %}"{% if route.namespace == 'Dstore' %} aria-current="true"{% endif %}>فروشگاه</a>
                 <a href="{% url 'Dpages:home' %}#games">بازی‌ها</a>
                 <a href="{% url 'Dpages:events' %}"{% if route.url_name == 'events' or route.url_name == 'game_events' %} aria-current="true"{% endif %}>رویدادها</a>
-                <a href="{% url 'Dpages:game_calendar' %}"{% if route.url_name == 'game_calendar' or route.url_name == 'game_detail' %} aria-current="true"{% endif %}>تقویم</a>
                 <a href="{% url 'Dblog:post_list' %}"{% if route.namespace == 'Dblog' %} aria-current="true"{% endif %}>مقالات</a>
-                <a href="{% url 'Dpages:about' %}"{% if route.url_name == 'about' %} aria-current="page"{% endif %}>درباره ما</a>
-                <a href="{% url 'Dsupport:contact' %}"{% if route.namespace == 'Dsupport' %} aria-current="page"{% endif %}>ارتباط با ما</a>
                 {% if masthead_shop %}
                     <a href="{% url 'Daccount:profile' %}?shop={{ masthead_shop }}">سفارش‌ها</a>
                 {% endif %}
             </nav>
-            <form class="masthead-search" role="search" action="{% url 'Dpages:home' %}#popular">
+            <form class="masthead-search" role="search" action="{% url 'Dpages:home' %}#search-results">
                 <button class="masthead-control" type="submit" aria-label="جست‌وجو"><i class="masthead-search-icon" aria-hidden="true"></i></button>
                 <input type="search" name="q" aria-label="جست‌وجوی ارز بازی" placeholder="جست‌وجو در DRAXO SHOP" value="{{ currency_query }}">
             </form>

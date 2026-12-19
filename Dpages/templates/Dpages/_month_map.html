@@ -1,0 +1,48 @@
+{% load tz %}
+<section class="month-map" id="game-month" data-game="{{ game.slug }}" aria-labelledby="month-map-heading">
+    <h2 id="month-map-heading">نقشه ماه</h2>
+    <noscript>برای نمایش نقشه ماه، جاوااسکریپت را فعال کن.</noscript>
+    <div class="month-map-panel" hidden>
+        <div class="month-map-header">
+            <div class="month-map-title" aria-live="polite">
+                <h3 id="month-map-title"></h3>
+                <p id="month-map-persian"></p>
+            </div>
+            <div class="month-map-controls" role="group" aria-label="انتخاب ماه">
+                <button type="button" data-month-offset="0" aria-pressed="true" aria-controls="month-map-grid">این ماه</button>
+                <button type="button" data-month-offset="1" aria-pressed="false" aria-controls="month-map-grid">ماه بعد</button>
+            </div>
+        </div>
+        <table id="month-map-grid" aria-labelledby="month-map-title" aria-describedby="month-map-persian">
+            <thead>
+                <tr>
+                    <th scope="col">شنبه</th>
+                    <th scope="col">یکشنبه</th>
+                    <th scope="col">دوشنبه</th>
+                    <th scope="col">سه‌شنبه</th>
+                    <th scope="col">چهارشنبه</th>
+                    <th scope="col">پنجشنبه</th>
+                    <th scope="col">جمعه</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <ul class="month-map-legend" aria-label="راهنمای نقشه ماه">
+            {% if game.style == 'cod' %}<li class="month-map-clan">کلن وارز</li>{% endif %}
+            <li class="month-map-event">رویداد فصل</li>
+            <li class="month-map-season">شروع فصل</li>
+            <li class="month-map-discount">تخفیف</li>
+            <li class="month-map-today">امروز</li>
+        </ul>
+        <p class="month-map-note">این تقویم شامل رویدادها و تخفیف‌های نمونه برای ارائه است.</p>
+    </div>
+    <template class="month-map-entries">
+        <a href="#season-entry" data-kind="{% if game.style == 'cod' %}season{% else %}event{% endif %}"
+           data-start="{{ season.event_date }}">{{ season.event_title }}</a>
+        {% url 'Dpages:game_events' game.slug as events_url %}
+        {% for event in calendar_events %}
+            <a href="{{ events_url }}#event-{{ event.pk }}" data-kind="event"
+               data-start="{{ event.starts_at|utc|date:'c' }}" data-end="{{ event.ends_at|utc|date:'c' }}">{{ event.title }}</a>
+        {% endfor %}
+    </template>
+</section>

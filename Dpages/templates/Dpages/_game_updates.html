@@ -1,0 +1,16 @@
+<div class="game-updates" aria-label="اخبار {{ game.name }}">
+    <button type="button" class="game-update-toggle" hidden>توقف حرکت</button>
+    <div class="game-update-window">
+        <div class="game-update-track">
+            {% for copy in '12' %}
+                <p{% if not forloop.first %} aria-hidden="true"{% endif %}>
+                    {{ season.label }} <span>◆</span>
+                    {% if game.style == 'cod' %}ریست روزانه به وقت تهران <span>◆</span>{% elif game.style == 'clash' %}زمان‌بندی جنگ قبیله <span>◆</span>{% endif %}
+                    {{ season.event_title }} <span>◆</span>
+                    {% if countdown_event %}{{ countdown_event.title }} <span>◆</span>{% endif %}
+                    {{ season.title }} <span>◆</span> تقویم رویدادها و تخفیف‌ها <span>◆</span>
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</div>

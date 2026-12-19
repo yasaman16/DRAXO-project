@@ -31,6 +31,18 @@ PAYMENT_SANDBOX_ENABLED = DEBUG and getenv('PAYMENT_SANDBOX_ENABLED', '1') == '1
 ALLOWED_HOSTS = []
 SEO_SITE_ORIGIN = getenv('SEO_SITE_ORIGIN', '').strip().rstrip('/')
 
+SITE_FOOTER_BADGES = [
+    {
+        'label': label,
+        'url': getenv(f'{provider}_BADGE_URL', '').strip(),
+        'image': getenv(f'{provider}_BADGE_IMAGE', '').strip(),
+    }
+    for provider, label in (
+        ('ENAMAD', 'نماد اعتماد الکترونیکی'),
+        ('SAMANDEHI', 'نشان ساماندهی'),
+    )
+]
+
 
 # Application definition
 
@@ -73,6 +85,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'Dpages.context_processors.site_footer',
                 'DRAX.seo.metadata',
             ],
         },

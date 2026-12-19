@@ -1,0 +1,10 @@
+<div class="hero-countdown event-countdown"{% if countdown_event %} data-event-start="{{ countdown_event.starts_at|date:'c' }}" data-event-end="{{ countdown_event.ends_at|date:'c' }}" data-event-title="{{ countdown_event.title }}"{% endif %}>
+    <h2 data-countdown-title>{% if countdown_event %}{{ countdown_event.title }}{% else %}تقویم روزانه{% endif %}</h2>
+    <p data-countdown-status>{% if countdown_event %}زمان‌بندی رویداد{% else %}زمان باقی‌مانده تا آغاز روز جدید به وقت تهران{% endif %}</p>
+    <dl class="event-countdown-clock" hidden>
+        <div><dt>روز</dt><dd data-countdown-unit></dd></div>
+        <div><dt>ساعت</dt><dd data-countdown-unit></dd></div>
+        <div><dt>دقیقه</dt><dd data-countdown-unit></dd></div>
+        <div><dt>ثانیه</dt><dd data-countdown-unit></dd></div>
+    </dl>
+</div>

@@ -7,6 +7,18 @@ function initializeMarket(panel) {
     const stepButtons = panel.querySelectorAll('[data-market-step]');
     const price = Number(marketQuantity.dataset.unitPrice);
     const format = new Intl.NumberFormat('fa-IR');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let totalAnimation;
+    let previousTotal;
+
+    const list = panel.querySelector('.market-pack-list');
+    const selected = list?.querySelector('[aria-current]');
+    if (selected) {
+        const listBounds = list.getBoundingClientRect();
+        const cardBounds = selected.getBoundingClientRect();
+        if (cardBounds.top < listBounds.top) list.scrollTop += cardBounds.top - listBounds.top - 4;
+        else if (cardBounds.bottom > listBounds.bottom) list.scrollTop += cardBounds.bottom - listBounds.bottom + 4;
+    }
 
     function updateMarketTotal() {
         const quantity = marketQuantity.valueAsNumber;

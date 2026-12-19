@@ -8,13 +8,13 @@
     {% else %}
         <link rel="preload" as="image" href="{% static 'Dpages/art/dragon-awakening-shadow-eye.webp' %}">
     {% endif %}
-    <link rel="stylesheet" href="{% static 'Dpages/dragon-intro.css' %}?v=8">
+    <link rel="stylesheet" href="{% static 'Dpages/dragon-intro.css' %}?v=9">
     <script src="{% static 'Dpages/dragon-intro.js' %}?v=9"></script>
     <link rel="stylesheet" href="{% static 'Dpages/storefront.css' %}?v=13">
     <link rel="stylesheet" href="{% static 'Dpages/home-discovery.css' %}?v=3">
-    <link rel="stylesheet" href="{% static 'Dpages/home-market.css' %}?v=3">
-    <script defer src="{% static 'Dpages/home-market.js' %}?v=2"></script>
-    <script defer src="{% static 'Dpages/in-place-tabs.js' %}?v=2"></script>
+    <link rel="stylesheet" href="{% static 'Dpages/home-market.css' %}?v=4">
+    <script defer src="{% static 'Dpages/home-market.js' %}?v=3"></script>
+    <script defer src="{% static 'Dpages/in-place-tabs.js' %}?v=3"></script>
 {% endblock %}
 {% block content %}
 {% if request.GET.intro == 'seal' %}
@@ -47,30 +47,22 @@
             {% endfor %}
         </ul>
     </section>
-    {% include 'Dpages/_home_market.html' %}
-    <div class="home-grid dashboard">
-        <section class="home-panel stock-panel" id="popular" aria-labelledby="products-title">
-            <div class="section-head"><h2 id="products-title">محصولات محبوب</h2><a class="text-link" href="{% url 'Dstore:store_home' %}">همه محصولات ←</a></div>
-            <ul class="stock-grid currency-grid">
-                {% for currency in currencies %}
-                <li><a href="{{ currency.url }}">
-                    <img src="{% static 'Dpages/art/' %}currency-{{ currency.style }}.webp" alt="" loading="lazy">
-                    <strong>{{ currency.label }}</strong>
-                    {% if currency.product %}<span>{{ currency.product.title }} · {{ currency.product.price }} تومان</span>{% else %}<span>مشاهده صفحه بازی ←</span>{% endif %}
-                </a></li>
-                {% empty %}<li>ارزی با این عبارت پیدا نشد.</li>{% endfor %}
-            </ul>
-        </section>
-        <section class="home-panel feature-panel" id="offers" aria-labelledby="offers-title">
-            <div class="section-head"><h2 id="offers-title">پیشنهادهای ویژه</h2></div>
-            {% if offer %}
-                <p class="panel-note">{{ offer.title }} · {{ offer.price }} تومان</p>
-                <a class="button button-primary" href="{% url 'Dstore:category_detail' offer.category.slug %}">مشاهده پیشنهاد</a>
+    {% if currency_query %}
+        <section class="discovery-section" id="search-results" aria-labelledby="search-results-title">
+            <div class="section-head"><h2 id="search-results-title">نتایج جست‌وجو</h2><a class="text-link" href="{% url 'Dpages:home' %}#games">پاک کردن جست‌وجو</a></div>
+            {% if currencies %}
+                <nav class="discovery-links" aria-labelledby="search-results-title">
+                    {% for currency in currencies %}
+                        <a href="{{ currency.url }}">{{ currency.label }}</a>
+                    {% endfor %}
+                </nav>
             {% else %}
-                <p class="panel-note">فعلاً پیشنهاد ویژه‌ای ثبت نشده است.</p>
-                <a class="button button-primary" href="{% url 'Dstore:store_home' %}">مشاهده فروشگاه</a>
+                <p class="panel-note">بازی یا ارزی با این عبارت پیدا نشد.</p>
             {% endif %}
         </section>
+    {% endif %}
+    {% include 'Dpages/_home_market.html' %}
+    <div class="home-grid dashboard">
         <section class="home-panel events-panel" id="events" aria-labelledby="events-title">
             <div class="events-copy">
                 <div>

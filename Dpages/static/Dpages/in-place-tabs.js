@@ -21,7 +21,7 @@ for (const initialPanel of document.querySelectorAll('[data-in-place-tabs]')) {
             if (request.signal.aborted) return;
 
             const scrollY = window.scrollY;
-            const listSelector = '.codm-picker-list, .gear-roster';
+            const listSelector = '.codm-picker-list, .gear-roster, .market-pack-list';
             const listScroll = panel.querySelector(listSelector)?.scrollTop;
             const restoreFocus = clickedLink && document.activeElement === clickedLink;
             const restoreFormFocus = submittedForm?.contains(document.activeElement);

@@ -1,0 +1,26 @@
+<div class="support-chat" data-support-chat>
+    <button type="button" class="support-launch button button-primary" aria-expanded="false" aria-controls="support-chat-panel">▤ گفت‌وگو با پشتیبانی</button>
+    <section class="support-chat-panel" id="support-chat-panel" aria-labelledby="support-chat-title" hidden>
+        <header class="support-chat-header">
+            <div><h2 id="support-chat-title">پشتیبانی DRAXO</h2><span data-chat-status>دستیار فروشگاه</span></div>
+            <button type="button" data-chat-close aria-label="بستن گفت‌وگو">×</button>
+        </header>
+        <div class="support-chat-log" role="log" aria-label="پیام‌ها">
+            <p>سلام! دربارهٔ خرید، پیگیری سفارش یا Supercell ID سؤال داری؟</p>
+        </div>
+        {% if user.is_authenticated %}
+            <div class="support-chat-actions">
+                <button type="button" data-chat-staff>درخواست اپراتور</button>
+                <a data-chat-ticket hidden>مشاهدهٔ تیکت</a>
+            </div>
+            <form action="{% url 'Dsupport:chat' %}" method="post">
+                {% csrf_token %}
+                <input name="body" aria-label="پیام" placeholder="پیامت را بنویس…" maxlength="3000" required>
+                <button class="button button-primary" type="submit">ارسال</button>
+            </form>
+        {% else %}
+            <a class="support-chat-login button button-primary" href="{% url 'Daccount:login' %}?next={% url 'Dpages:home' %}%3Fchat%3Dopen">ورود برای شروع گفت‌وگو</a>
+        {% endif %}
+        <p data-chat-feedback role="status" hidden></p>
+    </section>
+</div>
